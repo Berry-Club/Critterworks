@@ -1,11 +1,13 @@
 package dev.aaronhowser.mods.critterworks.entity.control
 
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.nextRange
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.toDegrees
 import dev.aaronhowser.mods.critterworks.entity.HoppingSpiderEntity
 import net.minecraft.util.Mth
 import net.minecraft.world.entity.ai.control.MoveControl
 import net.minecraft.world.phys.Vec3
 import kotlin.math.abs
+import kotlin.math.atan2
 
 class HoppingSpiderMoveControl(
 	private val hoppingSpider: HoppingSpiderEntity
@@ -221,7 +223,7 @@ class HoppingSpiderMoveControl(
 	private fun faceDirection(direction: Vec3) {
 		if (direction.horizontalDistanceSqr() < Mth.EPSILON) return
 
-		val yaw = (Mth.atan2(direction.z, direction.x) * Mth.RAD_TO_DEG).toFloat() - 90f
+		val yaw = atan2(direction.z, direction.x).toDegrees().toFloat() - 90f
 		hoppingSpider.yRot = yaw
 		hoppingSpider.yBodyRot = yaw
 		hoppingSpider.yHeadRot = yaw
