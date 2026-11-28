@@ -2,6 +2,7 @@ package dev.aaronhowser.mods.critterworks.registry
 
 import dev.aaronhowser.mods.critterworks.Critterworks
 import dev.aaronhowser.mods.critterworks.entity.filterfeeder.FilterfeederEntity
+import dev.aaronhowser.mods.critterworks.entity.hopping_spider.HoppingSpiderEntity
 import dev.aaronhowser.mods.critterworks.entity.parry_platypus.ParryPlatypusEntity
 import dev.aaronhowser.mods.critterworks.entity.punchprawn.PunchprawnEntity
 import dev.aaronhowser.mods.critterworks.entity.scoochworm.ScoochwormEntity
@@ -41,6 +42,13 @@ object ModEntityTypes {
 			"filterfeeder",
 			EntityType.Builder.of(::FilterfeederEntity, MobCategory.WATER_CREATURE)
 				.sized(FilterfeederEntity.WIDTH, FilterfeederEntity.HEIGHT)
+		)
+
+	val HOPPING_SPIDER: DeferredHolder<EntityType<*>, EntityType<HoppingSpiderEntity>> =
+		register(
+			"hopping_spider",
+			EntityType.Builder.of(::HoppingSpiderEntity, MobCategory.CREATURE)
+				.sized(HoppingSpiderEntity.WIDTH, HoppingSpiderEntity.HEIGHT)
 		)
 
 	val PUNCHPRAWN: DeferredHolder<EntityType<*>, EntityType<PunchprawnEntity>> =

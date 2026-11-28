@@ -1,0 +1,108 @@
+package dev.aaronhowser.mods.critterworks.entity.hopping_spider
+
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.getDefaultInstance
+import dev.aaronhowser.mods.critterworks.entity.CatchableMob
+import dev.aaronhowser.mods.critterworks.registry.ModItems
+import net.minecraft.nbt.CompoundTag
+import net.minecraft.world.entity.EntityType
+import net.minecraft.world.entity.PathfinderMob
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier
+import net.minecraft.world.entity.ai.attributes.Attributes
+import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal
+import net.minecraft.world.entity.ai.goal.RandomStrollGoal
+import net.minecraft.world.entity.player.Player
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.level.Level
+import software.bernie.geckolib.animatable.GeoEntity
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache
+import software.bernie.geckolib.animation.AnimatableManager
+import software.bernie.geckolib.animation.AnimationController
+import software.bernie.geckolib.animation.AnimationState
+import software.bernie.geckolib.animation.PlayState
+import software.bernie.geckolib.animation.RawAnimation
+import software.bernie.geckolib.util.GeckoLibUtil
+
+class HoppingSpiderEntity(
+	entityType: EntityType<out HoppingSpiderEntity>,
+	level: Level
+) : PathfinderMob(entityType, level), GeoEntity, CatchableMob {
+
+	private val animatableInstanceCache = GeckoLibUtil.createInstanceCache(this)
+	private var spiderStack = ItemStack.EMPTY
+
+	override fun registerGoals() {
+		goalSelector.addGoal(1, RandomStrollGoal(this, 1.0))
+		goalSelector.addGoal(2, LookAtPlayerGoal(this, Player::class.java, 6f))
+		goalSelector.addGoal(3, RandomLookAroundGoal(this))
+	}
+
+	fun setSpiderStack(stack: ItemStack) {
+		spiderStack = stack.copy()
+		loadItemData(stack)
+	}
+
+	override fun getCaughtItemStack(): ItemStack {
+		val stack = if (spiderStack.isEmpty) {
+			ModItems.HOPPING_SPIDER.getDefaultInstance()
+		} else {
+			spiderStack.copy()
+		}
+
+		saveItemData(stack)
+
+		return stack
+	}
+
+	override fun readAdditionalSaveData(tag: CompoundTag) {
+		super.readAdditionalSaveData(tag)
+
+		if (!tag.contains(SPIDER_STACK_TAG)) return
+
+		spiderStack = ItemStack.parseOptional(
+			registryAccess(),
+			tag.getCompound(SPIDER_STACK_TAG)
+		)
+	}
+
+	override fun addAdditionalSaveData(tag: CompoundTag) {
+		super.addAdditionalSaveData(tag)
+
+		if (spiderStack.isEmpty) return
+
+		tag.put(
+			SPIDER_STACK_TAG,
+			spiderStack.save(registryAccess())
+		)
+	}
+
+	override fun registerControllers(controllers: AnimatableManager.ControllerRegistrar) {
+		controllers.add(AnimationController(this, "movement", 3, ::selectMovementAnimation))
+	}
+
+	private fun selectMovementAnimation(animationState: AnimationState<HoppingSpiderEntity>): PlayState {
+		if (!animationState.isMoving) return PlayState.STOP
+
+		return animationState.setAndContinue(WALK_ANIMATION)
+	}
+
+	override fun getAnimatableInstanceCache(): AnimatableInstanceCache = animatableInstanceCache
+
+	companion object {
+		const val WIDTH = 0.75f
+		const val HEIGHT = 0.5f
+		const val MAX_HEALTH = 4f
+		private const val SPIDER_STACK_TAG = "SpiderStack"
+
+		private val WALK_ANIMATION: RawAnimation =
+			RawAnimation.begin()
+				.thenLoop("animation.hopping_spider.walk")
+
+		fun createAttributes(): AttributeSupplier {
+			return createMobAttributes()
+				.add(Attributes.MAX_HEALTH, MAX_HEALTH.toDouble())
+				.add(Attributes.MOVEMENT_SPEED, 0.25)
+				.build()
+		}
+	}
+}

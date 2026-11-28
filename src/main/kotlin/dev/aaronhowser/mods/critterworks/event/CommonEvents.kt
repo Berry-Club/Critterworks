@@ -6,6 +6,7 @@ import dev.aaronhowser.mods.critterworks.command.ModCommands
 import dev.aaronhowser.mods.critterworks.config.ServerConfig
 import dev.aaronhowser.mods.critterworks.datagen.tag.ModDamageTypeTagsProvider
 import dev.aaronhowser.mods.critterworks.entity.filterfeeder.FilterfeederEntity
+import dev.aaronhowser.mods.critterworks.entity.hopping_spider.HoppingSpiderEntity
 import dev.aaronhowser.mods.critterworks.entity.parry_platypus.ParryPlatypusEntity
 import dev.aaronhowser.mods.critterworks.entity.punchprawn.PunchprawnEntity
 import dev.aaronhowser.mods.critterworks.entity.scoochworm.ScoochwormEntity
@@ -108,6 +109,7 @@ object CommonEvents {
 	@SubscribeEvent
 	fun registerEntityAttributes(event: EntityAttributeCreationEvent) {
 		event.put(ModEntityTypes.FILTERFEEDER.get(), FilterfeederEntity.createAttributes())
+		event.put(ModEntityTypes.HOPPING_SPIDER.get(), HoppingSpiderEntity.createAttributes())
 		event.put(ModEntityTypes.PARRY_PLATYPUS.get(), ParryPlatypusEntity.createAttributes())
 		event.put(ModEntityTypes.PUNCHPRAWN.get(), PunchprawnEntity.createAttributes())
 		event.put(ModEntityTypes.SCOOCHWORM.get(), ScoochwormEntity.createAttributes())

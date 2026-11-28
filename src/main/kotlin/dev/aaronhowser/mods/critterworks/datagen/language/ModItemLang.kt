@@ -34,6 +34,7 @@ object ModItemLang {
 			addItem(ModItems.SNAIL_SLIME, "Snail Slime")
 			addItem(ModItems.PEARL, "Pearl")
 			addItem(ModItems.SCOOCHWORM_SPAWN_EGG, "Scoochworm Spawn Egg")
+			addItem(ModItems.HOPPING_SPIDER_SPAWN_EGG, "Hopping Spider Spawn Egg")
 			addItem(ModItems.ITEM_FILTERFEEDER_SPAWN_EGG, "Item Filterfeeder Spawn Egg")
 			addItem(ModItems.FLUID_FILTERFEEDER_SPAWN_EGG, "Fluid Filterfeeder Spawn Egg")
 			addItem(ModItems.PUNCHPRAWN_SPAWN_EGG, "Punchprawn Spawn Egg")

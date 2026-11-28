@@ -6,6 +6,7 @@ import dev.aaronhowser.mods.critterworks.client.block_entity.critter_cage.Critte
 import dev.aaronhowser.mods.critterworks.client.block_entity.hopping_spider_nest.HoppingSpiderNestBlockRenderer
 import dev.aaronhowser.mods.critterworks.client.block_entity.sparkbug_bush.SparkbugBushBlockRenderer
 import dev.aaronhowser.mods.critterworks.client.entity.filterfeeder.FilterfeederRenderer
+import dev.aaronhowser.mods.critterworks.client.entity.hopping_spider.HoppingSpiderRenderer
 import dev.aaronhowser.mods.critterworks.client.entity.parry_platypus.ParryPlatypusRenderer
 import dev.aaronhowser.mods.critterworks.client.entity.punchprawn.PunchprawnRenderer
 import dev.aaronhowser.mods.critterworks.client.entity.punchprawn.hat.PunchprawnHatLayer
@@ -125,6 +126,7 @@ object ClientEvents {
 		event.registerBlockEntityRenderer(ModBlockEntityTypes.SPARKBUG_BUSH.get(), ::SparkbugBushBlockRenderer)
 
 		event.registerEntityRenderer(ModEntityTypes.FILTERFEEDER.get(), ::FilterfeederRenderer)
+		event.registerEntityRenderer(ModEntityTypes.HOPPING_SPIDER.get(), ::HoppingSpiderRenderer)
 		event.registerEntityRenderer(ModEntityTypes.PARRY_PLATYPUS.get(), ::ParryPlatypusRenderer)
 		event.registerEntityRenderer(ModEntityTypes.PUNCHPRAWN.get(), ::PunchprawnRenderer)
 		event.registerEntityRenderer(ModEntityTypes.SCOOCHWORM.get(), ::ScoochwormRenderer)

@@ -30,6 +30,7 @@ class ModItemModelProvider(
 		invertingArachnode()
 
 		spawnEggItem(ModItems.SCOOCHWORM_SPAWN_EGG.get())
+		spawnEggItem(ModItems.HOPPING_SPIDER_SPAWN_EGG.get())
 		spawnEggItem(ModItems.ITEM_FILTERFEEDER_SPAWN_EGG.get())
 		spawnEggItem(ModItems.FLUID_FILTERFEEDER_SPAWN_EGG.get())
 		spawnEggItem(ModItems.PUNCHPRAWN_SPAWN_EGG.get())

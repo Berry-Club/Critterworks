@@ -31,7 +31,7 @@ object ModItems : AaronItemRegistry() {
 		register("scoochworm_gps", ::Item, PROPERTIES_SINGLE_STACK)
 
 	val HOPPING_SPIDER: DeferredItem<HoppingSpiderItem> =
-		register("hopping_spider", ::HoppingSpiderItem)
+		register("hopping_spider", ::HoppingSpiderItem, HoppingSpiderItem.DEFAULT_PROPERTIES)
 	val WEB_PORT: DeferredItem<WebPortItem> =
 		register("web_port", ::WebPortItem, PROPERTIES_SINGLE_STACK)
 	val ARTIFICIAL_SPINNERETS: DeferredItem<ArtificialSpinneretsItem> =
@@ -86,6 +86,12 @@ object ModItems : AaronItemRegistry() {
 
 	val SCOOCHWORM_SPAWN_EGG: DeferredItem<ScoochwormSpawnEggItem> =
 		register("scoochworm_spawn_egg", ::ScoochwormSpawnEggItem)
+	val HOPPING_SPIDER_SPAWN_EGG: DeferredItem<SpawnEggItem> =
+		registerSpawnEgg(
+			"hopping_spider_spawn_egg",
+			ModEntityTypes.HOPPING_SPIDER,
+			0x50454F, 0xA99BA5
+		)
 	val PUNCHPRAWN_SPAWN_EGG: DeferredItem<SpawnEggItem> =
 		registerSpawnEgg(
 			"punchprawn_spawn_egg",
