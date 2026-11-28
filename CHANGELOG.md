@@ -29,6 +29,7 @@
 	- Touching it is like touching Honey, making you slide down
 - Critter Catcher
 	- Bug net that's required to pick up entities that also exist as items, such as Filterfeeders and the Parry Platypus
+- Hopping Spiders have an entity now
 
 ### Changed
 
