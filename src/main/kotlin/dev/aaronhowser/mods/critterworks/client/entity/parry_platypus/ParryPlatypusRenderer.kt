@@ -1,7 +1,7 @@
 package dev.aaronhowser.mods.critterworks.client.entity.parry_platypus
 
 import com.mojang.blaze3d.vertex.PoseStack
-import dev.aaronhowser.mods.critterworks.entity.parry_platypus.ParryPlatypusEntity
+import dev.aaronhowser.mods.critterworks.entity.ParryPlatypusEntity
 import net.minecraft.client.renderer.entity.EntityRendererProvider
 import net.minecraft.core.BlockPos
 import software.bernie.geckolib.cache.`object`.BakedGeoModel

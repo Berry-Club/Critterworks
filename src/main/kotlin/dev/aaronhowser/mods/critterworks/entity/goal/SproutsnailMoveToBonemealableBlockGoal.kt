@@ -1,13 +1,14 @@
-package dev.aaronhowser.mods.critterworks.entity.sproutsnail.goal
+package dev.aaronhowser.mods.critterworks.entity.goal
 
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isBlock
 import dev.aaronhowser.mods.critterworks.datagen.tag.ModBlockTagsProvider
-import dev.aaronhowser.mods.critterworks.entity.sproutsnail.SproutsnailEntity
+import dev.aaronhowser.mods.critterworks.entity.SproutsnailEntity
 import net.minecraft.core.BlockPos
 import net.minecraft.world.entity.ai.goal.Goal
 import net.minecraft.world.level.block.BonemealableBlock
 import net.minecraft.world.level.pathfinder.Path
-import java.util.*
+import java.util.EnumSet
+import kotlin.collections.iterator
 
 class SproutsnailMoveToBonemealableBlockGoal(
 	private val sproutsnail: SproutsnailEntity

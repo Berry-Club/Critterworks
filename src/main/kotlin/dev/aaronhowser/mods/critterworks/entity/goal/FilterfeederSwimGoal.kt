@@ -1,7 +1,7 @@
-package dev.aaronhowser.mods.critterworks.entity.filterfeeder.goal
+package dev.aaronhowser.mods.critterworks.entity.goal
 
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isFluid
-import dev.aaronhowser.mods.critterworks.entity.filterfeeder.FilterfeederEntity
+import dev.aaronhowser.mods.critterworks.entity.FilterfeederEntity
 import net.minecraft.core.BlockPos
 import net.minecraft.tags.FluidTags
 import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal

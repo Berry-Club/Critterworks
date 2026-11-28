@@ -1,7 +1,7 @@
 package dev.aaronhowser.mods.critterworks.client.entity.punchprawn
 
 import dev.aaronhowser.mods.critterworks.Critterworks
-import dev.aaronhowser.mods.critterworks.entity.punchprawn.PunchprawnEntity
+import dev.aaronhowser.mods.critterworks.entity.PunchprawnEntity
 import net.minecraft.util.Mth
 import software.bernie.geckolib.animation.AnimationState
 import software.bernie.geckolib.constant.DataTickets

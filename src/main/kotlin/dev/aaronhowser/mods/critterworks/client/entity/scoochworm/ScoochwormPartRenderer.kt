@@ -4,8 +4,8 @@ import com.mojang.blaze3d.vertex.PoseStack
 import dev.aaronhowser.mods.critterworks.client.entity.scoochworm.attachment.ScoochwormChunkLoaderLayer
 import dev.aaronhowser.mods.critterworks.client.entity.scoochworm.attachment.ScoochwormLockboxLayer
 import dev.aaronhowser.mods.critterworks.client.entity.scoochworm.attachment.ScoochwormSaddleLayer
-import dev.aaronhowser.mods.critterworks.entity.scoochworm.ScoochwormEntity
-import dev.aaronhowser.mods.critterworks.entity.scoochworm.ScoochwormPartEntity
+import dev.aaronhowser.mods.critterworks.entity.ScoochwormEntity
+import dev.aaronhowser.mods.critterworks.entity.ScoochwormPartEntity
 import net.minecraft.client.renderer.entity.EntityRendererProvider
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.util.Mth

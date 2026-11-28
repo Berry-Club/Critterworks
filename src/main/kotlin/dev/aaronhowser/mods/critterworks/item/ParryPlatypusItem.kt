@@ -6,7 +6,7 @@ import dev.aaronhowser.mods.critterworks.client.item.parry_platypus.ParryPlatypu
 import dev.aaronhowser.mods.critterworks.config.ServerConfig
 import dev.aaronhowser.mods.critterworks.datagen.ModDamageTypes
 import dev.aaronhowser.mods.critterworks.entity.CatchableMob
-import dev.aaronhowser.mods.critterworks.entity.parry_platypus.ParryPlatypusEntity
+import dev.aaronhowser.mods.critterworks.entity.ParryPlatypusEntity
 import dev.aaronhowser.mods.critterworks.registry.ModDataComponents
 import dev.aaronhowser.mods.critterworks.registry.ModEntityTypes
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer

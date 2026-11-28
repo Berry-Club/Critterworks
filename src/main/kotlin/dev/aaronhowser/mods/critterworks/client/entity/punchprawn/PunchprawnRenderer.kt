@@ -1,7 +1,7 @@
 package dev.aaronhowser.mods.critterworks.client.entity.punchprawn
 
 import com.mojang.blaze3d.vertex.PoseStack
-import dev.aaronhowser.mods.critterworks.entity.punchprawn.PunchprawnEntity
+import dev.aaronhowser.mods.critterworks.entity.PunchprawnEntity
 import net.minecraft.client.renderer.entity.EntityRendererProvider
 import software.bernie.geckolib.cache.`object`.BakedGeoModel
 import software.bernie.geckolib.renderer.GeoEntityRenderer

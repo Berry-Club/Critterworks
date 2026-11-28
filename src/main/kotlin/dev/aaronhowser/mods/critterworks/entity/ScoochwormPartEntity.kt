@@ -1,4 +1,4 @@
-package dev.aaronhowser.mods.critterworks.entity.scoochworm
+package dev.aaronhowser.mods.critterworks.entity
 
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isClientSide
 import dev.aaronhowser.mods.critterworks.entity.scoochworm.attachment.ScoochwormAttachment

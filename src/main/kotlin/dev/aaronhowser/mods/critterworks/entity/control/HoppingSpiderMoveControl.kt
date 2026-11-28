@@ -1,6 +1,6 @@
-package dev.aaronhowser.mods.critterworks.entity.hopping_spider.control
+package dev.aaronhowser.mods.critterworks.entity.control
 
-import dev.aaronhowser.mods.critterworks.entity.hopping_spider.HoppingSpiderEntity
+import dev.aaronhowser.mods.critterworks.entity.HoppingSpiderEntity
 import net.minecraft.world.entity.ai.control.MoveControl
 import net.minecraft.world.phys.Vec3
 import kotlin.math.min

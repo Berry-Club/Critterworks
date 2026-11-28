@@ -1,7 +1,7 @@
 package dev.aaronhowser.mods.critterworks.client.item.filterfeeder
 
 import dev.aaronhowser.mods.critterworks.Critterworks
-import dev.aaronhowser.mods.critterworks.entity.filterfeeder.FilterfeederEntity
+import dev.aaronhowser.mods.critterworks.entity.FilterfeederEntity
 import dev.aaronhowser.mods.critterworks.item.FilterfeederItem
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.util.Mth

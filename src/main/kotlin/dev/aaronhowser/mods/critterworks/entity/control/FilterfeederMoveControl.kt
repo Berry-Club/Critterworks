@@ -1,6 +1,6 @@
-package dev.aaronhowser.mods.critterworks.entity.filterfeeder.control
+package dev.aaronhowser.mods.critterworks.entity.control
 
-import dev.aaronhowser.mods.critterworks.entity.filterfeeder.FilterfeederEntity
+import dev.aaronhowser.mods.critterworks.entity.FilterfeederEntity
 import net.minecraft.util.Mth
 import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.entity.ai.control.MoveControl
@@ -39,8 +39,8 @@ class FilterfeederMoveControl(
 			val verticalMovement = if (isWithinFloorRange) {
 				val distance = sqrt(
 					horizontalDifference * horizontalDifference
-						+ verticalDifference * verticalDifference
-						+ depthDifference * depthDifference
+							+ verticalDifference * verticalDifference
+							+ depthDifference * depthDifference
 				)
 
 				filterfeeder.speed * (verticalDifference / distance) * 0.1

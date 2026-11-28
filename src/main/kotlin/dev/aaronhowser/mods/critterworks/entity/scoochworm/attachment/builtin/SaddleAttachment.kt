@@ -1,6 +1,6 @@
 package dev.aaronhowser.mods.critterworks.entity.scoochworm.attachment.builtin
 
-import dev.aaronhowser.mods.critterworks.entity.scoochworm.ScoochwormPartEntity
+import dev.aaronhowser.mods.critterworks.entity.ScoochwormPartEntity
 import dev.aaronhowser.mods.critterworks.entity.scoochworm.attachment.ItemStackScoochwormAttachment
 import dev.aaronhowser.mods.critterworks.entity.scoochworm.attachment.data.SaddleAttachmentData
 import dev.aaronhowser.mods.critterworks.entity.scoochworm.attachment.data.SyncedAttachmentData

@@ -1,7 +1,7 @@
 package dev.aaronhowser.mods.critterworks.client.entity.filterfeeder
 
 import dev.aaronhowser.mods.critterworks.Critterworks
-import dev.aaronhowser.mods.critterworks.entity.filterfeeder.FilterfeederEntity
+import dev.aaronhowser.mods.critterworks.entity.FilterfeederEntity
 import net.minecraft.resources.ResourceLocation
 import software.bernie.geckolib.model.DefaultedEntityGeoModel
 

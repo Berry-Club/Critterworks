@@ -1,6 +1,6 @@
 package dev.aaronhowser.mods.critterworks.entity.scoochworm.attachment
 
-import dev.aaronhowser.mods.critterworks.entity.scoochworm.ScoochwormPartEntity
+import dev.aaronhowser.mods.critterworks.entity.ScoochwormPartEntity
 import dev.aaronhowser.mods.critterworks.entity.scoochworm.attachment.builtin.NoAttachment
 import dev.aaronhowser.mods.critterworks.entity.scoochworm.attachment.data.SyncedAttachmentData
 import dev.aaronhowser.mods.critterworks.entity.scoochworm.data.ScoochwormSegment

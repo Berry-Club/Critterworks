@@ -1,12 +1,11 @@
-package dev.aaronhowser.mods.critterworks.entity.hopping_spider
+package dev.aaronhowser.mods.critterworks.entity
 
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.getDefaultInstance
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.random
 import dev.aaronhowser.mods.aaron.registry.actual.AaronAttributes
-import dev.aaronhowser.mods.critterworks.entity.CatchableMob
-import dev.aaronhowser.mods.critterworks.entity.hopping_spider.control.HoppingSpiderMoveControl
-import dev.aaronhowser.mods.critterworks.entity.hopping_spider.goal.HoppingSpiderInspectItemGoal
-import dev.aaronhowser.mods.critterworks.entity.hopping_spider.goal.HoppingSpiderWanderGoal
+import dev.aaronhowser.mods.critterworks.entity.control.HoppingSpiderMoveControl
+import dev.aaronhowser.mods.critterworks.entity.goal.HoppingSpiderInspectItemGoal
+import dev.aaronhowser.mods.critterworks.entity.goal.HoppingSpiderWanderGoal
 import dev.aaronhowser.mods.critterworks.registry.ModItems
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.world.entity.EntityType
@@ -27,7 +26,7 @@ import software.bernie.geckolib.animation.AnimationState
 import software.bernie.geckolib.animation.PlayState
 import software.bernie.geckolib.animation.RawAnimation
 import software.bernie.geckolib.util.GeckoLibUtil
-import java.util.*
+import java.util.UUID
 
 class HoppingSpiderEntity(
 	entityType: EntityType<out HoppingSpiderEntity>,

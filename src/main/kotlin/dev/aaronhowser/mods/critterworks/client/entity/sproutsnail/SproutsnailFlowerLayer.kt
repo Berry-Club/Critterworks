@@ -1,7 +1,7 @@
 package dev.aaronhowser.mods.critterworks.client.entity.sproutsnail
 
 import com.mojang.blaze3d.vertex.PoseStack
-import dev.aaronhowser.mods.critterworks.entity.sproutsnail.SproutsnailEntity
+import dev.aaronhowser.mods.critterworks.entity.SproutsnailEntity
 import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.MultiBufferSource
 import net.minecraft.client.renderer.texture.OverlayTexture

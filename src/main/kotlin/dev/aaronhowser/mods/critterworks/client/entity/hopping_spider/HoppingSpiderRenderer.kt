@@ -1,6 +1,6 @@
 package dev.aaronhowser.mods.critterworks.client.entity.hopping_spider
 
-import dev.aaronhowser.mods.critterworks.entity.hopping_spider.HoppingSpiderEntity
+import dev.aaronhowser.mods.critterworks.entity.HoppingSpiderEntity
 import net.minecraft.client.renderer.entity.EntityRendererProvider
 import software.bernie.geckolib.renderer.GeoEntityRenderer
 

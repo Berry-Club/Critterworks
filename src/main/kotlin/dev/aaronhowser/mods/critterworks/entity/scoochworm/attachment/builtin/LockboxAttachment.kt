@@ -2,7 +2,7 @@ package dev.aaronhowser.mods.critterworks.entity.scoochworm.attachment.builtin
 
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.nextRange
 import dev.aaronhowser.mods.critterworks.config.ServerConfig
-import dev.aaronhowser.mods.critterworks.entity.scoochworm.ScoochwormPartEntity
+import dev.aaronhowser.mods.critterworks.entity.ScoochwormPartEntity
 import dev.aaronhowser.mods.critterworks.entity.scoochworm.attachment.ItemStackScoochwormAttachment
 import dev.aaronhowser.mods.critterworks.entity.scoochworm.attachment.data.LockboxAttachmentData
 import dev.aaronhowser.mods.critterworks.entity.scoochworm.attachment.data.SyncedAttachmentData

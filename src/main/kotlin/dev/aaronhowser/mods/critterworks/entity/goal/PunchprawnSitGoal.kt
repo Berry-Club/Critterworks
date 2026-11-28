@@ -1,6 +1,6 @@
-package dev.aaronhowser.mods.critterworks.entity.punchprawn.goal
+package dev.aaronhowser.mods.critterworks.entity.goal
 
-import dev.aaronhowser.mods.critterworks.entity.punchprawn.PunchprawnEntity
+import dev.aaronhowser.mods.critterworks.entity.PunchprawnEntity
 import net.minecraft.world.entity.ai.goal.Goal
 import java.util.*
 

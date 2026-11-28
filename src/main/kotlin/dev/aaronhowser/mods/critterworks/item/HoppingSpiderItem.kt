@@ -3,7 +3,7 @@ package dev.aaronhowser.mods.critterworks.item
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.toComponent
 import dev.aaronhowser.mods.critterworks.client.item.hopping_spider.HoppingSpiderItemRenderer
 import dev.aaronhowser.mods.critterworks.entity.CatchableMob
-import dev.aaronhowser.mods.critterworks.entity.hopping_spider.HoppingSpiderEntity
+import dev.aaronhowser.mods.critterworks.entity.HoppingSpiderEntity
 import dev.aaronhowser.mods.critterworks.handler.spider.HoppingSpider
 import dev.aaronhowser.mods.critterworks.item.component.HoppingSpiderAnimation
 import dev.aaronhowser.mods.critterworks.registry.ModDataComponents

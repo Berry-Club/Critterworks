@@ -1,6 +1,6 @@
-package dev.aaronhowser.mods.critterworks.entity.hopping_spider.goal
+package dev.aaronhowser.mods.critterworks.entity.goal
 
-import dev.aaronhowser.mods.critterworks.entity.hopping_spider.HoppingSpiderEntity
+import dev.aaronhowser.mods.critterworks.entity.HoppingSpiderEntity
 import net.minecraft.world.entity.ai.goal.Goal
 import net.minecraft.world.entity.item.ItemEntity
 import java.util.*

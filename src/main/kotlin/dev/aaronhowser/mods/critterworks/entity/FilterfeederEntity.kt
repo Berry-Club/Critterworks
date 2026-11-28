@@ -1,4 +1,4 @@
-package dev.aaronhowser.mods.critterworks.entity.filterfeeder
+package dev.aaronhowser.mods.critterworks.entity
 
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.chance
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.getDefaultInstance
@@ -10,10 +10,9 @@ import dev.aaronhowser.mods.aaron.misc.AaronExtensions.toComponent
 import dev.aaronhowser.mods.critterworks.config.ServerConfig
 import dev.aaronhowser.mods.critterworks.datagen.language.ModEntityLang
 import dev.aaronhowser.mods.critterworks.datagen.tag.ModItemTagsProvider
-import dev.aaronhowser.mods.critterworks.entity.CatchableMob
-import dev.aaronhowser.mods.critterworks.entity.filterfeeder.control.FilterfeederMoveControl
-import dev.aaronhowser.mods.critterworks.entity.filterfeeder.goal.FilterfeederSwimGoal
-import dev.aaronhowser.mods.critterworks.entity.filterfeeder.goal.FilterfeederWaitForSandGoal
+import dev.aaronhowser.mods.critterworks.entity.control.FilterfeederMoveControl
+import dev.aaronhowser.mods.critterworks.entity.goal.FilterfeederSwimGoal
+import dev.aaronhowser.mods.critterworks.entity.goal.FilterfeederWaitForSandGoal
 import dev.aaronhowser.mods.critterworks.item.FilterfeederItem
 import dev.aaronhowser.mods.critterworks.registry.ModItems
 import net.minecraft.client.multiplayer.ClientLevel
@@ -47,7 +46,11 @@ import net.minecraft.world.level.ServerLevelAccessor
 import net.minecraft.world.phys.Vec3
 import software.bernie.geckolib.animatable.GeoEntity
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache
-import software.bernie.geckolib.animation.*
+import software.bernie.geckolib.animation.AnimatableManager
+import software.bernie.geckolib.animation.AnimationController
+import software.bernie.geckolib.animation.AnimationState
+import software.bernie.geckolib.animation.PlayState
+import software.bernie.geckolib.animation.RawAnimation
 import software.bernie.geckolib.util.GeckoLibUtil
 
 class FilterfeederEntity(

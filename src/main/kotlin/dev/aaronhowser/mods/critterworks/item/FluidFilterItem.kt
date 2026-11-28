@@ -4,7 +4,7 @@ import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isServerSide
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.toComponent
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.toGrayComponent
 import dev.aaronhowser.mods.critterworks.datagen.language.ModMenuLang
-import dev.aaronhowser.mods.critterworks.entity.filterfeeder.FilterfeederEntity
+import dev.aaronhowser.mods.critterworks.entity.FilterfeederEntity
 import dev.aaronhowser.mods.critterworks.item.component.FluidFilterComponent
 import dev.aaronhowser.mods.critterworks.item.component.FluidFilterEntry
 import dev.aaronhowser.mods.critterworks.menu.fluid_filter.FluidFilterMenu

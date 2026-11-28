@@ -2,7 +2,7 @@ package dev.aaronhowser.mods.critterworks.mixin;
 
 import dev.aaronhowser.mods.critterworks.client.entity.scoochworm.ScoochwormModel;
 import dev.aaronhowser.mods.critterworks.config.ClientConfig;
-import dev.aaronhowser.mods.critterworks.entity.scoochworm.ScoochwormPartEntity;
+import dev.aaronhowser.mods.critterworks.entity.ScoochwormPartEntity;
 import net.minecraft.client.Camera;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;

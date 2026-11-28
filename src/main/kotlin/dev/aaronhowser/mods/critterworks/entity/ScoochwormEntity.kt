@@ -1,4 +1,4 @@
-package dev.aaronhowser.mods.critterworks.entity.scoochworm
+package dev.aaronhowser.mods.critterworks.entity
 
 import com.mojang.math.Constants
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isBlock
@@ -10,11 +10,11 @@ import dev.aaronhowser.mods.aaron.misc.AaronExtensions.toVec3
 import dev.aaronhowser.mods.critterworks.advancement.ModAdvancements
 import dev.aaronhowser.mods.critterworks.block.base.ScoochwormTravelBlock
 import dev.aaronhowser.mods.critterworks.datagen.tag.ModBlockTagsProvider
-import dev.aaronhowser.mods.critterworks.entity.scoochworm.control.ScoochwormStemMoveControl
+import dev.aaronhowser.mods.critterworks.entity.control.ScoochwormStemMoveControl
 import dev.aaronhowser.mods.critterworks.entity.scoochworm.data.*
-import dev.aaronhowser.mods.critterworks.entity.scoochworm.goal.ScoochwormLookAtFoodGoal
-import dev.aaronhowser.mods.critterworks.entity.scoochworm.goal.ScoochwormTravelGoal
-import dev.aaronhowser.mods.critterworks.entity.scoochworm.goal.ScoochwormWanderGoal
+import dev.aaronhowser.mods.critterworks.entity.goal.ScoochwormLookAtFoodGoal
+import dev.aaronhowser.mods.critterworks.entity.goal.ScoochwormTravelGoal
+import dev.aaronhowser.mods.critterworks.entity.goal.ScoochwormWanderGoal
 import dev.aaronhowser.mods.critterworks.registry.ModDataComponents
 import dev.aaronhowser.mods.critterworks.registry.ModEntityTypes
 import dev.aaronhowser.mods.critterworks.registry.ModSoundEvents

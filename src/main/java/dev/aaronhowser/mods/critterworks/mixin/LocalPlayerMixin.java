@@ -1,6 +1,6 @@
 package dev.aaronhowser.mods.critterworks.mixin;
 
-import dev.aaronhowser.mods.critterworks.entity.filterfeeder.FilterfeederEntity;
+import dev.aaronhowser.mods.critterworks.entity.FilterfeederEntity;
 import net.minecraft.client.player.LocalPlayer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
