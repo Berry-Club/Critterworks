@@ -55,31 +55,26 @@ interface CatchableMob {
 			entityType: EntityType<out T>
 		): Boolean where T : Mob, T : CatchableMob {
 			val level = itemEntity.level()
-			var remainingEntityCount = stack.count
 
-			while (remainingEntityCount > 0) {
-				val mob = entityType.create(level) ?: return false
+			val mob = entityType.create(level) ?: return false
 
-				val dx = level.random.nextRange(-0.1, 0.1)
-				val dz = level.random.nextRange(-0.1, 0.1)
+			val dx = level.random.nextRange(-0.1, 0.1)
+			val dz = level.random.nextRange(-0.1, 0.1)
 
-				mob.moveTo(
-					itemEntity.x + dx,
-					itemEntity.y,
-					itemEntity.z + dz,
-					itemEntity.yRot,
-					itemEntity.xRot
-				)
+			mob.moveTo(
+				itemEntity.x + dx,
+				itemEntity.y,
+				itemEntity.z + dz,
+				itemEntity.yRot,
+				itemEntity.xRot
+			)
 
-				mob.setCaughtItemStack(stack.copyWithCount(1))
+			mob.setCaughtItemStack(stack.copyWithCount(1))
 
-				if (!level.addFreshEntity(mob)) return false
+			if (!level.addFreshEntity(mob)) return false
 
-				stack.shrink(1)
-				remainingEntityCount--
-			}
-
-			itemEntity.discard()
+			stack.shrink(1)
+			if (stack.isEmpty) itemEntity.discard()
 			return true
 		}
 
