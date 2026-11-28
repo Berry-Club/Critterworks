@@ -19,13 +19,13 @@ class HoppingSpiderWanderGoal(
 
 	override fun canUse(): Boolean {
 		if (!hoppingSpider.onGround() || hoppingSpider.hasControllingPassenger()) return false
-		if (hoppingSpider.noActionTime >= MAXIMUM_NO_ACTION_TIME) return false
-		if (!hoppingSpider.random.oneIn(reducedTickDelay(WANDER_ATTEMPT_INTERVAL))) return false
+		if (hoppingSpider.noActionTime >= 100) return false
+		if (!hoppingSpider.random.oneIn(reducedTickDelay(100))) return false
 
 		destination = DefaultRandomPos.getPos(
 			hoppingSpider,
-			HORIZONTAL_SEARCH_DISTANCE,
-			VERTICAL_SEARCH_DISTANCE
+			6,
+			2
 		)
 
 		return destination != null
@@ -38,7 +38,7 @@ class HoppingSpiderWanderGoal(
 
 	override fun start() {
 		val destination = this.destination ?: return
-		hoppingSpider.hoppingMoveControl.moveTo(destination, WALKING_SPEED)
+		hoppingSpider.hoppingMoveControl.moveTo(destination, 1.0)
 	}
 
 	override fun stop() {
@@ -46,11 +46,4 @@ class HoppingSpiderWanderGoal(
 		hoppingSpider.hoppingMoveControl.stop()
 	}
 
-	companion object {
-		private const val WALKING_SPEED = 1.0
-		private const val WANDER_ATTEMPT_INTERVAL = 100
-		private const val MAXIMUM_NO_ACTION_TIME = 100
-		private const val HORIZONTAL_SEARCH_DISTANCE = 6
-		private const val VERTICAL_SEARCH_DISTANCE = 2
-	}
 }

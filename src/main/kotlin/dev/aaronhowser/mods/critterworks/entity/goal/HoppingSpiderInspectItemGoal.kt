@@ -23,12 +23,12 @@ class HoppingSpiderInspectItemGoal(
 
 	override fun canUse(): Boolean {
 		if (!hoppingSpider.onGround()) return false
-		if (!hoppingSpider.random.oneIn(INSPECT_ATTEMPT_INTERVAL)) return false
+		if (!hoppingSpider.random.oneIn(80)) return false
 
-		itemEntity = hoppingSpider.chooseInterestingItem(SEARCH_DISTANCE) ?: return false
-		shouldApproach = hoppingSpider.random.oneIn(APPROACH_CHANCE)
+		itemEntity = hoppingSpider.chooseInterestingItem(10.0) ?: return false
+		shouldApproach = hoppingSpider.random.oneIn(3)
 		remainingInspectTicks = if (shouldApproach) {
-			MAXIMUM_APPROACH_TICKS
+			200
 		} else {
 			getLookTicks()
 		}
@@ -41,7 +41,7 @@ class HoppingSpiderInspectItemGoal(
 
 		return remainingInspectTicks > 0
 			&& itemEntity.isAlive
-			&& hoppingSpider.distanceToSqr(itemEntity) <= SEARCH_DISTANCE_SQUARED
+			&& hoppingSpider.distanceToSqr(itemEntity) <= 100.0
 	}
 
 	override fun start() {
@@ -96,30 +96,21 @@ class HoppingSpiderInspectItemGoal(
 	private fun lookAtItem(itemEntity: ItemEntity) {
 		hoppingSpider.lookControl.setLookAt(
 			itemEntity,
-			MAXIMUM_HEAD_ROTATION,
-			MAXIMUM_HEAD_PITCH
+			90f,
+			90f
 		)
 	}
 
 	private fun getLookTicks(): Int {
 		return hoppingSpider.random.nextRange(
-			MINIMUM_LOOK_TICKS,
-			MAXIMUM_LOOK_TICKS + 1
+			30,
+			71
 		)
 	}
 
 	companion object {
-		private const val SEARCH_DISTANCE = 10.0
-		private const val SEARCH_DISTANCE_SQUARED = SEARCH_DISTANCE * SEARCH_DISTANCE
 		private const val ARRIVAL_DISTANCE_SQUARED = 2.25
-		private const val INSPECT_ATTEMPT_INTERVAL = 80
-		private const val APPROACH_CHANCE = 3
-		private const val MAXIMUM_APPROACH_TICKS = 200
-		private const val MINIMUM_LOOK_TICKS = 30
-		private const val MAXIMUM_LOOK_TICKS = 70
 		private const val MOVEMENT_SPEED = 1.0
 		private const val MOVEMENT_UPDATE_INTERVAL = 10
-		private const val MAXIMUM_HEAD_ROTATION = 90f
-		private const val MAXIMUM_HEAD_PITCH = 90f
 	}
 }

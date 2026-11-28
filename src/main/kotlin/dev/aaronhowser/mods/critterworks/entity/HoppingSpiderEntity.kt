@@ -68,7 +68,7 @@ class HoppingSpiderEntity(
 		val chosenItem = if (differentItems.isNotEmpty()) {
 			differentItems.random(random)
 		} else {
-			if (!random.oneIn(SAME_ITEM_RECONSIDERATION_CHANCE)) return null
+			if (!random.oneIn(4)) return null
 			validItems.random(random)
 		}
 
@@ -132,7 +132,6 @@ class HoppingSpiderEntity(
 		const val HEIGHT = 0.5f
 		const val MAX_HEALTH = 4f
 		private const val SPIDER_STACK_TAG = "SpiderStack"
-		private const val SAME_ITEM_RECONSIDERATION_CHANCE = 4
 
 		private val WALK_ANIMATION: RawAnimation =
 			RawAnimation.begin()
