@@ -1,7 +1,6 @@
 package dev.aaronhowser.mods.critterworks.entity.hopping_spider.goal
 
 import dev.aaronhowser.mods.critterworks.entity.hopping_spider.HoppingSpiderEntity
-import dev.aaronhowser.mods.critterworks.entity.hopping_spider.HoppingSpiderMovement
 import net.minecraft.world.entity.ai.goal.Goal
 import net.minecraft.world.entity.item.ItemEntity
 import java.util.*
@@ -11,10 +10,10 @@ class HoppingSpiderInspectItemGoal(
 	private val hoppingSpider: HoppingSpiderEntity
 ) : Goal() {
 
-	private val movement = HoppingSpiderMovement(hoppingSpider)
 	private var itemEntity: ItemEntity? = null
 	private var shouldApproach = false
 	private var remainingInspectTicks = 0
+	private var nextMovementUpdateTick = 0
 
 	init {
 		flags = EnumSet.of(Flag.MOVE, Flag.LOOK, Flag.JUMP)
@@ -45,9 +44,13 @@ class HoppingSpiderInspectItemGoal(
 
 	override fun start() {
 		val itemEntity = this.itemEntity ?: return
+		lookAtItem(itemEntity)
 
 		if (shouldApproach && hoppingSpider.distanceToSqr(itemEntity) > ARRIVAL_DISTANCE_SQUARED) {
-			if (movement.start(itemEntity.position(), MOVEMENT_SPEED)) return
+			if (hoppingSpider.hoppingMoveControl.moveTo(itemEntity.position(), MOVEMENT_SPEED)) {
+				nextMovementUpdateTick = hoppingSpider.tickCount + MOVEMENT_UPDATE_INTERVAL
+				return
+			}
 		}
 
 		finishApproaching()
@@ -56,19 +59,20 @@ class HoppingSpiderInspectItemGoal(
 	override fun tick() {
 		val itemEntity = this.itemEntity ?: return
 
-		hoppingSpider.lookControl.setLookAt(itemEntity, MAXIMUM_HEAD_ROTATION, MAXIMUM_HEAD_PITCH)
+		lookAtItem(itemEntity)
 		remainingInspectTicks--
 
 		if (!shouldApproach) return
-
-		movement.tick()
 
 		if (hoppingSpider.distanceToSqr(itemEntity) <= ARRIVAL_DISTANCE_SQUARED) {
 			finishApproaching()
 			return
 		}
 
-		if (movement.isDone() && !movement.start(itemEntity.position(), MOVEMENT_SPEED)) {
+		if (hoppingSpider.tickCount < nextMovementUpdateTick) return
+
+		nextMovementUpdateTick = hoppingSpider.tickCount + MOVEMENT_UPDATE_INTERVAL
+		if (!hoppingSpider.hoppingMoveControl.moveTo(itemEntity.position(), MOVEMENT_SPEED)) {
 			finishApproaching()
 		}
 	}
@@ -77,13 +81,22 @@ class HoppingSpiderInspectItemGoal(
 		itemEntity = null
 		shouldApproach = false
 		remainingInspectTicks = 0
-		movement.stop()
+		nextMovementUpdateTick = 0
+		hoppingSpider.hoppingMoveControl.stop()
 	}
 
 	private fun finishApproaching() {
 		shouldApproach = false
 		remainingInspectTicks = min(remainingInspectTicks, getLookTicks())
-		movement.stop()
+		hoppingSpider.hoppingMoveControl.stop()
+	}
+
+	private fun lookAtItem(itemEntity: ItemEntity) {
+		hoppingSpider.lookControl.setLookAt(
+			itemEntity,
+			MAXIMUM_HEAD_ROTATION,
+			MAXIMUM_HEAD_PITCH
+		)
 	}
 
 	private fun getLookTicks(): Int {
@@ -102,7 +115,8 @@ class HoppingSpiderInspectItemGoal(
 		private const val MINIMUM_LOOK_TICKS = 30
 		private const val MAXIMUM_LOOK_TICKS = 70
 		private const val MOVEMENT_SPEED = 1.0
-		private const val MAXIMUM_HEAD_ROTATION = 30f
-		private const val MAXIMUM_HEAD_PITCH = 30f
+		private const val MOVEMENT_UPDATE_INTERVAL = 10
+		private const val MAXIMUM_HEAD_ROTATION = 90f
+		private const val MAXIMUM_HEAD_PITCH = 90f
 	}
 }

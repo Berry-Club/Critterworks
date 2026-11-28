@@ -1,7 +1,6 @@
 package dev.aaronhowser.mods.critterworks.entity.hopping_spider.goal
 
 import dev.aaronhowser.mods.critterworks.entity.hopping_spider.HoppingSpiderEntity
-import dev.aaronhowser.mods.critterworks.entity.hopping_spider.HoppingSpiderMovement
 import net.minecraft.world.entity.ai.goal.Goal
 import net.minecraft.world.entity.ai.util.DefaultRandomPos
 import net.minecraft.world.phys.Vec3
@@ -11,7 +10,6 @@ class HoppingSpiderWanderGoal(
 	private val hoppingSpider: HoppingSpiderEntity
 ) : Goal() {
 
-	private val movement = HoppingSpiderMovement(hoppingSpider)
 	private var destination: Vec3? = null
 
 	init {
@@ -33,21 +31,18 @@ class HoppingSpiderWanderGoal(
 	}
 
 	override fun canContinueToUse(): Boolean {
-		return !hoppingSpider.hasControllingPassenger() && !movement.isDone()
+		return !hoppingSpider.hasControllingPassenger()
+			&& !hoppingSpider.hoppingMoveControl.isDone()
 	}
 
 	override fun start() {
 		val destination = this.destination ?: return
-		movement.start(destination, WALKING_SPEED)
-	}
-
-	override fun tick() {
-		movement.tick()
+		hoppingSpider.hoppingMoveControl.moveTo(destination, WALKING_SPEED)
 	}
 
 	override fun stop() {
 		destination = null
-		movement.stop()
+		hoppingSpider.hoppingMoveControl.stop()
 	}
 
 	companion object {

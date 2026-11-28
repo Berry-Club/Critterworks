@@ -4,6 +4,7 @@ import dev.aaronhowser.mods.aaron.misc.AaronExtensions.getDefaultInstance
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.random
 import dev.aaronhowser.mods.aaron.registry.actual.AaronAttributes
 import dev.aaronhowser.mods.critterworks.entity.CatchableMob
+import dev.aaronhowser.mods.critterworks.entity.hopping_spider.control.HoppingSpiderMoveControl
 import dev.aaronhowser.mods.critterworks.entity.hopping_spider.goal.HoppingSpiderInspectItemGoal
 import dev.aaronhowser.mods.critterworks.entity.hopping_spider.goal.HoppingSpiderWanderGoal
 import dev.aaronhowser.mods.critterworks.registry.ModItems
@@ -34,8 +35,13 @@ class HoppingSpiderEntity(
 ) : PathfinderMob(entityType, level), GeoEntity, CatchableMob {
 
 	private val animatableInstanceCache = GeckoLibUtil.createInstanceCache(this)
+	val hoppingMoveControl = HoppingSpiderMoveControl(this)
 	private var spiderStack = ItemStack.EMPTY
 	private var lastInterestingItemUuid: UUID? = null
+
+	init {
+		moveControl = hoppingMoveControl
+	}
 
 	override fun registerGoals() {
 		goalSelector.addGoal(1, HoppingSpiderInspectItemGoal(this))
