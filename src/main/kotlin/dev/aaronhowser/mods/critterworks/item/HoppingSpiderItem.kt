@@ -49,21 +49,11 @@ class HoppingSpiderItem(properties: Properties) : Item(properties), GeoItem, Equ
 		val level = entity.level()
 		if (level.isClientSide || entity.tickCount < SPAWN_DELAY_TICKS) return false
 
-		val spider = ModEntityTypes.HOPPING_SPIDER.get().create(level) ?: return false
-		spider.moveTo(
-			entity.x,
-			entity.y,
-			entity.z,
-			entity.yRot,
-			entity.xRot
+		return CatchableMob.spawnFromItemStack(
+			stack,
+			entity,
+			ModEntityTypes.HOPPING_SPIDER.get()
 		)
-
-		spider.setSpiderStack(stack.copy())
-
-		if (!level.addFreshEntity(spider)) return false
-
-		entity.discard()
-		return true
 	}
 
 	override fun getEquipmentSlot(): EquipmentSlot {
@@ -107,7 +97,6 @@ class HoppingSpiderItem(properties: Properties) : Item(properties), GeoItem, Equ
 
 		val DEFAULT_PROPERTIES = {
 			Properties()
-				.stacksTo(1)
 				.component(ModDataComponents.ENTITY_HEALTH, HoppingSpiderEntity.MAX_HEALTH)
 		}
 

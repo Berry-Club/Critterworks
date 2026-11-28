@@ -117,20 +117,11 @@ class ParryPlatypusItem(properties: Properties) : ShieldItem(properties), GeoIte
 		val level = entity.level()
 		if (level.isClientSide || entity.tickCount < SPAWN_DELAY_TICKS) return false
 
-		val platypus = ModEntityTypes.PARRY_PLATYPUS.get().create(level) ?: return false
-		platypus.moveTo(
-			entity.x,
-			entity.y,
-			entity.z,
-			entity.yRot,
-			entity.xRot
+		return CatchableMob.spawnFromItemStack(
+			stack,
+			entity,
+			ModEntityTypes.PARRY_PLATYPUS.get()
 		)
-
-		platypus.setPlatypusStack(stack.copy())
-
-		if (!level.addFreshEntity(platypus)) return false
-		entity.discard()
-		return true
 	}
 
 	override fun releaseUsing(

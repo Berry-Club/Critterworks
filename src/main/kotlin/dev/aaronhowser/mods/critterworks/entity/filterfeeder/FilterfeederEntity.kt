@@ -88,7 +88,7 @@ class FilterfeederEntity(
 		return InteractionResult.SUCCESS
 	}
 
-	fun setFilterStack(stack: ItemStack) {
+	override fun setCaughtItemStack(stack: ItemStack) {
 		filterStack = stack.copy()
 
 		val filterItem = stack.item

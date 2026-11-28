@@ -38,21 +38,11 @@ abstract class FilterfeederItem(
 		val level = entity.level()
 		if (level.isClientSide || !entity.isInWater) return false
 
-		val filterfeeder = ModEntityTypes.FILTERFEEDER.get().create(level) ?: return false
-		filterfeeder.moveTo(
-			entity.x,
-			entity.y,
-			entity.z,
-			entity.yRot,
-			entity.xRot
+		return CatchableMob.spawnFromItemStack(
+			stack,
+			entity,
+			ModEntityTypes.FILTERFEEDER.get()
 		)
-
-		filterfeeder.setFilterStack(stack.copy())
-
-		if (!level.addFreshEntity(filterfeeder)) return false
-
-		entity.discard()
-		return true
 	}
 
 	override fun createGeoRenderer(consumer: Consumer<GeoRenderProvider>) {

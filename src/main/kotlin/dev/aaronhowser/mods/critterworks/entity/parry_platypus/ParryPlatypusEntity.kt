@@ -65,7 +65,7 @@ class ParryPlatypusEntity(
 		return stack.isItem(ModItemTagsProvider.PLATYPUS_FOOD)
 	}
 
-	fun setPlatypusStack(stack: ItemStack) {
+	override fun setCaughtItemStack(stack: ItemStack) {
 		platypusStack = stack.copy()
 		loadItemData(stack)
 	}

@@ -3,11 +3,15 @@ package dev.aaronhowser.mods.critterworks.entity
 import dev.aaronhowser.mods.critterworks.registry.ModDataComponents
 import net.minecraft.core.component.DataComponents
 import net.minecraft.util.Mth
+import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.Mob
+import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.item.ItemStack
 import kotlin.math.roundToInt
 
 interface CatchableMob {
+
+	fun setCaughtItemStack(stack: ItemStack)
 
 	fun getCaughtItemStack(): ItemStack
 
@@ -43,6 +47,36 @@ interface CatchableMob {
 
 	companion object {
 		private const val ITEM_BAR_WIDTH = 13
+
+		fun <T> spawnFromItemStack(
+			stack: ItemStack,
+			itemEntity: ItemEntity,
+			entityType: EntityType<out T>
+		): Boolean where T : Mob, T : CatchableMob {
+			val level = itemEntity.level()
+			var remainingEntityCount = stack.count
+
+			while (remainingEntityCount > 0) {
+				val mob = entityType.create(level) ?: return false
+				mob.moveTo(
+					itemEntity.x,
+					itemEntity.y,
+					itemEntity.z,
+					itemEntity.yRot,
+					itemEntity.xRot
+				)
+
+				mob.setCaughtItemStack(stack.copyWithCount(1))
+
+				if (!level.addFreshEntity(mob)) return false
+
+				stack.shrink(1)
+				remainingEntityCount--
+			}
+
+			itemEntity.discard()
+			return true
+		}
 
 		fun isHealthBarVisible(stack: ItemStack, maximumHealth: Float): Boolean {
 			return getHealth(stack, maximumHealth) < maximumHealth

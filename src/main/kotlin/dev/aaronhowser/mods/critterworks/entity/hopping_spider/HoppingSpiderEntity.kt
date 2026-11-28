@@ -37,7 +37,7 @@ class HoppingSpiderEntity(
 		goalSelector.addGoal(3, RandomLookAroundGoal(this))
 	}
 
-	fun setSpiderStack(stack: ItemStack) {
+	override fun setCaughtItemStack(stack: ItemStack) {
 		spiderStack = stack.copy()
 		loadItemData(stack)
 	}
