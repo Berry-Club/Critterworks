@@ -1,5 +1,7 @@
 package dev.aaronhowser.mods.critterworks.entity.goal
 
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.nextRange
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.oneIn
 import dev.aaronhowser.mods.critterworks.entity.HoppingSpiderEntity
 import net.minecraft.world.entity.ai.goal.Goal
 import net.minecraft.world.entity.item.ItemEntity
@@ -21,10 +23,10 @@ class HoppingSpiderInspectItemGoal(
 
 	override fun canUse(): Boolean {
 		if (!hoppingSpider.onGround()) return false
-		if (hoppingSpider.random.nextInt(INSPECT_ATTEMPT_INTERVAL) != 0) return false
+		if (!hoppingSpider.random.oneIn(INSPECT_ATTEMPT_INTERVAL)) return false
 
 		itemEntity = hoppingSpider.chooseInterestingItem(SEARCH_DISTANCE) ?: return false
-		shouldApproach = hoppingSpider.random.nextInt(APPROACH_CHANCE) == 0
+		shouldApproach = hoppingSpider.random.oneIn(APPROACH_CHANCE)
 		remainingInspectTicks = if (shouldApproach) {
 			MAXIMUM_APPROACH_TICKS
 		} else {
@@ -100,8 +102,9 @@ class HoppingSpiderInspectItemGoal(
 	}
 
 	private fun getLookTicks(): Int {
-		return MINIMUM_LOOK_TICKS + hoppingSpider.random.nextInt(
-			MAXIMUM_LOOK_TICKS - MINIMUM_LOOK_TICKS + 1
+		return hoppingSpider.random.nextRange(
+			MINIMUM_LOOK_TICKS,
+			MAXIMUM_LOOK_TICKS + 1
 		)
 	}
 

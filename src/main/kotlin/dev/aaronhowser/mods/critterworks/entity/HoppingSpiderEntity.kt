@@ -1,6 +1,7 @@
 package dev.aaronhowser.mods.critterworks.entity
 
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.getDefaultInstance
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.oneIn
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.random
 import dev.aaronhowser.mods.aaron.registry.actual.AaronAttributes
 import dev.aaronhowser.mods.critterworks.entity.control.HoppingSpiderMoveControl
@@ -67,7 +68,7 @@ class HoppingSpiderEntity(
 		val chosenItem = if (differentItems.isNotEmpty()) {
 			differentItems.random(random)
 		} else {
-			if (random.nextInt(SAME_ITEM_RECONSIDERATION_CHANCE) != 0) return null
+			if (!random.oneIn(SAME_ITEM_RECONSIDERATION_CHANCE)) return null
 			validItems.random(random)
 		}
 

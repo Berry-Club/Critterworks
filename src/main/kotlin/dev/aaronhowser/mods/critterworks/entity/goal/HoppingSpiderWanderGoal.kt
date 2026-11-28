@@ -1,5 +1,6 @@
 package dev.aaronhowser.mods.critterworks.entity.goal
 
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.oneIn
 import dev.aaronhowser.mods.critterworks.entity.HoppingSpiderEntity
 import net.minecraft.world.entity.ai.goal.Goal
 import net.minecraft.world.entity.ai.util.DefaultRandomPos
@@ -19,7 +20,7 @@ class HoppingSpiderWanderGoal(
 	override fun canUse(): Boolean {
 		if (!hoppingSpider.onGround() || hoppingSpider.hasControllingPassenger()) return false
 		if (hoppingSpider.noActionTime >= MAXIMUM_NO_ACTION_TIME) return false
-		if (hoppingSpider.random.nextInt(reducedTickDelay(WANDER_ATTEMPT_INTERVAL)) != 0) return false
+		if (!hoppingSpider.random.oneIn(reducedTickDelay(WANDER_ATTEMPT_INTERVAL))) return false
 
 		destination = DefaultRandomPos.getPos(
 			hoppingSpider,

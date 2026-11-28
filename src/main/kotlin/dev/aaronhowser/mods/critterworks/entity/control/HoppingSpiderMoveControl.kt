@@ -1,6 +1,8 @@
 package dev.aaronhowser.mods.critterworks.entity.control
 
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.nextRange
 import dev.aaronhowser.mods.critterworks.entity.HoppingSpiderEntity
+import net.minecraft.util.Mth
 import net.minecraft.world.entity.ai.control.MoveControl
 import net.minecraft.world.phys.Vec3
 import kotlin.math.min
@@ -13,7 +15,7 @@ class HoppingSpiderMoveControl(
 	private var destination: Vec3? = null
 	private var walkingSpeed = 0.0
 	private var hopTicks = 0
-	private var nextHopTick = 0
+	private var remainingHopCooldownTicks = 0
 
 	fun moveTo(destination: Vec3, walkingSpeed: Double): Boolean {
 		this.destination = destination
@@ -29,17 +31,38 @@ class HoppingSpiderMoveControl(
 		when (movementType) {
 			MovementType.NONE -> super.tick()
 			MovementType.WALKING -> {
-				if (!tryStartHopping()) {
-					super.tick()
-				}
+				tickWalking()
 			}
 
 			MovementType.HOPPING -> {
-				hopTicks++
-				if (hopTicks > 0 && hoppingSpider.onGround()) {
-					finishHopping()
-				}
+				tickHopping()
 			}
+		}
+	}
+
+	private fun tickWalking() {
+		if (hoppingSpider.navigation.isDone) {
+			super.tick()
+			return
+		}
+
+		if (remainingHopCooldownTicks > 0) {
+			remainingHopCooldownTicks--
+		}
+
+		if (tryStartHopping()) return
+
+		super.tick()
+		val destination = this.destination ?: return
+		faceDirection(destination.subtract(hoppingSpider.position()))
+	}
+
+	private fun tickHopping() {
+		hopTicks++
+		faceDirection(hoppingSpider.deltaMovement)
+
+		if (hopTicks > 0 && hoppingSpider.onGround()) {
+			finishHopping()
 		}
 	}
 
@@ -61,7 +84,7 @@ class HoppingSpiderMoveControl(
 
 	private fun tryStartHopping(): Boolean {
 		val destination = this.destination ?: return false
-		if (!hoppingSpider.onGround() || hoppingSpider.tickCount < nextHopTick) return false
+		if (!hoppingSpider.onGround() || remainingHopCooldownTicks > 0) return false
 
 		val direction = destination.subtract(hoppingSpider.position())
 		val horizontalDistance = direction.horizontalDistance()
@@ -87,6 +110,7 @@ class HoppingSpiderMoveControl(
 			VERTICAL_HOP_SPEED,
 			horizontalVelocity.z
 		)
+		faceDirection(horizontalVelocity)
 		hoppingSpider.setOnGround(false)
 		hoppingSpider.hasImpulse = true
 	}
@@ -94,8 +118,9 @@ class HoppingSpiderMoveControl(
 	private fun finishHopping() {
 		movementType = MovementType.NONE
 		hopTicks = 0
-		nextHopTick = hoppingSpider.tickCount + MINIMUM_HOP_COOLDOWN_TICKS + hoppingSpider.random.nextInt(
-			MAXIMUM_HOP_COOLDOWN_TICKS - MINIMUM_HOP_COOLDOWN_TICKS + 1
+		remainingHopCooldownTicks = hoppingSpider.random.nextRange(
+			MINIMUM_HOP_COOLDOWN_TICKS,
+			MAXIMUM_HOP_COOLDOWN_TICKS + 1
 		)
 
 		val destination = this.destination ?: return
@@ -136,6 +161,15 @@ class HoppingSpiderMoveControl(
 		return null
 	}
 
+	private fun faceDirection(direction: Vec3) {
+		if (direction.horizontalDistanceSqr() < MINIMUM_DIRECTION_LENGTH_SQUARED) return
+
+		val yaw = (Mth.atan2(direction.z, direction.x) * Mth.RAD_TO_DEG).toFloat() - 90f
+		hoppingSpider.yRot = yaw
+		hoppingSpider.yBodyRot = yaw
+		hoppingSpider.yHeadRot = yaw
+	}
+
 	private enum class MovementType {
 		NONE,
 		WALKING,
@@ -149,6 +183,7 @@ class HoppingSpiderMoveControl(
 		private const val GRAVITY_PER_TICK = 0.08
 		private const val VERTICAL_AIR_DRAG = 0.98
 		private const val MAXIMUM_HOP_TICKS = 30
+		private const val MINIMUM_DIRECTION_LENGTH_SQUARED = 1.0e-6
 		private const val MINIMUM_HOP_COOLDOWN_TICKS = 40
 		private const val MAXIMUM_HOP_COOLDOWN_TICKS = 120
 	}
