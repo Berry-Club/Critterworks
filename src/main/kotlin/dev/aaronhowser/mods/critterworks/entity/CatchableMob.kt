@@ -1,5 +1,6 @@
 package dev.aaronhowser.mods.critterworks.entity
 
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.nextRange
 import dev.aaronhowser.mods.critterworks.registry.ModDataComponents
 import net.minecraft.core.component.DataComponents
 import net.minecraft.util.Mth
@@ -58,10 +59,14 @@ interface CatchableMob {
 
 			while (remainingEntityCount > 0) {
 				val mob = entityType.create(level) ?: return false
+
+				val dx = level.random.nextRange(-0.1, 0.1)
+				val dz = level.random.nextRange(-0.1, 0.1)
+
 				mob.moveTo(
-					itemEntity.x,
+					itemEntity.x + dx,
 					itemEntity.y,
-					itemEntity.z,
+					itemEntity.z + dz,
 					itemEntity.yRot,
 					itemEntity.xRot
 				)
