@@ -9,19 +9,19 @@ import kotlin.math.abs
 
 object WebAnchorSupport {
 
-	/** Checks whether the point touches the requested face of any collision box in the block. */
+	/** Checks whether the point touches the requested face of any interaction box in the block. */
 	fun hasSupport(
 		level: Level,
 		blockPosition: BlockPos,
 		face: Direction,
 		contactPosition: Vec3
 	): Boolean {
-		val collisionShape = level.getBlockState(blockPosition)
-			.getCollisionShape(level, blockPosition)
-		if (collisionShape.isEmpty) return false
+		val interactionShape = level.getBlockState(blockPosition)
+			.getInteractionShape(level, blockPosition)
+		if (interactionShape.isEmpty) return false
 
 		val localPosition = contactPosition.subtract(Vec3.atLowerCornerOf(blockPosition))
-		for (bounds in collisionShape.toAabbs()) {
+		for (bounds in interactionShape.toAabbs()) {
 			if (!isWithinFaceBounds(bounds, localPosition, face.axis)) continue
 
 			val surfaceCoordinate = if (face.axisDirection == Direction.AxisDirection.POSITIVE) {
