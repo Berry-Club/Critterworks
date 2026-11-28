@@ -1,7 +1,11 @@
 package dev.aaronhowser.mods.critterworks.entity.hopping_spider
 
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.getDefaultInstance
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.random
+import dev.aaronhowser.mods.aaron.registry.actual.AaronAttributes
 import dev.aaronhowser.mods.critterworks.entity.CatchableMob
+import dev.aaronhowser.mods.critterworks.entity.hopping_spider.goal.HoppingSpiderInspectItemGoal
+import dev.aaronhowser.mods.critterworks.entity.hopping_spider.goal.HoppingSpiderWanderGoal
 import dev.aaronhowser.mods.critterworks.registry.ModItems
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.world.entity.EntityType
@@ -10,7 +14,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier
 import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal
-import net.minecraft.world.entity.ai.goal.RandomStrollGoal
+import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
@@ -22,6 +26,7 @@ import software.bernie.geckolib.animation.AnimationState
 import software.bernie.geckolib.animation.PlayState
 import software.bernie.geckolib.animation.RawAnimation
 import software.bernie.geckolib.util.GeckoLibUtil
+import java.util.*
 
 class HoppingSpiderEntity(
 	entityType: EntityType<out HoppingSpiderEntity>,
@@ -30,11 +35,43 @@ class HoppingSpiderEntity(
 
 	private val animatableInstanceCache = GeckoLibUtil.createInstanceCache(this)
 	private var spiderStack = ItemStack.EMPTY
+	private var lastInterestingItemUuid: UUID? = null
 
 	override fun registerGoals() {
-		goalSelector.addGoal(1, RandomStrollGoal(this, 1.0))
-		goalSelector.addGoal(2, LookAtPlayerGoal(this, Player::class.java, 6f))
-		goalSelector.addGoal(3, RandomLookAroundGoal(this))
+		goalSelector.addGoal(1, HoppingSpiderInspectItemGoal(this))
+		goalSelector.addGoal(2, HoppingSpiderWanderGoal(this))
+		goalSelector.addGoal(3, LookAtPlayerGoal(this, Player::class.java, 6f))
+		goalSelector.addGoal(4, RandomLookAroundGoal(this))
+	}
+
+	fun chooseInterestingItem(searchDistance: Double): ItemEntity? {
+		val nearbyItems = level().getEntitiesOfClass(
+			ItemEntity::class.java,
+			boundingBox.inflate(searchDistance)
+		)
+
+		val validItems = mutableListOf<ItemEntity>()
+		val differentItems = mutableListOf<ItemEntity>()
+
+		for (itemEntity in nearbyItems) {
+			if (!itemEntity.isAlive) continue
+
+			validItems.add(itemEntity)
+			if (itemEntity.uuid == lastInterestingItemUuid) continue
+			differentItems.add(itemEntity)
+		}
+
+		if (validItems.isEmpty()) return null
+
+		val chosenItem = if (differentItems.isNotEmpty()) {
+			differentItems.random(random)
+		} else {
+			if (random.nextInt(SAME_ITEM_RECONSIDERATION_CHANCE) != 0) return null
+			validItems.random(random)
+		}
+
+		lastInterestingItemUuid = chosenItem.uuid
+		return chosenItem
 	}
 
 	override fun setCaughtItemStack(stack: ItemStack) {
@@ -93,6 +130,7 @@ class HoppingSpiderEntity(
 		const val HEIGHT = 0.5f
 		const val MAX_HEALTH = 4f
 		private const val SPIDER_STACK_TAG = "SpiderStack"
+		private const val SAME_ITEM_RECONSIDERATION_CHANCE = 4
 
 		private val WALK_ANIMATION: RawAnimation =
 			RawAnimation.begin()
@@ -102,6 +140,7 @@ class HoppingSpiderEntity(
 			return createMobAttributes()
 				.add(Attributes.MAX_HEALTH, MAX_HEALTH.toDouble())
 				.add(Attributes.MOVEMENT_SPEED, 0.25)
+				.add(AaronAttributes.HORIZONTAL_AIR_DRAG, 1.0)
 				.build()
 		}
 	}
