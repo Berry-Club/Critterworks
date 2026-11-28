@@ -38,6 +38,13 @@
 	- Breed Spiders to get better stats?
 		- How would you even do that though?
 	- Make them look like hoppers, the thorax could look like an angled hopper
+- Entity form behavior
+	- Hop instead of walk, because name
+		- Maybe only sometimes
+	- They shouldn't be USEFUL, because they're meant to be used on webs
+	- Look at dropped items?
+		- Don't pick them up
+		- Maybe do that spider mating dance thing
 
 # Honeypot Ants
 
@@ -104,7 +111,7 @@
 - Maillard Mallard
 	- Duck that cooks food
 	- Drops pre-cooked chicken? or new roasted duck item or something
-    - Advancement named Magician's Red
+	- Advancement named Magician's Red
 - Thermite Termite
 	- Enemy that spawns in the Nether
 	- Cooks blasting recipes
