@@ -5,7 +5,7 @@ import dev.aaronhowser.mods.critterworks.entity.HoppingSpiderEntity
 import net.minecraft.util.Mth
 import net.minecraft.world.entity.ai.control.MoveControl
 import net.minecraft.world.phys.Vec3
-import kotlin.math.min
+import kotlin.math.abs
 
 class HoppingSpiderMoveControl(
 	private val hoppingSpider: HoppingSpiderEntity
@@ -88,29 +88,20 @@ class HoppingSpiderMoveControl(
 
 		val direction = destination.subtract(hoppingSpider.position())
 		val horizontalDistance = direction.horizontalDistance()
-		if (horizontalDistance < MINIMUM_HOP_DISTANCE) return false
+		if (horizontalDistance < 2.0) return false
 
-		val flightTicks = getFlightTicks(direction.y) ?: return false
-		startHopping(direction, horizontalDistance, flightTicks)
+		val launchVelocity = calculateLaunchVelocity(direction) ?: return false
+		startHopping(launchVelocity)
 		return true
 	}
 
-	private fun startHopping(direction: Vec3, horizontalDistance: Double, flightTicks: Double) {
+	private fun startHopping(launchVelocity: Vec3) {
 		movementType = MovementType.HOPPING
 		hopTicks = 0
 		hoppingSpider.navigation.stop()
 
-		val horizontalSpeed = min(horizontalDistance / flightTicks, MAXIMUM_HORIZONTAL_HOP_SPEED)
-		val horizontalVelocity = Vec3(direction.x, 0.0, direction.z)
-			.normalize()
-			.scale(horizontalSpeed)
-
-		hoppingSpider.deltaMovement = Vec3(
-			horizontalVelocity.x,
-			VERTICAL_HOP_SPEED,
-			horizontalVelocity.z
-		)
-		faceDirection(horizontalVelocity)
+		hoppingSpider.deltaMovement = launchVelocity
+		faceDirection(launchVelocity)
 		hoppingSpider.setOnGround(false)
 		hoppingSpider.hasImpulse = true
 	}
@@ -119,8 +110,8 @@ class HoppingSpiderMoveControl(
 		movementType = MovementType.NONE
 		hopTicks = 0
 		remainingHopCooldownTicks = hoppingSpider.random.nextRange(
-			MINIMUM_HOP_COOLDOWN_TICKS,
-			MAXIMUM_HOP_COOLDOWN_TICKS + 1
+			40,
+			121
 		)
 
 		val destination = this.destination ?: return
@@ -137,32 +128,98 @@ class HoppingSpiderMoveControl(
 		)
 	}
 
-	private fun getFlightTicks(verticalDistance: Double): Double? {
-		var verticalPosition = 0.0
-		var verticalVelocity = VERTICAL_HOP_SPEED
-		var reachedTargetHeight = verticalDistance <= 0.0
+	private fun calculateLaunchVelocity(direction: Vec3): Vec3? {
+		val horizontalDirection = Vec3(direction.x, 0.0, direction.z)
+			.normalize()
+
+		val baseLaunchDirection = horizontalDirection
+			.add(0.0, 1.0, 0.0)
+			.normalize()
+
+		val targetHorizontalDistance = direction.horizontalDistance()
+
+		var minimumScale = 0.1
+		var maximumScale = 0.71
+		var bestVelocity: Vec3? = null
+		var bestLandingError = Double.MAX_VALUE
+		var iteration = 0
+
+		while (iteration < 12) {
+			val scale = (minimumScale + maximumScale) / 2.0
+			val velocity = baseLaunchDirection.scale(scale)
+			val landingDistance = predictLandingDistance(velocity, direction.y)
+
+			if (landingDistance == null) {
+				minimumScale = scale
+				iteration++
+				continue
+			}
+
+			val landingError = abs(landingDistance - targetHorizontalDistance)
+			if (landingError < bestLandingError) {
+				bestLandingError = landingError
+				bestVelocity = velocity
+			}
+
+			if (landingDistance < targetHorizontalDistance) {
+				minimumScale = scale
+			} else {
+				maximumScale = scale
+			}
+
+			iteration++
+		}
+
+		if (bestLandingError > 0.5) return null
+		return bestVelocity
+	}
+
+	private fun predictLandingDistance(initialVelocity: Vec3, targetHeight: Double): Double? {
+		var position = Vec3.ZERO
+		var velocity = initialVelocity
+		var reachedTargetHeight = targetHeight <= 0.0
 		var ticks = 0
 
-		while (ticks < MAXIMUM_HOP_TICKS) {
-			verticalPosition += verticalVelocity
-			ticks++
+		while (ticks < 30) {
+			val previousPosition = position
+			position = position.add(velocity)
 
-			if (verticalPosition >= verticalDistance) {
+			if (position.y >= targetHeight) {
 				reachedTargetHeight = true
 			}
 
-			verticalVelocity = (verticalVelocity - GRAVITY_PER_TICK) * VERTICAL_AIR_DRAG
+			if (reachedTargetHeight && velocity.y < 0.0 && position.y <= targetHeight) {
+				val verticalMovement = position.y - previousPosition.y
+				if (abs(verticalMovement) < Mth.EPSILON) {
+					return position.horizontalDistance()
+				}
 
-			if (reachedTargetHeight && verticalVelocity < 0.0 && verticalPosition <= verticalDistance) {
-				return ticks.toDouble()
+				val landingProgress = Mth.clamp(
+					(targetHeight - previousPosition.y) / verticalMovement,
+					0.0,
+					1.0
+				)
+				return Mth.lerp(
+					landingProgress,
+					previousPosition.horizontalDistance(),
+					position.horizontalDistance()
+				)
 			}
+
+			velocity = Vec3(
+				velocity.x,
+				(velocity.y - 0.08) * 0.98,
+				velocity.z
+			)
+			ticks++
+
 		}
 
 		return null
 	}
 
 	private fun faceDirection(direction: Vec3) {
-		if (direction.horizontalDistanceSqr() < MINIMUM_DIRECTION_LENGTH_SQUARED) return
+		if (direction.horizontalDistanceSqr() < Mth.EPSILON) return
 
 		val yaw = (Mth.atan2(direction.z, direction.x) * Mth.RAD_TO_DEG).toFloat() - 90f
 		hoppingSpider.yRot = yaw
@@ -176,15 +233,4 @@ class HoppingSpiderMoveControl(
 		HOPPING
 	}
 
-	companion object {
-		private const val MINIMUM_HOP_DISTANCE = 2.0
-		private const val VERTICAL_HOP_SPEED = 0.5
-		private const val MAXIMUM_HORIZONTAL_HOP_SPEED = 0.5
-		private const val GRAVITY_PER_TICK = 0.08
-		private const val VERTICAL_AIR_DRAG = 0.98
-		private const val MAXIMUM_HOP_TICKS = 30
-		private const val MINIMUM_DIRECTION_LENGTH_SQUARED = 1.0e-6
-		private const val MINIMUM_HOP_COOLDOWN_TICKS = 40
-		private const val MAXIMUM_HOP_COOLDOWN_TICKS = 120
-	}
 }
