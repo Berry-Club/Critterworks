@@ -11,10 +11,10 @@ import dev.aaronhowser.mods.critterworks.advancement.ModAdvancements
 import dev.aaronhowser.mods.critterworks.block.base.ScoochwormTravelBlock
 import dev.aaronhowser.mods.critterworks.datagen.tag.ModBlockTagsProvider
 import dev.aaronhowser.mods.critterworks.entity.control.ScoochwormStemMoveControl
-import dev.aaronhowser.mods.critterworks.entity.scoochworm.data.*
 import dev.aaronhowser.mods.critterworks.entity.goal.ScoochwormLookAtFoodGoal
 import dev.aaronhowser.mods.critterworks.entity.goal.ScoochwormTravelGoal
 import dev.aaronhowser.mods.critterworks.entity.goal.ScoochwormWanderGoal
+import dev.aaronhowser.mods.critterworks.entity.scoochworm.data.*
 import dev.aaronhowser.mods.critterworks.registry.ModDataComponents
 import dev.aaronhowser.mods.critterworks.registry.ModEntityTypes
 import dev.aaronhowser.mods.critterworks.registry.ModSoundEvents

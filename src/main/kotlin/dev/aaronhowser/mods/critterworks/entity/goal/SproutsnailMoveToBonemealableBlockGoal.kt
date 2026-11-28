@@ -7,8 +7,7 @@ import net.minecraft.core.BlockPos
 import net.minecraft.world.entity.ai.goal.Goal
 import net.minecraft.world.level.block.BonemealableBlock
 import net.minecraft.world.level.pathfinder.Path
-import java.util.EnumSet
-import kotlin.collections.iterator
+import java.util.*
 
 class SproutsnailMoveToBonemealableBlockGoal(
 	private val sproutsnail: SproutsnailEntity

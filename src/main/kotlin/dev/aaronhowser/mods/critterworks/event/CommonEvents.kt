@@ -5,12 +5,7 @@ import dev.aaronhowser.mods.critterworks.Critterworks
 import dev.aaronhowser.mods.critterworks.command.ModCommands
 import dev.aaronhowser.mods.critterworks.config.ServerConfig
 import dev.aaronhowser.mods.critterworks.datagen.tag.ModDamageTypeTagsProvider
-import dev.aaronhowser.mods.critterworks.entity.FilterfeederEntity
-import dev.aaronhowser.mods.critterworks.entity.HoppingSpiderEntity
-import dev.aaronhowser.mods.critterworks.entity.ParryPlatypusEntity
-import dev.aaronhowser.mods.critterworks.entity.PunchprawnEntity
-import dev.aaronhowser.mods.critterworks.entity.ScoochwormEntity
-import dev.aaronhowser.mods.critterworks.entity.SproutsnailEntity
+import dev.aaronhowser.mods.critterworks.entity.*
 import dev.aaronhowser.mods.critterworks.handler.snail.EvilSnailHandler
 import dev.aaronhowser.mods.critterworks.handler.web.item.ItemWebHandler
 import dev.aaronhowser.mods.critterworks.handler.web.redstone.RedstoneWebHandler

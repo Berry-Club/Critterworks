@@ -39,8 +39,8 @@ class FilterfeederMoveControl(
 			val verticalMovement = if (isWithinFloorRange) {
 				val distance = sqrt(
 					horizontalDifference * horizontalDifference
-							+ verticalDifference * verticalDifference
-							+ depthDifference * depthDifference
+						+ verticalDifference * verticalDifference
+						+ depthDifference * depthDifference
 				)
 
 				filterfeeder.speed * (verticalDifference / distance) * 0.1

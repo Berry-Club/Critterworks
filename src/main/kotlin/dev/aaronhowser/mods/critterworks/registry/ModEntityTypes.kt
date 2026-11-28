@@ -1,13 +1,7 @@
 package dev.aaronhowser.mods.critterworks.registry
 
 import dev.aaronhowser.mods.critterworks.Critterworks
-import dev.aaronhowser.mods.critterworks.entity.FilterfeederEntity
-import dev.aaronhowser.mods.critterworks.entity.HoppingSpiderEntity
-import dev.aaronhowser.mods.critterworks.entity.ParryPlatypusEntity
-import dev.aaronhowser.mods.critterworks.entity.PunchprawnEntity
-import dev.aaronhowser.mods.critterworks.entity.ScoochwormEntity
-import dev.aaronhowser.mods.critterworks.entity.ScoochwormPartEntity
-import dev.aaronhowser.mods.critterworks.entity.SproutsnailEntity
+import dev.aaronhowser.mods.critterworks.entity.*
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntityType
