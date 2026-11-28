@@ -65,8 +65,8 @@ interface CatchableMob {
 				itemEntity.x + dx,
 				itemEntity.y,
 				itemEntity.z + dz,
-				itemEntity.yRot,
-				itemEntity.xRot
+				level.random.nextRange(0f, 360f),
+				0f
 			)
 
 			mob.setCaughtItemStack(stack.copyWithCount(1))
