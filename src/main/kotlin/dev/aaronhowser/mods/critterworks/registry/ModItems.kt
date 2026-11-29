@@ -39,12 +39,12 @@ object ModItems : AaronItemRegistry() {
 
 	val WEBSTONE_WEAVER: DeferredItem<WebstoneWeaverItem> =
 		register("webstone_weaver", ::WebstoneWeaverItem, WebstoneWeaverItem.DEFAULT_PROPERTIES)
+	val WEBSTONE_PROBE: DeferredItem<WebstoneProbeItem> =
+		register("webstone_probe", ::WebstoneProbeItem, PROPERTIES_SINGLE_STACK)
 	val DIRECTIONAL_ARACHNODE: DeferredItem<DirectionalArachnodeItem> =
 		register("directional_arachnode", ::DirectionalArachnodeItem)
 	val INVERTING_ARACHNODE: DeferredItem<InvertingArachnodeItem> =
 		register("inverting_arachnode", ::InvertingArachnodeItem)
-	val WEBSTONE_PROBE: DeferredItem<WebstoneProbeItem> =
-		register("webstone_probe", ::WebstoneProbeItem, PROPERTIES_SINGLE_STACK)
 
 	val SPARKPOLLEN_POUCH: DeferredItem<SparkpollenPouchItem> =
 		register("sparkpollen_pouch", ::SparkpollenPouchItem, SparkpollenPouchItem.DEFAULT_PROPERTIES)
