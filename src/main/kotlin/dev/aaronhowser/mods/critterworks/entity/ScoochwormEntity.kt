@@ -391,6 +391,13 @@ class ScoochwormEntity(
 		builder.define(DATA_COLOR, WormColor.GREEN.ordinal)
 	}
 
+	override fun onAddedToLevel() {
+		super.onAddedToLevel()
+
+		// Scoochworms have funky movement so using saved velocity can break stuff
+		deltaMovement = Vec3.ZERO
+	}
+
 	override fun readAdditionalSaveData(tag: CompoundTag) {
 		super.readAdditionalSaveData(tag)
 
