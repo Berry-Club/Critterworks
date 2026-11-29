@@ -44,6 +44,8 @@ class LockboxItem(
 		tooltipComponents: MutableList<Component>,
 		tooltipFlag: TooltipFlag
 	) {
+		tooltipComponents += ModMenuLang.LOCKBOX_INSTRUCTIONS.toGrayComponent()
+
 		val containerContents = stack.getOrDefault(
 			DataComponents.CONTAINER,
 			ItemContainerContents.EMPTY

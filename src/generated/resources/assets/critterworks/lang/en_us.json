@@ -242,6 +242,7 @@
   "tooltip.critterworks.filter.list_point": "• %s",
   "tooltip.critterworks.filter.require_components": "Require Matching Components",
   "tooltip.critterworks.filter.whitelist": "Whitelist",
+  "tooltip.critterworks.lockbox.instructions": "Attaches to a Scoochworm to let it store items",
   "tooltip.critterworks.shift_for_info": "[Shift for Info]",
   "tooltip.critterworks.web_port.color": "Color: %s",
   "tooltip.critterworks.web_port.input": "Input",

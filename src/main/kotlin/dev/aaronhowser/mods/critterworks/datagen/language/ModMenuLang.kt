@@ -39,6 +39,7 @@ object ModMenuLang {
 	const val SPINNERET_INSTRUCTIONS = "tooltip.critterworks.artificial_spinnerets.spinneret_instructions"
 	const val SHIFT_FOR_INFO = "tooltip.critterworks.shift_for_info"
 	const val CRITTER_CATCHER_TOOLTIP = "tooltip.critterworks.crittercater_catcher"
+	const val LOCKBOX_INSTRUCTIONS = "tooltip.critterworks.lockbox.instructions"
 
 	fun add(provider: ModLanguageProvider) {
 		fun add(key: String, value: String) = provider.add(key, value)
@@ -46,6 +47,7 @@ object ModMenuLang {
 		add(CONTAINER_EMPTY, "Empty")
 		add(CONTAINER_STACK, "Contains %s stack")
 		add(CONTAINER_STACKS, "Contains %s stacks")
+		add(LOCKBOX_INSTRUCTIONS, "Attaches to a Scoochworm to let it store items")
 		add(WHITELIST, "Whitelist")
 		add(BLACKLIST, "Blacklist")
 		add(FILTER_ITEM, "Specific Item")
