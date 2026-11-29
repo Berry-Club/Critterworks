@@ -110,7 +110,22 @@ class ParryPlatypusEntity(
 	}
 
 	override fun registerControllers(controllers: AnimatableManager.ControllerRegistrar) {
-		controllers.add(AnimationController(this, "movement", 3, ::selectMovementAnimation))
+		controllers.add(
+			AnimationController(
+				this,
+				"movement",
+				3,
+				::selectMovementAnimation
+			).setAnimationSpeedHandler {
+				val movementSpeed = if (isInWater) {
+					deltaMovement.length()
+				} else {
+					deltaMovement.horizontalDistance()
+				}
+
+				movementSpeed * MOVEMENT_ANIMATION_SPEED_MULTIPLIER
+			}
+		)
 	}
 
 	private fun selectMovementAnimation(animationState: AnimationState<ParryPlatypusEntity>): PlayState {
@@ -126,6 +141,7 @@ class ParryPlatypusEntity(
 		const val WIDTH = 0.875f
 		const val HEIGHT = 0.375f
 		const val MAX_HEALTH = 10f
+		private const val MOVEMENT_ANIMATION_SPEED_MULTIPLIER = 10.0
 		private const val PLATYPUS_STACK_TAG = "PlatypusStack"
 
 		private val WALK_ANIMATION: RawAnimation =

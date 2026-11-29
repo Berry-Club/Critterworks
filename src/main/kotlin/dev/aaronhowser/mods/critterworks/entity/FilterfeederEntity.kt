@@ -188,7 +188,14 @@ class FilterfeederEntity(
 	}
 
 	override fun registerControllers(controllers: AnimatableManager.ControllerRegistrar) {
-		controllers.add(AnimationController(this, "main", 0, ::selectAnimation))
+		controllers.add(
+			AnimationController(
+				this,
+				"main",
+				0,
+				::selectAnimation
+			).setAnimationSpeedHandler { deltaMovement.length() * MOVEMENT_ANIMATION_SPEED_MULTIPLIER }
+		)
 	}
 
 	private fun selectAnimation(animationState: AnimationState<FilterfeederEntity>): PlayState {
@@ -205,6 +212,7 @@ class FilterfeederEntity(
 		const val MAX_HEALTH = 3f
 		const val MAXIMUM_FLOOR_DISTANCE = 10
 		private const val FLUID_SPAWN_CHANCE = 0.2f
+		private const val MOVEMENT_ANIMATION_SPEED_MULTIPLIER = 10.0
 
 		private const val FILTER_TYPE_TAG = "FilterType"
 		private const val FILTER_STACK_TAG = "FilterStack"

@@ -116,7 +116,14 @@ class HoppingSpiderEntity(
 	}
 
 	override fun registerControllers(controllers: AnimatableManager.ControllerRegistrar) {
-		controllers.add(AnimationController(this, "movement", 3, ::selectMovementAnimation))
+		controllers.add(
+			AnimationController(
+				this,
+				"movement",
+				3,
+				::selectMovementAnimation
+			).setAnimationSpeedHandler { deltaMovement.horizontalDistance() * MOVEMENT_ANIMATION_SPEED_MULTIPLIER }
+		)
 	}
 
 	private fun selectMovementAnimation(animationState: AnimationState<HoppingSpiderEntity>): PlayState {
@@ -132,6 +139,7 @@ class HoppingSpiderEntity(
 		const val HEIGHT = 0.375f
 		const val RENDER_SCALE = 0.75f
 		const val MAX_HEALTH = 4f
+		private const val MOVEMENT_ANIMATION_SPEED_MULTIPLIER = 10.0
 		private const val SPIDER_STACK_TAG = "SpiderStack"
 
 		private val WALK_ANIMATION: RawAnimation =

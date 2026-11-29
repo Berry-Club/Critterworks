@@ -50,6 +50,7 @@
 - Changed the model, texture, and animations of the Hopping Spider
 - Improved the tooltips of several items
 - Web Line render distance is now client-configurable, defualting to 128
+- Walk animations move faster the faster the entity is walking
 
 ### Fixed
 
