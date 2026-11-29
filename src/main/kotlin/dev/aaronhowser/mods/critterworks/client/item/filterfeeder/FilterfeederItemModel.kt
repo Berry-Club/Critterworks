@@ -13,7 +13,7 @@ class FilterfeederItemModel : DefaultedItemGeoModel<FilterfeederItem>(
 ) {
 
 	override fun getModelResource(animatable: FilterfeederItem): ResourceLocation =
-		Critterworks.modResource("geo/entity/filterfeeder.geo.json")
+		Critterworks.modResource("geo/item/filterfeeder.geo.json")
 
 	override fun getTextureResource(animatable: FilterfeederItem): ResourceLocation {
 		return when (animatable.filterType) {

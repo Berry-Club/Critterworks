@@ -11,7 +11,7 @@ class LockboxItemModel : DefaultedItemGeoModel<LockboxItem>(
 ) {
 
 	override fun getModelResource(animatable: LockboxItem): ResourceLocation =
-		Critterworks.modResource("geo/entity/scoochworm/lockbox.geo.json")
+		Critterworks.modResource("geo/item/lockbox.geo.json")
 
 	override fun getTextureResource(animatable: LockboxItem): ResourceLocation =
 		Critterworks.modResource("textures/entity/scoochworm/lockbox.png")
