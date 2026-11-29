@@ -309,6 +309,26 @@ class ModAdvancementSubProvider(
 			.parent(findSproutsnail)
 			.has(ModItems.SNAIL_SHIELD)
 			.save(ModAdvancements.SNAIL_SHIELD)
+
+		val weaver = advancement()
+			.display(
+				ModItems.WEBSTONE_WEAVER,
+				ModAdvancementLang.GET_WEB_WEAVER_TITLE.toComponent(),
+				ModAdvancementLang.GET_WEB_WEAVER_DESC.toComponent(),
+			)
+			.parent(root)
+			.hasAny(ModItems.WEBSTONE_WEAVER)
+			.save(ModAdvancements.GET_WEB_WEAVER)
+
+		advancement()
+			.display(
+				ModItems.INVERTING_ARACHNODE,
+				ModAdvancementLang.GET_ARACHNODE_TITLE.toComponent(),
+				ModAdvancementLang.GET_ARACHNODE_DESC.toComponent(),
+			)
+			.parent(weaver)
+			.hasAny(ModItems.INVERTING_ARACHNODE, ModItems.DIRECTIONAL_ARACHNODE)
+			.save(ModAdvancements.GET_ARACHNODE)
 	}
 
 	private fun interactedWith(entityType: EntityType<*>): Criterion<PlayerInteractTrigger.TriggerInstance> {

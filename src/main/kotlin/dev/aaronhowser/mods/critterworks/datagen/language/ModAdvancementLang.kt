@@ -50,6 +50,11 @@ object ModAdvancementLang {
 	const val USE_CRITTER_CAGE_TITLE = "advancements.critterworks.use_critter_cage.title"
 	const val USE_CRITTER_CAGE_DESC = "advancements.critterworks.use_critter_cage.desc"
 
+	const val GET_WEB_WEAVER_TITLE = "advancement.critterworks.get_web_weaver.title"
+	const val GET_WEB_WEAVER_DESC = "advancement.critterworks.get_web_weaver.desc"
+	const val GET_ARACHNODE_TITLE = "advancement.critterworks.get_arachnode.title"
+	const val GET_ARACHNODE_DESC = "advancement.critterworks.get_arachnode.desc"
+
 	fun add(provider: ModLanguageProvider) {
 		provider.apply {
 			add(ROOT_TITLE, "Critterworks")
@@ -94,6 +99,10 @@ object ModAdvancementLang {
 			add(EVIL_SPROUTSNAIL_DESC, "You might want to give it some space")
 			add(SNAIL_SHIELD_TITLE, "Home Away From Home")
 			add(SNAIL_SHIELD_DESC, "Sneak to protect, stay still to hide")
+			add(GET_WEB_WEAVER_TITLE, "Web Developer")
+			add(GET_WEB_WEAVER_DESC, "The Web Weaver makes Webstone Lines")
+			add(GET_ARACHNODE_TITLE, "Turing Tarantula")
+			add(GET_ARACHNODE_DESC, "Arachnodes perform logic on Webstone Lines")
 		}
 	}
 }

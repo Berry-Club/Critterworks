@@ -1,5 +1,9 @@
 {
   "advancement.critterworks.find_spider.desc": "Find a Hopping Spider Nest underground",
+  "advancement.critterworks.get_arachnode.desc": "Arachnodes perform logic on Webstone Lines",
+  "advancement.critterworks.get_arachnode.title": "Turing Tarantula",
+  "advancement.critterworks.get_web_weaver.desc": "The Web Weaver makes Webstone Lines",
+  "advancement.critterworks.get_web_weaver.title": "Web Developer",
   "advancements.critterworks.apply_tardigade.desc": "Find a Tardigrade and craft it with an item",
   "advancements.critterworks.apply_tardigade.title": "Water Bear!",
   "advancements.critterworks.attach_to_scoochworm.desc": "Attach something to a Scoochworm",

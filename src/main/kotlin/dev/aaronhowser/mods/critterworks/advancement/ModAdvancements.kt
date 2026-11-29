@@ -35,6 +35,9 @@ object ModAdvancements {
 	val APPLY_TARDIGRADE = guide("apply_tardigade")
 	val USE_CRITTER_CAGE = guide("use_critter_cage")
 
+	val GET_WEB_WEAVER = guide("get_web_weaver")
+	val GET_ARACHNODE = guide("get_arachnode")
+
 	fun trigger(player: Player, action: ResourceLocation) {
 		if (player !is ServerPlayer) return
 

@@ -78,7 +78,7 @@
 # Webstone
 
 - Webstone wires that are placed by the Webstone Weaver
-- Place Aracnhodes along the lines that do logic
+- Place Arachnodes along the lines that do logic
 	- They have different web nodes for input and output
 	- Make them look like computer chips
 		- NE555 style
@@ -92,7 +92,6 @@
 		- OR Weaver, like Orb?
 		- Eitherweaver could be XOR instead
 	- Clock = Clockroach?
-- Web Developer advancement
 
 # Farm critters?
 
