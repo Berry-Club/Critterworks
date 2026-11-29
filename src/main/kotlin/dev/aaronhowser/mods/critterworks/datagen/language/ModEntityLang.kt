@@ -11,10 +11,12 @@ object ModEntityLang {
 	const val PARRY_PLATYPUS_DEATH = "death.attack.parryPlatypus"
 
 	fun add(provider: ModLanguageProvider) {
+		provider.addEntityType(ModEntityTypes.DIRECTIONAL_ARACHNODE, "Directional Arachnode")
 		provider.addEntityType(ModEntityTypes.SCOOCHWORM, "Scoochworm")
 		provider.addEntityType(ModEntityTypes.SCOOCHWORM_PART, "Scoochworm Segment")
 		provider.addEntityType(ModEntityTypes.FILTERFEEDER, "Filterfeeder")
 		provider.addEntityType(ModEntityTypes.HOPPING_SPIDER, "Hopping Spider")
+		provider.addEntityType(ModEntityTypes.INVERTING_ARACHNODE, "Inverting Arachnode")
 		provider.addEntityType(ModEntityTypes.PUNCHPRAWN, "Punchprawn")
 		provider.addEntityType(ModEntityTypes.PARRY_PLATYPUS, "Parry Platypus")
 		provider.addEntityType(ModEntityTypes.SPROUTSNAIL, "Sproutsnail")

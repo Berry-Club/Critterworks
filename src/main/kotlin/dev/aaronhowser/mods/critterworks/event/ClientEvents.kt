@@ -5,6 +5,8 @@ import dev.aaronhowser.mods.critterworks.Critterworks
 import dev.aaronhowser.mods.critterworks.client.block_entity.critter_cage.CritterCageBlockRenderer
 import dev.aaronhowser.mods.critterworks.client.block_entity.hopping_spider_nest.HoppingSpiderNestBlockRenderer
 import dev.aaronhowser.mods.critterworks.client.block_entity.sparkbug_bush.SparkbugBushBlockRenderer
+import dev.aaronhowser.mods.critterworks.client.entity.arachnode.DirectionalArachnodeRenderer
+import dev.aaronhowser.mods.critterworks.client.entity.arachnode.InvertingArachnodeRenderer
 import dev.aaronhowser.mods.critterworks.client.entity.filterfeeder.FilterfeederRenderer
 import dev.aaronhowser.mods.critterworks.client.entity.hopping_spider.HoppingSpiderRenderer
 import dev.aaronhowser.mods.critterworks.client.entity.parry_platypus.ParryPlatypusRenderer
@@ -125,8 +127,10 @@ object ClientEvents {
 		event.registerBlockEntityRenderer(ModBlockEntityTypes.HOPPING_SPIDER_NEST.get(), ::HoppingSpiderNestBlockRenderer)
 		event.registerBlockEntityRenderer(ModBlockEntityTypes.SPARKBUG_BUSH.get(), ::SparkbugBushBlockRenderer)
 
+		event.registerEntityRenderer(ModEntityTypes.DIRECTIONAL_ARACHNODE.get(), ::DirectionalArachnodeRenderer)
 		event.registerEntityRenderer(ModEntityTypes.FILTERFEEDER.get(), ::FilterfeederRenderer)
 		event.registerEntityRenderer(ModEntityTypes.HOPPING_SPIDER.get(), ::HoppingSpiderRenderer)
+		event.registerEntityRenderer(ModEntityTypes.INVERTING_ARACHNODE.get(), ::InvertingArachnodeRenderer)
 		event.registerEntityRenderer(ModEntityTypes.PARRY_PLATYPUS.get(), ::ParryPlatypusRenderer)
 		event.registerEntityRenderer(ModEntityTypes.PUNCHPRAWN.get(), ::PunchprawnRenderer)
 		event.registerEntityRenderer(ModEntityTypes.SCOOCHWORM.get(), ::ScoochwormRenderer)

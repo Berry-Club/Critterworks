@@ -105,8 +105,10 @@ object CommonEvents {
 
 	@SubscribeEvent
 	fun registerEntityAttributes(event: EntityAttributeCreationEvent) {
+		event.put(ModEntityTypes.DIRECTIONAL_ARACHNODE.get(), ArachnodeEntity.createAttributes())
 		event.put(ModEntityTypes.FILTERFEEDER.get(), FilterfeederEntity.createAttributes())
 		event.put(ModEntityTypes.HOPPING_SPIDER.get(), HoppingSpiderEntity.createAttributes())
+		event.put(ModEntityTypes.INVERTING_ARACHNODE.get(), ArachnodeEntity.createAttributes())
 		event.put(ModEntityTypes.PARRY_PLATYPUS.get(), ParryPlatypusEntity.createAttributes())
 		event.put(ModEntityTypes.PUNCHPRAWN.get(), PunchprawnEntity.createAttributes())
 		event.put(ModEntityTypes.SCOOCHWORM.get(), ScoochwormEntity.createAttributes())

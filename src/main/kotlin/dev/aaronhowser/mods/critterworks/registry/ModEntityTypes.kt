@@ -45,6 +45,20 @@ object ModEntityTypes {
 				.sized(HoppingSpiderEntity.WIDTH, HoppingSpiderEntity.HEIGHT)
 		)
 
+	val DIRECTIONAL_ARACHNODE: DeferredHolder<EntityType<*>, EntityType<DirectionalArachnodeEntity>> =
+		register(
+			"directional_arachnode",
+			EntityType.Builder.of(::DirectionalArachnodeEntity, MobCategory.CREATURE)
+				.sized(ArachnodeEntity.WIDTH, ArachnodeEntity.HEIGHT)
+		)
+
+	val INVERTING_ARACHNODE: DeferredHolder<EntityType<*>, EntityType<InvertingArachnodeEntity>> =
+		register(
+			"inverting_arachnode",
+			EntityType.Builder.of(::InvertingArachnodeEntity, MobCategory.CREATURE)
+				.sized(ArachnodeEntity.WIDTH, ArachnodeEntity.HEIGHT)
+		)
+
 	val PUNCHPRAWN: DeferredHolder<EntityType<*>, EntityType<PunchprawnEntity>> =
 		register(
 			"punchprawn",

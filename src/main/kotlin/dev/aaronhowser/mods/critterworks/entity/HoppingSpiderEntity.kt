@@ -128,8 +128,9 @@ class HoppingSpiderEntity(
 	override fun getAnimatableInstanceCache(): AnimatableInstanceCache = animatableInstanceCache
 
 	companion object {
-		const val WIDTH = 0.75f
-		const val HEIGHT = 0.5f
+		const val WIDTH = 0.5625f
+		const val HEIGHT = 0.375f
+		const val RENDER_SCALE = 0.75f
 		const val MAX_HEALTH = 4f
 		private const val SPIDER_STACK_TAG = "SpiderStack"
 
