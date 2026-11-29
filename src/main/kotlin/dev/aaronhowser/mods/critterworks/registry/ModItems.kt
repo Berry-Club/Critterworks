@@ -27,8 +27,8 @@ object ModItems : AaronItemRegistry() {
 
 	val LOCKBOX: DeferredItem<LockboxItem> =
 		register("lockbox", ::LockboxItem, LockboxItem.DEFAULT_PROPERTIES)
-	val SCOOCHWORM_GPS: DeferredItem<Item> =
-		register("scoochworm_gps", ::Item, PROPERTIES_SINGLE_STACK)
+	val SCOOCHWORM_GPS: DeferredItem<ScoochwormGpsItem> =
+		register("scoochworm_gps", ::ScoochwormGpsItem, PROPERTIES_SINGLE_STACK)
 
 	val HOPPING_SPIDER: DeferredItem<HoppingSpiderItem> =
 		register("hopping_spider", ::HoppingSpiderItem, HoppingSpiderItem.DEFAULT_PROPERTIES)

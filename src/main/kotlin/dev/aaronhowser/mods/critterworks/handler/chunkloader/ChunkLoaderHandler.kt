@@ -1,29 +1,34 @@
 package dev.aaronhowser.mods.critterworks.handler.chunkloader
 
+import dev.aaronhowser.mods.critterworks.packet.server_to_client.SyncGpsInstallationsPacket
 import net.minecraft.core.HolderLookup
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.server.MinecraftServer
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.ChunkPos
 import net.minecraft.world.level.saveddata.SavedData
+import net.neoforged.neoforge.network.PacketDistributor
 import java.util.*
 
 class ChunkLoaderHandler : SavedData() {
 
 	private val recordsByAttachment = mutableMapOf<UUID, ChunkLoaderRecord>()
 
-	fun updateRecord(attachmentUuid: UUID, placerUuid: UUID, headUuid: UUID, headChunk: ChunkPos) {
+	fun updateRecord(attachmentUuid: UUID, placerUuid: UUID, headUuid: UUID, headChunk: ChunkPos): Boolean {
 		val record = ChunkLoaderRecord(attachmentUuid, placerUuid, headUuid, headChunk)
-		if (recordsByAttachment[attachmentUuid] == record) return
+		val existingRecord = recordsByAttachment[attachmentUuid]
+		if (existingRecord == record) return false
 
 		recordsByAttachment[attachmentUuid] = record
 		setDirty()
+		return existingRecord == null
 	}
 
-	fun removeRecord(attachmentUuid: UUID) {
-		if (recordsByAttachment.remove(attachmentUuid) == null) return
+	fun removeRecord(attachmentUuid: UUID): Boolean {
+		if (recordsByAttachment.remove(attachmentUuid) == null) return false
 
 		setDirty()
+		return true
 	}
 
 	fun getRecords(): Collection<ChunkLoaderRecord> = recordsByAttachment.values
@@ -114,6 +119,16 @@ class ChunkLoaderHandler : SavedData() {
 		fun getAllRecords(server: MinecraftServer, playerUuid: UUID): List<ChunkLoaderRecord> {
 			val allRecords = getAllRecords(server)
 			return allRecords.filter { it.placerUuid == playerUuid }
+		}
+
+		fun synchronizePlayer(server: MinecraftServer, playerUuid: UUID) {
+			val player = server.playerList.getPlayer(playerUuid) ?: return
+			val installedCount = getAllRecords(server, playerUuid).size
+
+			PacketDistributor.sendToPlayer(
+				player,
+				SyncGpsInstallationsPacket(installedCount)
+			)
 		}
 	}
 }

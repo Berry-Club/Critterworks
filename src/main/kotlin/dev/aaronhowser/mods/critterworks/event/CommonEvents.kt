@@ -6,6 +6,7 @@ import dev.aaronhowser.mods.critterworks.command.ModCommands
 import dev.aaronhowser.mods.critterworks.config.ServerConfig
 import dev.aaronhowser.mods.critterworks.datagen.tag.ModDamageTypeTagsProvider
 import dev.aaronhowser.mods.critterworks.entity.*
+import dev.aaronhowser.mods.critterworks.handler.chunkloader.ChunkLoaderHandler
 import dev.aaronhowser.mods.critterworks.handler.snail.EvilSnailHandler
 import dev.aaronhowser.mods.critterworks.handler.web.item.ItemWebHandler
 import dev.aaronhowser.mods.critterworks.handler.web.redstone.RedstoneWebHandler
@@ -37,6 +38,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDeathEvent
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent
 import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent
+import net.neoforged.neoforge.event.entity.player.PlayerEvent
 import net.neoforged.neoforge.event.level.BlockEvent
 import net.neoforged.neoforge.event.level.ChunkWatchEvent
 import net.neoforged.neoforge.event.tick.PlayerTickEvent
@@ -219,6 +221,13 @@ object CommonEvents {
 	@SubscribeEvent
 	fun onRegisterCommandsEvent(event: RegisterCommandsEvent) {
 		ModCommands.register(event.dispatcher, event.buildContext)
+	}
+
+	@SubscribeEvent
+	fun onPlayerLoggedIn(event: PlayerEvent.PlayerLoggedInEvent) {
+		val player = event.entity
+		val server = player.server ?: return
+		ChunkLoaderHandler.synchronizePlayer(server, player.uuid)
 	}
 
 }

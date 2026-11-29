@@ -95,20 +95,27 @@ class ChunkLoaderAttachment : ScoochwormAttachment() {
 		loadedChunk = newChunk
 		loadedLevel = level
 
-		ChunkLoaderHandler.get(level)
+		val recordAdded = ChunkLoaderHandler.get(level)
 			.updateRecord(
 				data.uuid,
 				data.placerUuid,
 				head.uuid,
 				newChunk
 			)
+
+		if (recordAdded) {
+			ChunkLoaderHandler.synchronizePlayer(level.server, data.placerUuid)
+		}
 	}
 
 	override fun onRemoved(bodyPart: ScoochwormPartEntity) {
 		val data = syncedData as? ChunkLoaderAttachmentData ?: return
 		val level = bodyPart.level() as? ServerLevel ?: return
 		removeTickets(loadedLevel ?: level, loadedChunk, data.uuid)
-		ChunkLoaderHandler.get(level).removeRecord(data.uuid)
+		val recordRemoved = ChunkLoaderHandler.get(level).removeRecord(data.uuid)
+		if (recordRemoved) {
+			ChunkLoaderHandler.synchronizePlayer(level.server, data.placerUuid)
+		}
 	}
 
 	companion object {

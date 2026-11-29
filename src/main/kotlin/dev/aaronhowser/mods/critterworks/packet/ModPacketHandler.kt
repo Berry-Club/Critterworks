@@ -17,6 +17,7 @@ object ModPacketHandler : AaronPacketRegistrar {
 		toClient(registrar, RemoveWebLinePacket.TYPE, RemoveWebLinePacket.STREAM_CODEC)
 		toClient(registrar, ShowWebPathPacket.TYPE, ShowWebPathPacket.STREAM_CODEC)
 		toClient(registrar, SyncEvilSnailsPacket.TYPE, SyncEvilSnailsPacket.STREAM_CODEC)
+		toClient(registrar, SyncGpsInstallationsPacket.TYPE, SyncGpsInstallationsPacket.STREAM_CODEC)
 		toClient(registrar, SyncItemWebPortsPacket.TYPE, SyncItemWebPortsPacket.STREAM_CODEC)
 		toClient(registrar, SyncRedstoneWebPowerPacket.TYPE, SyncRedstoneWebPowerPacket.STREAM_CODEC)
 		toServer(registrar, SnailShieldMovedPacket.TYPE, SnailShieldMovedPacket.STREAM_CODEC)

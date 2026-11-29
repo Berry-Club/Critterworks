@@ -40,6 +40,8 @@ object ModMenuLang {
 	const val SHIFT_FOR_INFO = "tooltip.critterworks.shift_for_info"
 	const val CRITTER_CATCHER_TOOLTIP = "tooltip.critterworks.crittercater_catcher"
 	const val LOCKBOX_INSTRUCTIONS = "tooltip.critterworks.lockbox.instructions"
+	const val GPS_TOOLTIP = "tooltip.critterworks.gps.tooltip"
+	const val GPS_INSTALLED_TOOLTIP = "tooltip.critterworks.gps.installed"
 
 	fun add(provider: ModLanguageProvider) {
 		fun add(key: String, value: String) = provider.add(key, value)
@@ -85,8 +87,10 @@ object ModMenuLang {
 		add(WEB_PORT_PRIORITY_TOOLTIP, "Priority: %s")
 		add(WEB_FLUID, "Web Fluid: %s / %s")
 		add(WEB_FLUID_INSTRUCTIONS, "Click String onto the Spinnerets to refill them")
-		add(SPINNERET_INSTRUCTIONS, "Right-click to points to connect them with a Web Line")
+		add(SPINNERET_INSTRUCTIONS, "Right-click two points to connect them with a Web Line")
 		add(SHIFT_FOR_INFO, "[Shift for Info]")
 		add(CRITTER_CATCHER_TOOLTIP, "Catches certain mobs as items")
+		add(GPS_TOOLTIP, "Makes a Scoochworm load its chunks")
+		add(GPS_INSTALLED_TOOLTIP, "%s/%s installed")
 	}
 }
