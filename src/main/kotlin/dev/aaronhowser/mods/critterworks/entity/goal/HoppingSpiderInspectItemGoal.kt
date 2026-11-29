@@ -84,12 +84,14 @@ class HoppingSpiderInspectItemGoal(
 		shouldApproach = false
 		remainingInspectTicks = 0
 		nextMovementUpdateTick = 0
+		hoppingSpider.isDancing = false
 		hoppingSpider.hoppingMoveControl.stop()
 	}
 
 	private fun finishApproaching() {
 		shouldApproach = false
 		remainingInspectTicks = min(remainingInspectTicks, getLookTicks())
+		hoppingSpider.isDancing = true
 		hoppingSpider.hoppingMoveControl.stop()
 	}
 

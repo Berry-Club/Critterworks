@@ -9,6 +9,9 @@ import dev.aaronhowser.mods.critterworks.entity.goal.HoppingSpiderInspectItemGoa
 import dev.aaronhowser.mods.critterworks.entity.goal.HoppingSpiderWanderGoal
 import dev.aaronhowser.mods.critterworks.registry.ModItems
 import net.minecraft.nbt.CompoundTag
+import net.minecraft.network.syncher.EntityDataAccessor
+import net.minecraft.network.syncher.EntityDataSerializers
+import net.minecraft.network.syncher.SynchedEntityData
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.PathfinderMob
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier
@@ -35,6 +38,10 @@ class HoppingSpiderEntity(
 	private var spiderStack = ItemStack.EMPTY
 	private var lastInterestingItemUuid: UUID? = null
 
+	var isDancing: Boolean
+		get() = entityData.get(DATA_IS_DANCING)
+		set(value) = entityData.set(DATA_IS_DANCING, value)
+
 	init {
 		moveControl = hoppingMoveControl
 	}
@@ -44,6 +51,12 @@ class HoppingSpiderEntity(
 		goalSelector.addGoal(2, HoppingSpiderWanderGoal(this))
 		goalSelector.addGoal(3, LookAtPlayerGoal(this, Player::class.java, 6f))
 		goalSelector.addGoal(4, RandomLookAroundGoal(this))
+	}
+
+	override fun defineSynchedData(builder: SynchedEntityData.Builder) {
+		super.defineSynchedData(builder)
+
+		builder.define(DATA_IS_DANCING, false)
 	}
 
 	fun chooseInterestingItem(searchDistance: Double): ItemEntity? {
@@ -122,11 +135,18 @@ class HoppingSpiderEntity(
 				"movement",
 				3,
 				::selectMovementAnimation
-			).setAnimationSpeedHandler { deltaMovement.horizontalDistance() * MOVEMENT_ANIMATION_SPEED_MULTIPLIER }
+			).setAnimationSpeedHandler(::getAnimationSpeed)
 		)
 	}
 
+	private fun getAnimationSpeed(hoppingSpider: HoppingSpiderEntity): Double {
+		if (hoppingSpider.isDancing) return 1.0
+
+		return hoppingSpider.deltaMovement.horizontalDistance() * MOVEMENT_ANIMATION_SPEED_MULTIPLIER
+	}
+
 	private fun selectMovementAnimation(animationState: AnimationState<HoppingSpiderEntity>): PlayState {
+		if (isDancing) return animationState.setAndContinue(DANCE_ANIMATION)
 		if (!animationState.isMoving) return PlayState.STOP
 
 		return animationState.setAndContinue(WALK_ANIMATION)
@@ -139,12 +159,23 @@ class HoppingSpiderEntity(
 		const val HEIGHT = 0.375f
 		const val RENDER_SCALE = 0.75f
 		const val MAX_HEALTH = 4f
+
 		private const val MOVEMENT_ANIMATION_SPEED_MULTIPLIER = 10.0
 		private const val SPIDER_STACK_TAG = "SpiderStack"
+
+		private val DATA_IS_DANCING: EntityDataAccessor<Boolean> =
+			SynchedEntityData.defineId(
+				HoppingSpiderEntity::class.java,
+				EntityDataSerializers.BOOLEAN
+			)
 
 		private val WALK_ANIMATION: RawAnimation =
 			RawAnimation.begin()
 				.thenLoop("animation.hopping_spider.walk")
+
+		private val DANCE_ANIMATION: RawAnimation =
+			RawAnimation.begin()
+				.thenLoop("animation.hopping_spider.dance")
 
 		fun createAttributes(): AttributeSupplier {
 			return createMobAttributes()
