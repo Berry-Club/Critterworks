@@ -48,6 +48,7 @@
 	- Works if the name was changed as an item in an Anvil or as a mob with a Name tag
 - Changed the model, texture, and animations of the Hopping Spider
 - Improved the tooltips of several items
+- Web Line render distance is now client-configurable, defualting to 128
 
 ### Fixed
 

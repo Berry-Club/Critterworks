@@ -12,6 +12,7 @@ class ClientConfig(
 	lateinit var rotateScoochwormPassengerCamera: ModConfigSpec.BooleanValue
 	lateinit var fireflyParticleSpawnChance: ModConfigSpec.DoubleValue
 	lateinit var fireflyParticleSpawnRadius: ModConfigSpec.DoubleValue
+	lateinit var webLineRenderDistance: ModConfigSpec.DoubleValue
 	lateinit var webSnapRadius: ModConfigSpec.DoubleValue
 	lateinit var sneakingWebSnapRadius: ModConfigSpec.DoubleValue
 
@@ -63,6 +64,10 @@ class ClientConfig(
 		fireflyParticleSpawnRadius = builder
 			.comment("The distance firefly particles can spawn from an active pollen spot.")
 			.defineInRange("fireflyParticleSpawnRadius", 0.75, 0.0, 16.0)
+
+		webLineRenderDistance = builder
+			.comment("The maximum distance in blocks from the camera that web lines render.")
+			.defineInRange("webLineRenderDistance", 128.0, 0.0, 1024.0)
 	}
 
 	private fun debugConfigs() {

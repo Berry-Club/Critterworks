@@ -53,6 +53,7 @@ object ModConfigLang {
 		addConfig(ClientConfig.CONFIG.rotateScoochwormPassengerCamera, "Rotate Scoochworm Passenger Camera")
 		addConfig(ClientConfig.CONFIG.fireflyParticleSpawnChance, "Firefly Particle Spawn Chance")
 		addConfig(ClientConfig.CONFIG.fireflyParticleSpawnRadius, "Firefly Particle Spawn Radius")
+		addConfig(ClientConfig.CONFIG.webLineRenderDistance, "Web Line Render Distance")
 
 		addConfig("debug", "Debug")
 		addConfig(ServerConfig.CONFIG.sendScoochwormAppleTeleportMessage, "Send Scoochworm Apple Teleport Message")

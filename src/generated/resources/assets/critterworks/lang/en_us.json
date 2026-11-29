@@ -97,6 +97,7 @@
   "critterworks.configuration.sproutsnailEvilSpeed": "Evil Sproutsnail Speed",
   "critterworks.configuration.tardigradeDisablesExpiring": "Tardigrades Prevent Item Expiration",
   "critterworks.configuration.waterFogRadius": "Filterfeeder Water Fog Radius",
+  "critterworks.configuration.webLineRenderDistance": "Web Line Render Distance",
   "critterworks.configuration.webSnapRadius": "Web Snap Radius",
   "critterworks.configuration.webs": "Webs",
   "critterworks.configuration.world_gen": "World Generation",

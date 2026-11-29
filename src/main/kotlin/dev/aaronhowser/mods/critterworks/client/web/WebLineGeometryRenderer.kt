@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.blaze3d.vertex.VertexConsumer
 import dev.aaronhowser.mods.aaron.misc.ARGB
 import dev.aaronhowser.mods.aaron.misc.AaronDsls.withPose
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.furtherThan
 import dev.aaronhowser.mods.critterworks.Critterworks
 import dev.aaronhowser.mods.critterworks.config.ClientConfig
 import dev.aaronhowser.mods.critterworks.handler.web.common.line.WebLine
@@ -24,8 +25,17 @@ import org.joml.Quaternionf
 
 object WebLineGeometryRenderer {
 
-	fun renderAll(bufferSource: MultiBufferSource.BufferSource, level: Level, poseStack: PoseStack, cameraPosition: Vec3) {
+	fun renderAll(
+		bufferSource: MultiBufferSource.BufferSource,
+		level: Level,
+		poseStack: PoseStack,
+		cameraPosition: Vec3
+	) {
+		val renderDistance = ClientConfig.CONFIG.webLineRenderDistance.get()
+
 		for (line in ClientWebState.getLines()) {
+			if (cameraPosition.furtherThan(line.firstNode.position, renderDistance)) continue
+
 			render(
 				bufferSource,
 				level,
@@ -44,6 +54,7 @@ object WebLineGeometryRenderer {
 
 			val inputPort = arachnode.inputPorts.first()
 			val outputPort = arachnode.outputPorts.first()
+			if (cameraPosition.furtherThan(inputPort.position, renderDistance)) continue
 
 			val power = getStrongestConnectedPower(outputPort)
 
