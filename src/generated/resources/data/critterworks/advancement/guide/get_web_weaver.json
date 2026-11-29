@@ -1,0 +1,33 @@
+{
+  "parent": "critterworks:guide/root",
+  "criteria": {
+    "has_webstone_weaver": {
+      "conditions": {
+        "items": [
+          {
+            "items": "critterworks:webstone_weaver"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.critterworks.get_web_weaver.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "critterworks:webstone_weaver"
+    },
+    "title": {
+      "translate": "advancement.critterworks.get_web_weaver.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_webstone_weaver"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

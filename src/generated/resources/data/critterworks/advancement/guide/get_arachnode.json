@@ -1,0 +1,44 @@
+{
+  "parent": "critterworks:guide/get_web_weaver",
+  "criteria": {
+    "has_directional_arachnode": {
+      "conditions": {
+        "items": [
+          {
+            "items": "critterworks:directional_arachnode"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_inverting_arachnode": {
+      "conditions": {
+        "items": [
+          {
+            "items": "critterworks:inverting_arachnode"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.critterworks.get_arachnode.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "critterworks:inverting_arachnode"
+    },
+    "title": {
+      "translate": "advancement.critterworks.get_arachnode.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_inverting_arachnode",
+      "has_directional_arachnode"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

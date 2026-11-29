@@ -36,6 +36,7 @@ object ModMenuLang {
 	const val SPIDER_NEST_FAILURE = "menu.critterworks.spider_nest.failure"
 	const val WEB_FLUID = "tooltip.critterworks.artificial_spinnerets.web_fluid"
 	const val WEB_FLUID_INSTRUCTIONS = "tooltip.critterworks.artificial_spinnerets.web_fluid_instructions"
+	const val SPINNERET_INSTRUCTIONS = "tooltip.critterworks.artificial_spinnerets.spinneret_instructions"
 	const val SHIFT_FOR_INFO = "tooltip.critterworks.shift_for_info"
 	const val CRITTER_CATCHER_TOOLTIP = "tooltip.critterworks.crittercater_catcher"
 
@@ -82,6 +83,7 @@ object ModMenuLang {
 		add(WEB_PORT_PRIORITY_TOOLTIP, "Priority: %s")
 		add(WEB_FLUID, "Web Fluid: %s / %s")
 		add(WEB_FLUID_INSTRUCTIONS, "Click String onto the Spinnerets to refill them")
+		add(SPINNERET_INSTRUCTIONS, "Right-click to points to connect them with a Web Line")
 		add(SHIFT_FOR_INFO, "[Shift for Info]")
 		add(CRITTER_CATCHER_TOOLTIP, "Catches certain mobs as items")
 	}

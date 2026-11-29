@@ -116,13 +116,11 @@ class ArtificialSpinneretsItem(properties: Properties) : Item(properties) {
 			MAX_WEB_FLUID.toInt()
 		)
 
-		if (webFluid >= MAX_WEB_FLUID) return
-
-		tooltipComponents += if (tooltipFlag.hasShiftDown()) {
-			ModMenuLang.WEB_FLUID_INSTRUCTIONS
-				.toGrayComponent()
+		if (tooltipFlag.hasShiftDown()) {
+			tooltipComponents += ModMenuLang.WEB_FLUID_INSTRUCTIONS.toGrayComponent()
+			tooltipComponents += ModMenuLang.SPINNERET_INSTRUCTIONS.toGrayComponent()
 		} else {
-			ModMenuLang.SHIFT_FOR_INFO
+			tooltipComponents += ModMenuLang.SHIFT_FOR_INFO
 				.toComponent()
 				.withStyle(ChatFormatting.DARK_GRAY)
 		}

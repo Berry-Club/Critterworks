@@ -225,6 +225,7 @@
   "subtitles.critterworks.scoochworm_footstep": "Scoochworm scooches",
   "subtitles.critterworks.scoochworm_kiss": "Scoochworm smooches",
   "subtitles.critterworks.web_snap": "Web snaps",
+  "tooltip.critterworks.artificial_spinnerets.spinneret_instructions": "Right-click to points to connect them with a Web Line",
   "tooltip.critterworks.artificial_spinnerets.web_fluid": "Web Fluid: %s / %s",
   "tooltip.critterworks.artificial_spinnerets.web_fluid_instructions": "Click String onto the Spinnerets to refill them",
   "tooltip.critterworks.container.empty": "Empty",
