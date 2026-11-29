@@ -1,5 +1,6 @@
 package dev.aaronhowser.mods.critterworks.item
 
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.getNameComponent
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isServerSide
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.toComponent
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.toGrayComponent
@@ -50,19 +51,41 @@ class WebPortItem(properties: Properties) : Item(properties) {
 		tooltipFlag: TooltipFlag
 	) {
 		val component = getComponent(stack)
-		val color = ModMenuLang.WEB_PORT_COLOR_TOOLTIP.toComponent(component.color.name)
+
+		val colorName = component.color
+			.getNameComponent()
+			.withColor(component.color.textColor)
+
+		val color = ModMenuLang.WEB_PORT_COLOR_TOOLTIP
+			.toGrayComponent(colorName)
+
 		val directionKey = when (component.transferDirection) {
 			WebPortComponent.TransferDirection.INPUT -> ModMenuLang.WEB_PORT_INPUT_TOOLTIP
 			WebPortComponent.TransferDirection.OUTPUT -> ModMenuLang.WEB_PORT_OUTPUT_TOOLTIP
-		}
-		val direction = directionKey.toComponent()
-		val priority = ModMenuLang.WEB_PORT_PRIORITY_TOOLTIP.toComponent(component.priority)
+		}.toComponent()
 
-		tooltipComponents.add(color)
-		tooltipComponents.add(direction)
-		tooltipComponents.add(priority)
+		val direction = ModMenuLang.WEB_PORT_DIRECTION_TOOLTIP
+			.toGrayComponent(directionKey)
+
+		val filterStack = component.getFilter()
+		val filterName = if (filterStack.isEmpty) {
+			ModMenuLang.WEB_PORT_FILTER_EMPTY_TOOLTIP.toComponent()
+		} else {
+			filterStack.hoverName
+		}
+
+		val filter = ModMenuLang.WEB_PORT_FILTER_TOOLTIP
+			.toGrayComponent(filterName)
+		val priority = ModMenuLang.WEB_PORT_PRIORITY_TOOLTIP
+			.toGrayComponent(component.priority)
+
+		tooltipComponents += color
+		tooltipComponents += direction
+		tooltipComponents += filter
+		tooltipComponents += priority
 
 		if (tooltipFlag.hasShiftDown()) {
+			tooltipComponents += ModMenuLang.WEB_PORT_DESCRIPTION.toGrayComponent()
 			tooltipComponents += ModMenuLang.WEB_PORT_INSTRUCTIONS.toGrayComponent()
 		} else {
 			tooltipComponents += ModMenuLang.SHIFT_FOR_INFO

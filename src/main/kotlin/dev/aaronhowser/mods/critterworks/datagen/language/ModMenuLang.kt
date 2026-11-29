@@ -22,7 +22,11 @@ object ModMenuLang {
 	const val WEB_PORT_COLOR_TOOLTIP = "tooltip.critterworks.web_port.color"
 	const val WEB_PORT_INPUT_TOOLTIP = "tooltip.critterworks.web_port.input"
 	const val WEB_PORT_OUTPUT_TOOLTIP = "tooltip.critterworks.web_port.output"
+	const val WEB_PORT_DIRECTION_TOOLTIP = "tooltip.critterworks.web_port.direction"
+	const val WEB_PORT_FILTER_TOOLTIP = "tooltip.critterworks.web_port.filter"
+	const val WEB_PORT_FILTER_EMPTY_TOOLTIP = "tooltip.critterworks.web_port.filter_empty"
 	const val WEB_PORT_PRIORITY_TOOLTIP = "tooltip.critterworks.web_port.priority"
+	const val WEB_PORT_DESCRIPTION = "tooltip.critterworks.web_port.description"
 	const val WEB_PORT_INSTRUCTIONS = "tooltip.critterworks.web_port.instructions"
 	const val WEBSTONE_WEAVER_INSTRUCTIONS = "tooltip.critterworks.webstone_weaver.instructions"
 	const val WEBSTONE_PROBE_INSTRUCTIONS = "tooltip.critterworks.webstone_probe.instructions"
@@ -95,8 +99,12 @@ object ModMenuLang {
 		add(WEB_PORT_COLOR_TOOLTIP, "Color: %s")
 		add(WEB_PORT_INPUT_TOOLTIP, "Input")
 		add(WEB_PORT_OUTPUT_TOOLTIP, "Output")
+		add(WEB_PORT_DIRECTION_TOOLTIP, "Direction: %s")
+		add(WEB_PORT_FILTER_TOOLTIP, "Filter: %s")
+		add(WEB_PORT_FILTER_EMPTY_TOOLTIP, "None")
 		add(WEB_PORT_PRIORITY_TOOLTIP, "Priority: %s")
-		add(WEB_PORT_INSTRUCTIONS, "Use to configure, then attach to a Web Line endpoint")
+		add(WEB_PORT_DESCRIPTION, "Connects an inventory to a Web Network")
+		add(WEB_PORT_INSTRUCTIONS, "Use to configure, then place on a Web Line endpoint")
 		add(WEBSTONE_WEAVER_INSTRUCTIONS, "Use on two points to connect them with a Webstone Line")
 		add(WEBSTONE_PROBE_INSTRUCTIONS, "Use on a Webstone Line to see its signal strength")
 		add(ARACHNODE_PLACEMENT_INSTRUCTIONS, "Place on a surface or Webstone Line")
