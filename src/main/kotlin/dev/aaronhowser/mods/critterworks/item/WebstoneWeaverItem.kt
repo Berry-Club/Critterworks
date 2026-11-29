@@ -2,6 +2,8 @@ package dev.aaronhowser.mods.critterworks.item
 
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.status
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.toComponent
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.toGrayComponent
+import dev.aaronhowser.mods.critterworks.datagen.language.ModMenuLang
 import dev.aaronhowser.mods.critterworks.datagen.language.ModMessageLang
 import dev.aaronhowser.mods.critterworks.handler.web.common.node.WebBlockAnchor
 import dev.aaronhowser.mods.critterworks.handler.web.common.node.WebLineAnchor
@@ -13,6 +15,8 @@ import dev.aaronhowser.mods.critterworks.handler.web.redstone.interaction.Redsto
 import dev.aaronhowser.mods.critterworks.handler.web.redstone.node.ArachnodePort
 import dev.aaronhowser.mods.critterworks.item.component.WebNodeDataComponent
 import dev.aaronhowser.mods.critterworks.registry.ModDataComponents
+import net.minecraft.ChatFormatting
+import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.InteractionHand
@@ -21,6 +25,7 @@ import net.minecraft.world.InteractionResultHolder
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.TooltipFlag
 import net.minecraft.world.item.context.UseOnContext
 import net.minecraft.world.level.ClipContext
 import net.minecraft.world.level.Level
@@ -63,6 +68,21 @@ class WebstoneWeaverItem(properties: Properties) : Item(properties),
 
 	override fun isFoil(stack: ItemStack): Boolean {
 		return stack.has(ModDataComponents.WEB_NODE)
+	}
+
+	override fun appendHoverText(
+		stack: ItemStack,
+		context: TooltipContext,
+		tooltipComponents: MutableList<Component>,
+		tooltipFlag: TooltipFlag
+	) {
+		if (tooltipFlag.hasShiftDown()) {
+			tooltipComponents += ModMenuLang.WEBSTONE_WEAVER_INSTRUCTIONS.toGrayComponent()
+		} else {
+			tooltipComponents += ModMenuLang.SHIFT_FOR_INFO
+				.toComponent()
+				.withStyle(ChatFormatting.DARK_GRAY)
+		}
 	}
 
 	override fun interactWithRedstoneWebNode(

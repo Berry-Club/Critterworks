@@ -1,16 +1,22 @@
 package dev.aaronhowser.mods.critterworks.item.arachnode
 
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.toComponent
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.toGrayComponent
+import dev.aaronhowser.mods.critterworks.datagen.language.ModMenuLang
 import dev.aaronhowser.mods.critterworks.handler.web.common.node.WebLineAnchor
 import dev.aaronhowser.mods.critterworks.handler.web.redstone.RedstoneWebHandler
 import dev.aaronhowser.mods.critterworks.handler.web.redstone.RedstoneWebLine
 import dev.aaronhowser.mods.critterworks.handler.web.redstone.interaction.RedstoneWebLineInteractionItem
 import dev.aaronhowser.mods.critterworks.handler.web.redstone.node.Arachnode
 import dev.aaronhowser.mods.critterworks.handler.web.redstone.node.ArachnodePort
+import net.minecraft.ChatFormatting
+import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.TooltipFlag
 import net.minecraft.world.item.context.UseOnContext
 import net.minecraft.world.level.gameevent.GameEvent
 import net.minecraft.world.phys.Vec3
@@ -19,7 +25,25 @@ import kotlin.math.abs
 
 abstract class ArachnodeItem(properties: Properties) : Item(properties), RedstoneWebLineInteractionItem {
 
+	protected abstract val behaviorTooltip: String
+
 	abstract fun createArachnode(context: ArachnodePlacementContext): Arachnode?
+
+	override fun appendHoverText(
+		stack: ItemStack,
+		context: TooltipContext,
+		tooltipComponents: MutableList<Component>,
+		tooltipFlag: TooltipFlag
+	) {
+		if (tooltipFlag.hasShiftDown()) {
+			tooltipComponents += behaviorTooltip.toGrayComponent()
+			tooltipComponents += ModMenuLang.ARACHNODE_PLACEMENT_INSTRUCTIONS.toGrayComponent()
+		} else {
+			tooltipComponents += ModMenuLang.SHIFT_FOR_INFO
+				.toComponent()
+				.withStyle(ChatFormatting.DARK_GRAY)
+		}
+	}
 
 	override fun interactWithRedstoneWebLine(
 		level: ServerLevel,

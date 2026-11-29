@@ -23,6 +23,17 @@ object ModMenuLang {
 	const val WEB_PORT_INPUT_TOOLTIP = "tooltip.critterworks.web_port.input"
 	const val WEB_PORT_OUTPUT_TOOLTIP = "tooltip.critterworks.web_port.output"
 	const val WEB_PORT_PRIORITY_TOOLTIP = "tooltip.critterworks.web_port.priority"
+	const val WEB_PORT_INSTRUCTIONS = "tooltip.critterworks.web_port.instructions"
+	const val WEBSTONE_WEAVER_INSTRUCTIONS = "tooltip.critterworks.webstone_weaver.instructions"
+	const val WEBSTONE_PROBE_INSTRUCTIONS = "tooltip.critterworks.webstone_probe.instructions"
+	const val ARACHNODE_PLACEMENT_INSTRUCTIONS = "tooltip.critterworks.arachnode.placement_instructions"
+	const val DIRECTIONAL_ARACHNODE_INSTRUCTIONS = "tooltip.critterworks.directional_arachnode.instructions"
+	const val INVERTING_ARACHNODE_INSTRUCTIONS = "tooltip.critterworks.inverting_arachnode.instructions"
+	const val SPARKPOLLEN_INSTRUCTIONS = "tooltip.critterworks.sparkpollen_pouch.instructions"
+	const val SPARKPOLLEN_MODE_INSTRUCTIONS = "tooltip.critterworks.sparkpollen_pouch.mode_instructions"
+	const val SNAIL_SHIELD_INSTRUCTIONS = "tooltip.critterworks.snail_shield.instructions"
+	const val SNAIL_SHIELD_HIDE_INSTRUCTIONS = "tooltip.critterworks.snail_shield.hide_instructions"
+	const val TARDIGRADE_INSTRUCTIONS = "tooltip.critterworks.tardigrade.instructions"
 	const val SPIDER_NEST_TITLE = "menu.critterworks.spider_nest.title"
 	const val SPIDER_NEST_SPIDER = "menu.critterworks.spider_nest.spider"
 	const val SPIDER_NEST_POSITION = "menu.critterworks.spider_nest.position"
@@ -85,6 +96,17 @@ object ModMenuLang {
 		add(WEB_PORT_INPUT_TOOLTIP, "Input")
 		add(WEB_PORT_OUTPUT_TOOLTIP, "Output")
 		add(WEB_PORT_PRIORITY_TOOLTIP, "Priority: %s")
+		add(WEB_PORT_INSTRUCTIONS, "Use to configure, then attach to a Web Line endpoint")
+		add(WEBSTONE_WEAVER_INSTRUCTIONS, "Use on two points to connect them with a Webstone Line")
+		add(WEBSTONE_PROBE_INSTRUCTIONS, "Use on a Webstone Line to see its signal strength")
+		add(ARACHNODE_PLACEMENT_INSTRUCTIONS, "Place on a surface or Webstone Line")
+		add(DIRECTIONAL_ARACHNODE_INSTRUCTIONS, "Passes its input signal to its output")
+		add(INVERTING_ARACHNODE_INSTRUCTIONS, "Outputs 15 when its input is off, and 0 when on")
+		add(SPARKPOLLEN_INSTRUCTIONS, "Use on a Sparkbug Bush, then an energy connection")
+		add(SPARKPOLLEN_MODE_INSTRUCTIONS, "Sneak and use in the air to switch between input and output")
+		add(SNAIL_SHIELD_INSTRUCTIONS, "Hold in either hand and sneak to hide in your shell")
+		add(SNAIL_SHIELD_HIDE_INSTRUCTIONS, "Remain still for 5 seconds to hide from nearby mobs")
+		add(TARDIGRADE_INSTRUCTIONS, "Craft with an item to protect it while dropped")
 		add(WEB_FLUID, "Web Fluid: %s / %s")
 		add(WEB_FLUID_INSTRUCTIONS, "Click String onto the Spinnerets to refill them")
 		add(SPINNERET_INSTRUCTIONS, "Right-click two points to connect them with a Web Line")

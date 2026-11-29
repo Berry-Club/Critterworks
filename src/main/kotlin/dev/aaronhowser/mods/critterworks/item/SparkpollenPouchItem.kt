@@ -4,21 +4,43 @@ import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isBlock
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isServerSide
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.status
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.toBlockPos
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.toComponent
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.toGrayComponent
+import dev.aaronhowser.mods.critterworks.datagen.language.ModMenuLang
 import dev.aaronhowser.mods.critterworks.handler.sparkbug.PollenPointInteractionResult
 import dev.aaronhowser.mods.critterworks.registry.ModBlockEntityTypes
 import dev.aaronhowser.mods.critterworks.registry.ModBlocks
 import dev.aaronhowser.mods.critterworks.registry.ModDataComponents
+import net.minecraft.ChatFormatting
+import net.minecraft.network.chat.Component
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.InteractionResultHolder
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.TooltipFlag
 import net.minecraft.world.item.context.UseOnContext
 import net.minecraft.world.level.Level
 import kotlin.jvm.optionals.getOrNull
 
 class SparkpollenPouchItem(properties: Properties) : Item(properties) {
+
+	override fun appendHoverText(
+		stack: ItemStack,
+		context: TooltipContext,
+		tooltipComponents: MutableList<Component>,
+		tooltipFlag: TooltipFlag
+	) {
+		if (tooltipFlag.hasShiftDown()) {
+			tooltipComponents += ModMenuLang.SPARKPOLLEN_INSTRUCTIONS.toGrayComponent()
+			tooltipComponents += ModMenuLang.SPARKPOLLEN_MODE_INSTRUCTIONS.toGrayComponent()
+		} else {
+			tooltipComponents += ModMenuLang.SHIFT_FOR_INFO
+				.toComponent()
+				.withStyle(ChatFormatting.DARK_GRAY)
+		}
+	}
 
 	override fun use(
 		level: Level,

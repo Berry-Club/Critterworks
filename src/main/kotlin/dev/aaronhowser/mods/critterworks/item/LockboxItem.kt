@@ -1,5 +1,6 @@
 package dev.aaronhowser.mods.critterworks.item
 
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.toComponent
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.toGrayComponent
 import dev.aaronhowser.mods.critterworks.client.item.lockbox.LockboxItemRenderer
 import dev.aaronhowser.mods.critterworks.datagen.language.ModMenuLang
@@ -44,8 +45,6 @@ class LockboxItem(
 		tooltipComponents: MutableList<Component>,
 		tooltipFlag: TooltipFlag
 	) {
-		tooltipComponents += ModMenuLang.LOCKBOX_INSTRUCTIONS.toGrayComponent()
-
 		val containerContents = stack.getOrDefault(
 			DataComponents.CONTAINER,
 			ItemContainerContents.EMPTY
@@ -60,6 +59,14 @@ class LockboxItem(
 		}
 
 		tooltipComponents += contentsText.withStyle(ChatFormatting.GRAY)
+
+		if (tooltipFlag.hasShiftDown()) {
+			tooltipComponents += ModMenuLang.LOCKBOX_INSTRUCTIONS.toGrayComponent()
+		} else {
+			tooltipComponents += ModMenuLang.SHIFT_FOR_INFO
+				.toComponent()
+				.withStyle(ChatFormatting.DARK_GRAY)
+		}
 	}
 
 	companion object {

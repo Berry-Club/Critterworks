@@ -8,14 +8,19 @@ import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isEntity
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isItem
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isNotTrue
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isTrue
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.toComponent
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.toGrayComponent
 import dev.aaronhowser.mods.aaron.serialization.AaronExtraStreamCodecs
 import dev.aaronhowser.mods.critterworks.Critterworks
 import dev.aaronhowser.mods.critterworks.client.item.snail_shield.SnailShieldItemRenderer
+import dev.aaronhowser.mods.critterworks.datagen.language.ModMenuLang
 import dev.aaronhowser.mods.critterworks.datagen.tag.ModEntityTypeTagsProvider
 import dev.aaronhowser.mods.critterworks.registry.ModAttachmentTypes
 import dev.aaronhowser.mods.critterworks.registry.ModItems
 import io.netty.buffer.ByteBuf
+import net.minecraft.ChatFormatting
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer
+import net.minecraft.network.chat.Component
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.sounds.SoundEvents
@@ -32,6 +37,7 @@ import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Rarity
+import net.minecraft.world.item.TooltipFlag
 import net.neoforged.neoforge.event.entity.EntityEvent
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent
@@ -60,6 +66,22 @@ class SnailShieldItem(properties: Properties) : Item(properties), GeoItem {
 	override fun registerControllers(controllers: AnimatableManager.ControllerRegistrar) = Unit
 
 	override fun getAnimatableInstanceCache(): AnimatableInstanceCache = animatableInstanceCache
+
+	override fun appendHoverText(
+		stack: ItemStack,
+		context: TooltipContext,
+		tooltipComponents: MutableList<Component>,
+		tooltipFlag: TooltipFlag
+	) {
+		if (tooltipFlag.hasShiftDown()) {
+			tooltipComponents += ModMenuLang.SNAIL_SHIELD_INSTRUCTIONS.toGrayComponent()
+			tooltipComponents += ModMenuLang.SNAIL_SHIELD_HIDE_INSTRUCTIONS.toGrayComponent()
+		} else {
+			tooltipComponents += ModMenuLang.SHIFT_FOR_INFO
+				.toComponent()
+				.withStyle(ChatFormatting.DARK_GRAY)
+		}
+	}
 
 	override fun isFoil(stack: ItemStack): Boolean {
 		return AaronClientUtil.localPlayer?.shellState?.isShelled.isTrue()

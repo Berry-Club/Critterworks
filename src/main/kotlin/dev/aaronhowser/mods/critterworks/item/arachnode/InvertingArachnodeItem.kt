@@ -1,6 +1,7 @@
 package dev.aaronhowser.mods.critterworks.item.arachnode
 
 import dev.aaronhowser.mods.critterworks.client.item.inverting_arachnode.InvertingArachnodeItemRenderer
+import dev.aaronhowser.mods.critterworks.datagen.language.ModMenuLang
 import dev.aaronhowser.mods.critterworks.handler.web.redstone.node.Arachnode
 import dev.aaronhowser.mods.critterworks.handler.web.redstone.node.ArachnodeMount
 import dev.aaronhowser.mods.critterworks.handler.web.redstone.node.InvertingArachnode
@@ -14,6 +15,8 @@ import java.util.*
 import java.util.function.Consumer
 
 class InvertingArachnodeItem(properties: Properties) : ArachnodeItem(properties), GeoItem {
+
+	override val behaviorTooltip: String = ModMenuLang.INVERTING_ARACHNODE_INSTRUCTIONS
 
 	private val animatableInstanceCache = GeckoLibUtil.createInstanceCache(this)
 
