@@ -63,6 +63,7 @@
 - Removed a bit of the Snail Shield texture that was z-fighting
 - The Scoochworm Apple feature now uses its own RandomSource when spawning the Scoochworm (#4)
 - Hopefully fixed the problem where Scoochworms would kinda just fly off into the distance for no reason
+- The Lockbox kicks you out of the gui as appropriate (#5)
 
 # 1.5.1
 

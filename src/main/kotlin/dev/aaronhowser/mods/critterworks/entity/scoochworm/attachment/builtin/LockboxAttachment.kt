@@ -80,7 +80,13 @@ class LockboxAttachment(
 	): InteractionResult {
 		val menuProvider = SimpleMenuProvider(
 			{ containerId, playerInventory, _ ->
-				LockboxMenu(containerId, playerInventory, container)
+				LockboxMenu(
+					containerId,
+					playerInventory,
+					container,
+					bodyPart,
+					this
+				)
 			},
 			itemStack.hoverName
 		)

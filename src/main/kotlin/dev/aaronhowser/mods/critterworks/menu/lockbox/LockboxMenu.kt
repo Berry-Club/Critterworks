@@ -3,6 +3,8 @@ package dev.aaronhowser.mods.critterworks.menu.lockbox
 import dev.aaronhowser.mods.aaron.menu.MenuWithInventory
 import dev.aaronhowser.mods.aaron.menu.components.ContainerSlot
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isSameItemSameComponents
+import dev.aaronhowser.mods.critterworks.entity.ScoochwormPartEntity
+import dev.aaronhowser.mods.critterworks.entity.scoochworm.attachment.builtin.LockboxAttachment
 import dev.aaronhowser.mods.critterworks.entity.scoochworm.attachment.builtin.LockboxContainer
 import dev.aaronhowser.mods.critterworks.registry.ModMenuTypes
 import net.minecraft.world.Container
@@ -13,11 +15,13 @@ import net.minecraft.world.item.ItemStack
 class LockboxMenu(
 	containerId: Int,
 	playerInventory: Inventory,
-	private val lockboxContainer: Container
+	private val lockboxContainer: Container,
+	private val bodyPart: ScoochwormPartEntity?,
+	private val lockboxAttachment: LockboxAttachment?
 ) : MenuWithInventory(ModMenuTypes.LOCKBOX.get(), containerId, playerInventory) {
 
 	constructor(containerId: Int, playerInventory: Inventory) :
-		this(containerId, playerInventory, LockboxContainer())
+		this(containerId, playerInventory, LockboxContainer(), null, null)
 
 	init {
 		checkContainerSize(lockboxContainer, LockboxContainer.CONTAINER_SIZE)
@@ -47,7 +51,12 @@ class LockboxMenu(
 	}
 
 	override fun stillValid(player: Player): Boolean {
-		return lockboxContainer.stillValid(player)
+		val bodyPart = bodyPart ?: return true
+
+		return !bodyPart.isRemoved
+			&& bodyPart.level() === player.level()
+			&& bodyPart.getAttachment() === lockboxAttachment
+			&& player.closerThan(bodyPart, MAX_DISTANCE_SQUARED)
 	}
 
 	override fun moveItemStackTo(
@@ -128,6 +137,10 @@ class LockboxMenu(
 	override fun removed(player: Player) {
 		super.removed(player)
 		lockboxContainer.stopOpen(player)
+	}
+
+	companion object {
+		private const val MAX_DISTANCE_SQUARED = 64.0
 	}
 
 }
