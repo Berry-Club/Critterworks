@@ -24,9 +24,9 @@
 	- Prevent falling damage on webs?
 	- Web trampoline?
 	- Web _swinging?_ Probably not, that sounds hard and out of scope
-- Should they be able to pick up dropped items?
-	- Densely webbed area catches item entities and spiders move them to a designated drop-off point?
-		- Would that need a new "overflow" Web Port?
+	- Should they be able to pick up dropped items?
+		- Densely webbed area catches item entities and spiders move them to a designated drop-off point?
+			- Would that need a new "overflow" Web Port?
 - Should Spiders have more individuality?
 	- Stats?
 		- Speed
@@ -38,13 +38,7 @@
 	- Breed Spiders to get better stats?
 		- How would you even do that though?
 	- Make them look like hoppers, the thorax could look like an angled hopper
-- Entity form behavior
-	- Hop instead of walk, because name
-		- Maybe only sometimes
-	- They shouldn't be USEFUL, because they're meant to be used on webs
-	- Look at dropped items?
-		- Don't pick them up
-		- Maybe do that spider mating dance thing
+- There needs to be a way to get more of them besides finding Nests
 
 # Honeypot Ants
 
@@ -77,21 +71,13 @@
 
 # Webstone
 
-- Webstone wires that are placed by the Webstone Weaver
-- Place Arachnodes along the lines that do logic
-	- They have different web nodes for input and output
-	- Make them look like computer chips
-		- NE555 style
-- Conceptual problems
-	- When making a redstone thing, you dont place all the wires first and then replace parts of the wires with logic gates
-	- But that's the only way to do it right now. How to solve this?
-		- Place arachnodes on blocks and let wires connect to them?
-		- Place them free-floating or something?
 - Names:
 	- OR = Eitherweaver
 		- OR Weaver, like Orb?
 		- Eitherweaver could be XOR instead
 	- Clock = Clockroach?
+- How should you get them?
+	- Right now they're just dungeon loot but that sucks
 
 # Farm critters?
 
