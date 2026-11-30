@@ -1,4 +1,4 @@
-// 1.21.1	2026-11-20T07:36:15.9103888	Tags for minecraft:item mod id critterworks
+// 1.21.1	2026-11-29T20:30:10.4913407	Tags for minecraft:item mod id critterworks
 1e65bdb682a7782e8211da82359233d034083e8c data/critterworks/tags/item/dyeberries.json
 c1b2a217bb3fcb7e1d67f5bc45409796720bd171 data/critterworks/tags/item/filterfeeder_food.json
 ef50cdde91052f3b5b2a2d0a6328400d856d2b3b data/critterworks/tags/item/item_web_line_interactable.json
@@ -27,5 +27,6 @@ fa9942a74f540737b3e40c773135f54ec87eaefb data/critterworks/tags/item/sproutsnail
 1febf0db24e55c1b72df5af234b797bba437e5ca data/critterworks/tags/item/sproutsnail_spawn_plants/taiga.json
 8f04724d80f9ca7327ce2407167962418f857741 data/critterworks/tags/item/tardigrade_blacklist.json
 3913219e7f30077482d907a7d15f2687f278b604 data/c/tags/item/slime_balls.json
+b6d2e500ff430ce7bdbd6beffc1ae955b3386769 data/minecraft/tags/item/enchantable/durability.json
 17bfc4b9c051ec105edb950a9d204196ff617b23 data/minecraft/tags/item/logs.json
 17bfc4b9c051ec105edb950a9d204196ff617b23 data/minecraft/tags/item/logs_that_burn.json

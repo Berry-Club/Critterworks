@@ -234,6 +234,11 @@ class ModItemTagsProvider(
 
 		tag(PLATYPUS_FOOD)
 			.add(Items.COD)
+
+		tag(ItemTags.DURABILITY_ENCHANTABLE)
+			.add(
+				ModItems.CRITTER_CATCHER
+			)
 	}
 
 	companion object {
