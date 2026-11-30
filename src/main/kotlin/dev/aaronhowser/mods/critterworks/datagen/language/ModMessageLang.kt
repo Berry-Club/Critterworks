@@ -13,6 +13,7 @@ object ModMessageLang {
 	const val WEBSTONE_FIRST_NODE_MESSAGE = "item.critterworks.webstone_weaver.first_node"
 	const val WEBSTONE_SAME_DIRECTION_MESSAGE = "item.critterworks.webstone_weaver.same_direction"
 	const val WEBSTONE_TOO_LONG_MESSAGE = "item.critterworks.webstone_weaver.too_long"
+	const val NOT_ENOUGH_WEBSTONE_MESSAGE = "item.critterworks.webstone_weaver.not_enough_webstone"
 	const val WEBSTONE_OBSTRUCTED_MESSAGE = "item.critterworks.webstone_weaver.obstructed"
 	const val WEBSTONE_LINE_CREATED_MESSAGE = "item.critterworks.webstone_weaver.line_created"
 	const val POLLEN_POINT_TOO_FAR_MESSAGE = "item.critterworks.sparkpollen_pouch.too_far"
@@ -36,6 +37,7 @@ object ModMessageLang {
 			add(WEBSTONE_FIRST_NODE_MESSAGE, "First redstone web endpoint selected")
 			add(WEBSTONE_SAME_DIRECTION_MESSAGE, "The selected faces cannot point in the same direction")
 			add(WEBSTONE_TOO_LONG_MESSAGE, "The redstone web line must be shorter than 10 blocks")
+			add(NOT_ENOUGH_WEBSTONE_MESSAGE, "The Weaver does not have enough Webstone")
 			add(WEBSTONE_OBSTRUCTED_MESSAGE, "The selected faces do not have line of sight")
 			add(WEBSTONE_LINE_CREATED_MESSAGE, "Redstone web line created")
 			add(POLLEN_POINT_TOO_FAR_MESSAGE, "The Pollen Point is too far from the Sparkbug Bush")

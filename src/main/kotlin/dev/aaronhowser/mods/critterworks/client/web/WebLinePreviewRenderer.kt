@@ -47,7 +47,7 @@ object WebLinePreviewRenderer {
 
 		val isValid = if (itemStack.isItem(ModItems.WEBSTONE_WEAVER)) {
 			val webstoneWeaver = itemStack.item as? WebstoneWeaverItem ?: return
-			webstoneWeaver.canCreateLine(level, player, firstNode, secondNode)
+			webstoneWeaver.canCreateLine(level, player, itemStack, firstNode, secondNode)
 		} else {
 			ItemWebInteractionHandler.canCreateLine(
 				level,

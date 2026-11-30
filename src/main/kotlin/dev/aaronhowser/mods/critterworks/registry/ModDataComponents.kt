@@ -32,6 +32,8 @@ object ModDataComponents : AaronDataComponentRegistry() {
 		register("web_port", WebPortComponent.CODEC, WebPortComponent.STREAM_CODEC)
 	val WEB_FLUID: DeferredHolder<DataComponentType<*>, DataComponentType<Double>> =
 		double("web_fluid")
+	val STORED_WEBSTONE: DeferredHolder<DataComponentType<*>, DataComponentType<Double>> =
+		double("stored_webstone")
 	val HOPPING_SPIDER_ANIMATION: DeferredHolder<DataComponentType<*>, DataComponentType<HoppingSpiderAnimation>> =
 		register("hopping_spider_animation", HoppingSpiderAnimation.CODEC, HoppingSpiderAnimation.STREAM_CODEC)
 	val PARRY_PLATYPUS_USE_TICKS: DeferredHolder<DataComponentType<*>, DataComponentType<Int>> =
