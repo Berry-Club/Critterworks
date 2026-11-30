@@ -1,4 +1,4 @@
-// 1.21.1	2026-11-29T21:42:55.5950286	Recipes
+// 1.21.1	2026-11-29T21:50:31.9718426	Recipes
 9f3c0fefc687fcb9593729bd3905bd9cae8298a0 data/critterworks/advancement/recipes/misc/apples_from_apple_slice.json
 217406fda284ac1b4e6db15a28c4d8388296eabf data/critterworks/advancement/recipes/misc/artificial_spinnerets.json
 f02a9a737972ffa462613e4f3b9996d01cd9623c data/critterworks/advancement/recipes/misc/blue_dye_from_dyeberry.json
@@ -50,7 +50,7 @@ f62e18eda68590729c57d9a0df39309fa8359cf0 data/critterworks/recipe/scoochworm_dep
 f8dd6319412aef39f443779e7cd6ed243097a73e data/critterworks/recipe/snail_shield.json
 c7e3d15110045b1aeb11cc3eaae694cd8a36601f data/critterworks/recipe/sparkpollen_pouch.json
 2f2f64ee9cf8c914167afdba196d37e9f35a47b3 data/critterworks/recipe/stem_encased_comparator.json
-fba25f077ec4a9bb1cc665ded8e5fe4cc43b2174 data/critterworks/recipe/webstone.json
+9b680dc5b1e55a264e12742431c060093be92b79 data/critterworks/recipe/webstone.json
 58e72a2c6b1e21c68bb07c996a9b6a89077ceb9b data/critterworks/recipe/webstone_weaver.json
 16ba368143364643988943fff7d65f29c1fe78aa data/critterworks/recipe/web_port.json
 53dc8d229b688f3769145a153c2692bd5cd5f62f data/critterworks/recipe/yellow_dye_from_dyeberry.json

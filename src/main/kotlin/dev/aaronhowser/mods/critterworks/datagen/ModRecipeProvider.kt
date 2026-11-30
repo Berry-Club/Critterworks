@@ -56,7 +56,8 @@ class ModRecipeProvider(
 			4,
 			listOf(
 				Tags.Items.STRINGS.asIngredient(),
-				Tags.Items.DUSTS_REDSTONE.asIngredient()
+				Tags.Items.DUSTS_REDSTONE.asIngredient(),
+				Tags.Items.DUSTS_REDSTONE.asIngredient(),
 			)
 		).save(recipeOutput)
 
