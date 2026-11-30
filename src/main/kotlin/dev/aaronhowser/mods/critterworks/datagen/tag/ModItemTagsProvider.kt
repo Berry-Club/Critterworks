@@ -237,7 +237,8 @@ class ModItemTagsProvider(
 
 		tag(ItemTags.DURABILITY_ENCHANTABLE)
 			.add(
-				ModItems.CRITTER_CATCHER
+				ModItems.CRITTER_CATCHER,
+				ModItems.SNAIL_SHIELD
 			)
 	}
 
