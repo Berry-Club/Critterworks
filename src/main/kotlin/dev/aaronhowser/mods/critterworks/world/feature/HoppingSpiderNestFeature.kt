@@ -13,12 +13,15 @@ import dev.aaronhowser.mods.critterworks.handler.web.common.node.WebLineAnchor
 import dev.aaronhowser.mods.critterworks.handler.web.common.node.WebNode
 import dev.aaronhowser.mods.critterworks.handler.web.item.ItemWebHandler
 import dev.aaronhowser.mods.critterworks.registry.ModBlocks
+import dev.aaronhowser.mods.critterworks.registry.ModEntityTypes
 import dev.aaronhowser.mods.critterworks.world.feature.config.HoppingSpiderNestConfiguration
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.Style
+import net.minecraft.util.Mth
 import net.minecraft.util.RandomSource
+import net.minecraft.world.entity.MobSpawnType
 import net.minecraft.world.level.ClipContext
 import net.minecraft.world.level.WorldGenLevel
 import net.minecraft.world.level.block.Block
@@ -29,6 +32,7 @@ import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.HitResult
 import net.minecraft.world.phys.Vec3
 import net.minecraft.world.phys.shapes.CollisionContext
+import net.neoforged.neoforge.event.EventHooks
 import java.util.*
 
 class HoppingSpiderNestFeature : Feature<HoppingSpiderNestConfiguration>(HoppingSpiderNestConfiguration.CODEC) {
@@ -67,6 +71,42 @@ class HoppingSpiderNestFeature : Feature<HoppingSpiderNestConfiguration>(Hopping
 		}
 
 		return true
+	}
+
+	private fun spawnSpider(
+		level: WorldGenLevel,
+		nestPos: BlockPos,
+		random: RandomSource
+	) {
+		val spawnPos = Direction.entries
+			.asSequence()
+			.map { nestPos.offset(it.normal) }
+			.firstOrNull { level.isEmptyBlock(it) }
+			?: return
+
+		val spider = ModEntityTypes.HOPPING_SPIDER.get()
+			.create(level.level)
+			?: return
+
+		val yaw = Mth.wrapDegrees(random.nextFloat() * 360f)
+		spider.moveTo(
+			spawnPos.x + 0.5,
+			spawnPos.y.toDouble(),
+			spawnPos.z + 0.5,
+			yaw,
+			0f
+		)
+
+		EventHooks.finalizeMobSpawn(
+			spider,
+			level,
+			level.getCurrentDifficultyAt(spawnPos),
+			MobSpawnType.CHUNK_GENERATION,
+			null
+		)
+
+		if (!level.addFreshEntity(spider)) return
+		spider.playAmbientSound()
 	}
 
 	private fun findSuitableRayHits(

@@ -164,11 +164,7 @@ class ScoochwormAppleFeature : Feature<ScoochwormAppleConfiguration>(ScoochwormA
 		scoochworm.setPersistenceRequired()
 		scoochworm.isTryingToMove = true
 
-		if (!level.addFreshEntity(scoochworm)) {
-			scoochworm.discard()
-			return
-		}
-
+		if (!level.addFreshEntity(scoochworm)) return
 		scoochworm.playAmbientSound()
 	}
 
