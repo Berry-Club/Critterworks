@@ -272,7 +272,7 @@ class WebstoneWeaverItem(properties: Properties) : Item(properties),
 	companion object {
 		private const val MAX_LENGTH = 10.0
 		private const val WEBSTONE_PER_BLOCK = 2.0
-		const val MAX_STORED_WEBSTONE = 128.0
+		const val MAX_STORED_WEBSTONE = 1024.0
 
 		val DEFAULT_PROPERTIES: Supplier<Properties> = Supplier {
 			Properties()
