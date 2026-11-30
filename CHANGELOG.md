@@ -22,6 +22,7 @@
 		- Simply carries the input signal to the output, without letting the output power the input
 	- Inverting Arachnode
 		- Outputs a signal when the input does not have one
+    - For now, just find them in dungeon/stronghold chests
 - Webstone Probe
 	- Use it on a Webstone line or node to see its signal strength
 - Snail Slime block
