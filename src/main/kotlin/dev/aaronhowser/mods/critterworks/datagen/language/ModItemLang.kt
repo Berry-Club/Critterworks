@@ -11,6 +11,7 @@ object ModItemLang {
 			addItem(ModItems.LOCKBOX, "Lockbox")
 			addItem(ModItems.SCOOCHWORM_GPS, "Scoochworm GPS")
 			addItem(ModItems.ARTIFICIAL_SPINNERETS, "Artificial Spinnerets")
+			addItem(ModItems.WEBSTONE, "Webstone")
 			addItem(ModItems.WEBSTONE_WEAVER, "Webstone Weaver")
 			addItem(ModItems.WEBSTONE_PROBE, "Webstone Probe")
 			addItem(ModItems.DIRECTIONAL_ARACHNODE, "Directional Arachnode")

@@ -1,4 +1,4 @@
-// 1.21.1	2026-11-20T05:06:49.3276201	Recipes
+// 1.21.1	2026-11-29T21:42:55.5950286	Recipes
 9f3c0fefc687fcb9593729bd3905bd9cae8298a0 data/critterworks/advancement/recipes/misc/apples_from_apple_slice.json
 217406fda284ac1b4e6db15a28c4d8388296eabf data/critterworks/advancement/recipes/misc/artificial_spinnerets.json
 f02a9a737972ffa462613e4f3b9996d01cd9623c data/critterworks/advancement/recipes/misc/blue_dye_from_dyeberry.json
@@ -21,6 +21,8 @@ c82d43d0363964161210a6055bbf544371b61bdf data/critterworks/advancement/recipes/m
 4176dfeeb0f0d7b0a2a10e52a3df2c2e381ff9f0 data/critterworks/advancement/recipes/misc/snail_shield.json
 dfaabb8e564aed97afd3ac0e8c26f5d254f73a1f data/critterworks/advancement/recipes/misc/sparkpollen_pouch.json
 8771696e008bcc0bb17da7dbc0589235f2784733 data/critterworks/advancement/recipes/misc/stem_encased_comparator.json
+cbb52c24b51efb55f37d66758c038844e4efdbf6 data/critterworks/advancement/recipes/misc/webstone.json
+d3fc563482304af020dd258002959e05cd09007d data/critterworks/advancement/recipes/misc/webstone_weaver.json
 08a120db1c356597ffb03c4b17cb56dc22f65a63 data/critterworks/advancement/recipes/misc/web_port.json
 5528ba0d9c979051dca8322b53c42756368ecf96 data/critterworks/advancement/recipes/misc/yellow_dye_from_dyeberry.json
 de19ebe3cb4c0c071fcb53a70bf3a00638a447f1 data/critterworks/advancement/recipes/misc/yellow_scoochstem.json
@@ -48,6 +50,8 @@ f62e18eda68590729c57d9a0df39309fa8359cf0 data/critterworks/recipe/scoochworm_dep
 f8dd6319412aef39f443779e7cd6ed243097a73e data/critterworks/recipe/snail_shield.json
 c7e3d15110045b1aeb11cc3eaae694cd8a36601f data/critterworks/recipe/sparkpollen_pouch.json
 2f2f64ee9cf8c914167afdba196d37e9f35a47b3 data/critterworks/recipe/stem_encased_comparator.json
+fba25f077ec4a9bb1cc665ded8e5fe4cc43b2174 data/critterworks/recipe/webstone.json
+58e72a2c6b1e21c68bb07c996a9b6a89077ceb9b data/critterworks/recipe/webstone_weaver.json
 16ba368143364643988943fff7d65f29c1fe78aa data/critterworks/recipe/web_port.json
 53dc8d229b688f3769145a153c2692bd5cd5f62f data/critterworks/recipe/yellow_dye_from_dyeberry.json
 d2b282c04a3ffd7b86e36f6d54290f290d7f5a9e data/critterworks/recipe/yellow_scoochstem.json

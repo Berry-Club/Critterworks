@@ -25,6 +25,7 @@ class ModItemModelProvider(
 		lockbox()
 		snailShield()
 		parryPlatypus()
+		webstone()
 		webstoneWeaver()
 		directionalArachnode()
 		invertingArachnode()
@@ -232,6 +233,11 @@ class ModItemModelProvider(
 	private fun webstoneWeaver() {
 		withExistingParent("webstone_weaver", mcLoc("item/generated"))
 			.texture("layer0", modLoc("item/artificial_spinnerets"))
+	}
+
+	private fun webstone() {
+		withExistingParent("webstone", mcLoc("item/generated"))
+			.texture("layer0", mcLoc("item/redstone"))
 	}
 
 	private fun directionalArachnode() {

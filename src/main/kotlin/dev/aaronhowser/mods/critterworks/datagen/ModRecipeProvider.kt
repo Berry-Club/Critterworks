@@ -52,6 +52,24 @@ class ModRecipeProvider(
 
 	private fun buildShapelessRecipes(recipeOutput: RecipeOutput, holderLookup: HolderLookup.Provider) {
 		shapelessRecipe(
+			ModItems.WEBSTONE,
+			4,
+			listOf(
+				Tags.Items.STRINGS.asIngredient(),
+				Tags.Items.DUSTS_REDSTONE.asIngredient()
+			)
+		).save(recipeOutput)
+
+		shapelessRecipe(
+			ModItems.WEBSTONE_WEAVER,
+			listOf(
+				ModItems.ARTIFICIAL_SPINNERETS.asIngredient(),
+				Items.COMPARATOR.asIngredient(),
+				Tags.Items.DUSTS_REDSTONE.asIngredient()
+			)
+		).save(recipeOutput)
+
+		shapelessRecipe(
 			ModBlocks.STEM_ENCASED_COMPARATOR,
 			listOf(
 				ModBlocks.SCOOCHSTEM.asIngredient(),

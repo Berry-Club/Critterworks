@@ -37,6 +37,8 @@ object ModItems : AaronItemRegistry() {
 	val ARTIFICIAL_SPINNERETS: DeferredItem<ArtificialSpinneretsItem> =
 		register("artificial_spinnerets", ::ArtificialSpinneretsItem, ArtificialSpinneretsItem.DEFAULT_PROPERTIES)
 
+	val WEBSTONE: DeferredItem<Item> =
+		basic("webstone")
 	val WEBSTONE_WEAVER: DeferredItem<WebstoneWeaverItem> =
 		register("webstone_weaver", ::WebstoneWeaverItem, WebstoneWeaverItem.DEFAULT_PROPERTIES)
 	val WEBSTONE_PROBE: DeferredItem<WebstoneProbeItem> =
