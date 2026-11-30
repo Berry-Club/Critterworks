@@ -10,6 +10,7 @@
 - Webstone Weaver
 	- Can be used to place lines of Webstone across blocks
 		- Act like Hopping Spider web lines, but can't be used by Hopping Spiders
+        - Uses 2 Webstone per block
 	- They carry a redstone signal that does not decay
 	- This signal is carried along through connected Webstone lines
 	- Signals input and output via the blocks they're connected to
