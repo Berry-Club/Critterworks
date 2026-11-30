@@ -66,6 +66,10 @@ class HoppingSpiderNestFeature : Feature<HoppingSpiderNestConfiguration>(Hopping
 		populateNest(level, nestPosition, rayHits.size, random, configuration)
 		placeWebLines(level, rayHits, random, configuration)
 
+		if (configuration.spawnHoppingSpider) {
+			spawnSpider(level, nestPosition, random)
+		}
+
 		if (ServerConfig.CONFIG.sendHoppingSpiderNestTeleportMessage.get()) {
 			sendTeleportMessage(level, nestPosition)
 		}

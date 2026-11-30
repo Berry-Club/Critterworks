@@ -13,7 +13,8 @@ data class HoppingSpiderNestConfiguration(
 	val connectionProgress: InclusiveRange<Double>,
 	val spiders: InclusiveRange<Int>,
 	val minimumDepthBelowSurface: Int,
-	val connectWebs: Boolean
+	val connectWebs: Boolean,
+	val spawnHoppingSpider: Boolean
 ) : FeatureConfiguration {
 	init {
 		require(rayAttempts >= webCount.minInclusive)
@@ -46,7 +47,10 @@ data class HoppingSpiderNestConfiguration(
 					.forGetter(HoppingSpiderNestConfiguration::minimumDepthBelowSurface),
 				Codec.BOOL
 					.fieldOf("connect_webs")
-					.forGetter(HoppingSpiderNestConfiguration::connectWebs)
+					.forGetter(HoppingSpiderNestConfiguration::connectWebs),
+				Codec.BOOL
+					.fieldOf("spawn_hopping_spider")
+					.forGetter(HoppingSpiderNestConfiguration::spawnHoppingSpider)
 			).apply(instance, ::HoppingSpiderNestConfiguration)
 		}
 	}

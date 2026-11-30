@@ -30,6 +30,7 @@
 - Critter Catcher
 	- Bug net that's required to pick up entities that also exist as items, such as Filterfeeders and the Parry Platypus
 - Hopping Spiders have an entity now
+	- One spawns next to each Hopping Spider Nest during worldgen
 	- Dropping a Hopping Spider item on the ground will spawn the entity after 5 seconds
     - They like looking at dropped items and do a lil dance!
 

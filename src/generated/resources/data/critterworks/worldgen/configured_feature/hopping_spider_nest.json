@@ -9,6 +9,7 @@
     "minimum_depth_below_surface": 3,
     "ray_attempts": 15,
     "ray_spread": 1.0,
+    "spawn_hopping_spider": true,
     "spiders": [
       1,
       3

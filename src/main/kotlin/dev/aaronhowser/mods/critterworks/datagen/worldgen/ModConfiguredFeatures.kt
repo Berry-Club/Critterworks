@@ -50,7 +50,8 @@ object ModConfiguredFeatures {
 					connectionProgress = InclusiveRange(0.3, 0.7),
 					spiders = InclusiveRange(1, 3),
 					minimumDepthBelowSurface = 3,
-					connectWebs = true
+					connectWebs = true,
+					spawnHoppingSpider = true
 				)
 			)
 		)

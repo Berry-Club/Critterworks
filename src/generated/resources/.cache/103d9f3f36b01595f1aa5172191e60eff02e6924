@@ -1,4 +1,4 @@
-// 1.21.1	2026-11-20T05:40:34.0895285	Registries
+// 1.21.1	2026-11-29T20:06:58.2258083	Registries
 09de6d362d2989d8b0eb34f72f70f080d4d169f0 data/critterworks/damage_type/evil_snail.json
 916e84e6bdfce074d82b9f6ecb5a22bc44e9aeae data/critterworks/damage_type/parry_platypus.json
 2838a075dc434fb90472436a7032d8dd0872eaa1 data/critterworks/neoforge/biome_modifier/add_filterfeeder.json
@@ -12,7 +12,7 @@ a1be640bd555ce2a86a78cf0106a29808a2685d1 data/critterworks/neoforge/biome_modifi
 e224ab36512e5f5fa489ad1f44160f8653f6ab39 data/critterworks/neoforge/biome_modifier/add_sproutsnail_populated_overworld.json
 138da486d8e358c2483ac6bd25b39b1b9d42d8ad data/critterworks/neoforge/biome_modifier/add_sproutsnail_sparse_overworld.json
 a87230fb83cdb980432a36936c64a942d7e5d3d3 data/critterworks/neoforge/structure_modifier/add_punchprawn.json
-5fc2e4ccae80d56f0e550fc7bb3f2fadab22d6b7 data/critterworks/worldgen/configured_feature/hopping_spider_nest.json
+0de3c04b76d26a03d3cdd24635f4ba7091461d10 data/critterworks/worldgen/configured_feature/hopping_spider_nest.json
 66ef5d4e20a7efb2795374a84b4f9e3ae2659c33 data/critterworks/worldgen/configured_feature/scoochstem_vine.json
 7b778515dd3879e31191436ccb29ce7eecfc9714 data/critterworks/worldgen/configured_feature/scoochworm_apple.json
 fa17df490e88b6160901d7b3fdac1e8a5afd7c9c data/critterworks/worldgen/configured_feature/sparkbug_bush.json
