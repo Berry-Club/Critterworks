@@ -56,7 +56,7 @@ class LockboxMenu(
 		return !bodyPart.isRemoved
 			&& bodyPart.level() === player.level()
 			&& bodyPart.getAttachment() === lockboxAttachment
-			&& player.closerThan(bodyPart, MAX_DISTANCE_SQUARED)
+			&& player.closerThan(bodyPart, MAX_DISTANCE)
 	}
 
 	override fun moveItemStackTo(
@@ -140,7 +140,7 @@ class LockboxMenu(
 	}
 
 	companion object {
-		private const val MAX_DISTANCE_SQUARED = 64.0
+		private const val MAX_DISTANCE = 8.0
 	}
 
 }
