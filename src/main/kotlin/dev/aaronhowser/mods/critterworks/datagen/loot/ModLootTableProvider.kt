@@ -14,6 +14,10 @@ class ModLootTableProvider(
 	companion object {
 		val SUB_PROVIDERS = listOf(
 			SubProviderEntry(
+				::ModChestLootTablesSubProvider,
+				LootContextParamSets.CHEST
+			),
+			SubProviderEntry(
 				::ModBlockLootTablesSubProvider,
 				LootContextParamSets.BLOCK
 			),

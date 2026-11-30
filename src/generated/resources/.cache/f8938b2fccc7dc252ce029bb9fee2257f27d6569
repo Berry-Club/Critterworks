@@ -1,3 +1,7 @@
-// 1.21.1	2026-10-15T15:53:43.5392811	Global Loot Modifiers : critterworks
+// 1.21.1	2026-11-29T21:42:55.5936367	Global Loot Modifiers : critterworks
+816b31953e428bdac4f34c9e586ae5efcc8be1fd data/critterworks/loot_modifiers/dungeon_arachnodes.json
+79075a6d6d402fceb802ebc78991ee3d2f15982c data/critterworks/loot_modifiers/stronghold_corridor_arachnodes.json
+e7a6fc7595e6f9b1b40d323fefefbd8450a33f0f data/critterworks/loot_modifiers/stronghold_crossing_arachnodes.json
+41b64592feea8cdec3f0f7f49c128035eae9e20b data/critterworks/loot_modifiers/stronghold_library_arachnodes.json
 0705955d39b3d92e4b9a7473e5bca49c0012b7e6 data/critterworks/loot_modifiers/tardigrade_from_moss.json
-7ec4b39d828920c2d31a8de7207d44a20e2963d2 data/neoforge/loot_modifiers/global_loot_modifiers.json
+c97852b175fd22ab1f953af9f9d02207957a1818 data/neoforge/loot_modifiers/global_loot_modifiers.json
