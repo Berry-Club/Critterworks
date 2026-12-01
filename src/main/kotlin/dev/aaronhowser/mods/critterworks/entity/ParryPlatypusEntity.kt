@@ -1,6 +1,7 @@
 package dev.aaronhowser.mods.critterworks.entity
 
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.getDefaultInstance
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isClientSide
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isFluid
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isItem
 import dev.aaronhowser.mods.critterworks.datagen.tag.ModItemTagsProvider
@@ -11,8 +12,11 @@ import dev.aaronhowser.mods.critterworks.registry.ModItems
 import net.minecraft.core.BlockPos
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.server.level.ServerLevel
+import net.minecraft.sounds.SoundEvents
 import net.minecraft.tags.FluidTags
 import net.minecraft.util.RandomSource
+import net.minecraft.world.InteractionHand
+import net.minecraft.world.InteractionResult
 import net.minecraft.world.entity.AgeableMob
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.MobSpawnType
@@ -25,6 +29,8 @@ import net.minecraft.world.entity.ai.navigation.PathNavigation
 import net.minecraft.world.entity.animal.Animal
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.ItemUtils
+import net.minecraft.world.item.Items
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.ServerLevelAccessor
 import net.minecraft.world.level.pathfinder.PathType
@@ -54,6 +60,24 @@ class ParryPlatypusEntity(
 		goalSelector.addGoal(4, LowAmphibiousWanderGoal(this, 3))
 		goalSelector.addGoal(5, LookAtPlayerGoal(this, Player::class.java, 6f))
 		goalSelector.addGoal(6, RandomLookAroundGoal(this))
+	}
+
+	override fun mobInteract(player: Player, hand: InteractionHand): InteractionResult {
+		val itemInHand = player.getItemInHand(hand)
+		if (itemInHand.isItem(Items.BUCKET)) {
+			player.playSound(SoundEvents.COW_MILK, 1.0f, 1.0f)
+
+			val milkStack = ItemUtils.createFilledResult(
+				itemInHand,
+				player,
+				Items.MILK_BUCKET.defaultInstance
+			)
+
+			player.setItemInHand(hand, milkStack)
+			return InteractionResult.sidedSuccess(isClientSide)
+		}
+
+		return super.mobInteract(player, hand)
 	}
 
 	override fun createNavigation(level: Level): PathNavigation {

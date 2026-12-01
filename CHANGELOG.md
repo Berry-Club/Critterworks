@@ -1,3 +1,9 @@
+# 1.7.0
+
+### Changed
+
+- Platypus can now be milked
+
 # 1.6.0
 
 ### Added
