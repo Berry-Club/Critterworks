@@ -64,7 +64,7 @@ class ParryPlatypusEntity(
 
 	override fun mobInteract(player: Player, hand: InteractionHand): InteractionResult {
 		val itemInHand = player.getItemInHand(hand)
-		if (itemInHand.isItem(Items.BUCKET)) {
+		if (itemInHand.isItem(Items.BUCKET) && !isBaby) {
 			player.playSound(SoundEvents.COW_MILK, 1.0f, 1.0f)
 
 			val milkStack = ItemUtils.createFilledResult(
