@@ -151,6 +151,7 @@
 - Mining Mole
 	- Star-Nosed Mole, nose spins like a drill?
 - Monkey Wrench???
+- Octopus grappling hook that works like Hooked
 
 # Guidebook
 
