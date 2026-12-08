@@ -152,6 +152,7 @@
 	- Star-Nosed Mole, nose spins like a drill?
 - Monkey Wrench???
 - Octopus grappling hook that works like Hooked
+- Tether Toad that just pulls you towards where you aim
 
 # Guidebook
 
