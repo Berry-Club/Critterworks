@@ -151,7 +151,14 @@
 - Mining Mole
 	- Star-Nosed Mole, nose spins like a drill?
 - Monkey Wrench???
-- Octopus grappling hook that works like Hooked
+- Octopus grappling hook that works like the redstone hook from Hooked
+	- Octopus Traveler advancement name
+ 	- Stats so they arent OP from the start
+  		- Usable arm count
+  		- Arm length
+  		- Max stamina
+  		- Stamina drain per arm
+  		- Movement speed
 - Tether Toad that just pulls you towards where you aim
 
 # Guidebook
