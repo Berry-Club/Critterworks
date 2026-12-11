@@ -151,6 +151,7 @@
 - Mining Mole
 	- Star-Nosed Mole, nose spins like a drill?
 - Monkey Wrench???
+	- Debug Stickbug lmao
 - Octopus grappling hook that works like the redstone hook from Hooked
 	- Octopus Traveler advancement name
  	- Stats so they arent OP from the start
