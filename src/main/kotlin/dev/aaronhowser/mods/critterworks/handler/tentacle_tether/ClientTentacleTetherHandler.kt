@@ -2,6 +2,7 @@ package dev.aaronhowser.mods.critterworks.handler.tentacle_tether
 
 import dev.aaronhowser.mods.aaron.client.AaronClientUtil
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.getPovResult
+import dev.aaronhowser.mods.critterworks.packet.client_to_server.RemoveTentaclePacket
 import dev.aaronhowser.mods.critterworks.registry.ModAttachmentTypes
 import net.minecraft.world.phys.HitResult
 
@@ -19,6 +20,11 @@ object ClientTentacleTetherHandler {
 		val existingTether = localPlayer
 			.getData(ModAttachmentTypes.TETHER_TENTACLES)
 			.firstOrNull { it.closerThan(hitLocation, 1.0) }
+
+		if (existingTether != null) {
+			RemoveTentaclePacket(existingTether).messageServer()
+			return
+		}
 
 	}
 
