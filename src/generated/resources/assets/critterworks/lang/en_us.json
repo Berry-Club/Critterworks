@@ -201,6 +201,8 @@
   "item.minecraft.tipped_arrow.effect.critterworks.dyed_red": "Arrow of Red Dyeing",
   "item.minecraft.tipped_arrow.effect.critterworks.dyed_yellow": "Arrow of Yellow Dyeing",
   "itemGroup.critterworks": "Critterworks",
+  "key.critterworks.category": "Critterworks",
+  "key.critterworks.tentacle_tether": "Tentacle Tether",
   "menu.critterworks.spider_nest.collecting": "Job: Collecting %s items",
   "menu.critterworks.spider_nest.delivering": "Job: Delivering %s",
   "menu.critterworks.spider_nest.failure.channel_changed": "channel changed",
