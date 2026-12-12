@@ -19,5 +19,6 @@ class ModLanguageProvider(
 		ModPotionLang.add(this)
 		ModSoundLang.add(this)
 		ModMessageLang.add(this)
+		ModControlLang.add(this)
 	}
 }

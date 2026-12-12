@@ -20,6 +20,7 @@ import dev.aaronhowser.mods.critterworks.client.item.critter_cage.CritterCageIte
 import dev.aaronhowser.mods.critterworks.client.item.tardigrade.TardigradeItemDecorator
 import dev.aaronhowser.mods.critterworks.client.web.ClientWebLineInteractionHandler
 import dev.aaronhowser.mods.critterworks.client.web.ClientWebState
+import dev.aaronhowser.mods.critterworks.control.ModKeyMappings
 import dev.aaronhowser.mods.critterworks.handler.snail.ClientEvilSnails
 import dev.aaronhowser.mods.critterworks.item.CritterCageItem
 import dev.aaronhowser.mods.critterworks.item.SnailShieldItem
@@ -166,6 +167,11 @@ object ClientEvents {
 			CritterCageItemRenderer.ClientItemExtensions,
 			ModItems.CRITTER_CAGE.get()
 		)
+	}
+
+	@SubscribeEvent
+	fun onKeyRegister(event: RegisterKeyMappingsEvent) {
+		event.register(ModKeyMappings.TENTACLE_TETHER)
 	}
 
 }
