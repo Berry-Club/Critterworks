@@ -22,6 +22,7 @@ import dev.aaronhowser.mods.critterworks.client.web.ClientWebLineInteractionHand
 import dev.aaronhowser.mods.critterworks.client.web.ClientWebState
 import dev.aaronhowser.mods.critterworks.control.ModKeyMappings
 import dev.aaronhowser.mods.critterworks.handler.snail.ClientEvilSnails
+import dev.aaronhowser.mods.critterworks.handler.tentacle_tether.ClientTentacleTetherHandler
 import dev.aaronhowser.mods.critterworks.item.CritterCageItem
 import dev.aaronhowser.mods.critterworks.item.SnailShieldItem
 import dev.aaronhowser.mods.critterworks.packet.client_to_server.SnailShieldMovedPacket
@@ -172,6 +173,13 @@ object ClientEvents {
 	@SubscribeEvent
 	fun onKeyRegister(event: RegisterKeyMappingsEvent) {
 		event.register(ModKeyMappings.TENTACLE_TETHER)
+	}
+
+	@SubscribeEvent
+	fun onKeyInputEvent(event: InputEvent.Key) {
+		if (ModKeyMappings.TENTACLE_TETHER.consumeClick()) {
+			ClientTentacleTetherHandler.handleKeyPressed()
+		}
 	}
 
 }
