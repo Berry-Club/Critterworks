@@ -1,9 +1,11 @@
 package dev.aaronhowser.mods.critterworks.registry
 
+import dev.aaronhowser.mods.aaron.serialization.AaronExtraStreamCodecs
 import dev.aaronhowser.mods.critterworks.Critterworks
 import dev.aaronhowser.mods.critterworks.item.SnailShieldItem
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.codec.ByteBufCodecs
+import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.attachment.AttachmentType
 import net.neoforged.neoforge.registries.DeferredHolder
 import net.neoforged.neoforge.registries.DeferredRegister
@@ -50,6 +52,16 @@ object ModAttachmentTypes {
 			AttachmentType
 				.builder(Supplier { 0 })
 				.sync(ByteBufCodecs.VAR_INT)
+				.build()
+		)
+
+	val TETHER_TENTACLES: DeferredHolder<AttachmentType<*>, AttachmentType<List<Vec3>>> =
+		register(
+			"tether_tentacles",
+			AttachmentType
+				.builder(Supplier { emptyList<Vec3>() })
+				.serialize(Vec3.CODEC.listOf())
+				.sync(AaronExtraStreamCodecs.VEC3.apply(ByteBufCodecs.list()))
 				.build()
 		)
 
