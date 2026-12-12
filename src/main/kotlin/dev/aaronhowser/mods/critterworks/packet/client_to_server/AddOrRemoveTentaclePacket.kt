@@ -1,17 +1,20 @@
 package dev.aaronhowser.mods.critterworks.packet.client_to_server
 
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.status
 import dev.aaronhowser.mods.aaron.packet.AaronPacket
 import dev.aaronhowser.mods.aaron.serialization.AaronExtraStreamCodecs
 import dev.aaronhowser.mods.critterworks.Critterworks
 import dev.aaronhowser.mods.critterworks.registry.ModAttachmentTypes
 import io.netty.buffer.ByteBuf
+import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.network.handling.IPayloadContext
 
-class RemoveTentaclePacket(
-	val tetherPos: Vec3
+class AddOrRemoveTentaclePacket(
+	val tetherPos: Vec3,
+	val isAdding: Boolean
 ) : AaronPacket() {
 
 	override fun type(): CustomPacketPayload.Type<out CustomPacketPayload?> {
@@ -21,16 +24,27 @@ class RemoveTentaclePacket(
 	override fun handleOnServer(context: IPayloadContext) {
 		val player = context.player()
 		val oldTethers = player.getData(ModAttachmentTypes.TETHER_TENTACLES)
-		val newTethers = oldTethers - tetherPos
+
+		val newTethers = if (isAdding) {
+			oldTethers + tetherPos
+		} else {
+			oldTethers - tetherPos
+		}.distinct()
+
 		player.setData(ModAttachmentTypes.TETHER_TENTACLES, newTethers)
+		player.status("${newTethers.size} tethers")
 	}
 
 	companion object {
-		val TYPE: CustomPacketPayload.Type<RemoveTentaclePacket> =
-			makeType(Critterworks.MOD_ID, "remove_tentacle")
+		val TYPE: CustomPacketPayload.Type<AddOrRemoveTentaclePacket> =
+			makeType(Critterworks.MOD_ID, "add_or_remove_tentacle")
 
-		val STREAM_CODEC: StreamCodec<ByteBuf, RemoveTentaclePacket> =
-			AaronExtraStreamCodecs.VEC3.map(::RemoveTentaclePacket, RemoveTentaclePacket::tetherPos)
+		val STREAM_CODEC: StreamCodec<ByteBuf, AddOrRemoveTentaclePacket> =
+			StreamCodec.composite(
+				AaronExtraStreamCodecs.VEC3, AddOrRemoveTentaclePacket::tetherPos,
+				ByteBufCodecs.BOOL, AddOrRemoveTentaclePacket::isAdding,
+				::AddOrRemoveTentaclePacket
+			)
 	}
 
 }
