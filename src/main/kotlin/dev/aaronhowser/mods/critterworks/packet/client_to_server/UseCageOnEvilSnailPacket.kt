@@ -12,8 +12,12 @@ import net.minecraft.world.InteractionHand
 import net.neoforged.neoforge.network.handling.IPayloadContext
 
 class UseCageOnEvilSnailPacket(
-	val hand: InteractionHand
+	val isMainHand: Boolean
 ) : AaronPacket() {
+
+	constructor(hand: InteractionHand) : this(isMainHand = hand == InteractionHand.MAIN_HAND)
+
+	private val hand: InteractionHand = if (isMainHand) InteractionHand.MAIN_HAND else InteractionHand.OFF_HAND
 
 	override fun handleOnServer(context: IPayloadContext) {
 		val player = context.player() as? ServerPlayer ?: return
@@ -26,15 +30,8 @@ class UseCageOnEvilSnailPacket(
 		val TYPE: CustomPacketPayload.Type<UseCageOnEvilSnailPacket> =
 			makeType(Critterworks.MOD_ID, "use_cage_on_evil_snail")
 
-		val STREAM_CODEC: StreamCodec<ByteBuf, UseCageOnEvilSnailPacket> = ByteBufCodecs.BOOL
-			.map(
-				{ isMainHand ->
-					UseCageOnEvilSnailPacket(
-						if (isMainHand) InteractionHand.MAIN_HAND else InteractionHand.OFF_HAND
-					)
-				},
-				{ packet -> packet.hand == InteractionHand.MAIN_HAND }
-			)
+		val STREAM_CODEC: StreamCodec<ByteBuf, UseCageOnEvilSnailPacket> =
+			ByteBufCodecs.BOOL.map(::UseCageOnEvilSnailPacket, UseCageOnEvilSnailPacket::isMainHand)
 	}
 
 }
