@@ -19,6 +19,7 @@ class ClientConfig(
 	lateinit var renderScoochwormAttachmentProbe: ModConfigSpec.BooleanValue
 	lateinit var renderScoochwormPath: ModConfigSpec.BooleanValue
 	lateinit var renderWebLineDebugColors: ModConfigSpec.BooleanValue
+	lateinit var renderTentacleTetherPlanes: ModConfigSpec.BooleanValue
 
 	init {
 		general()
@@ -82,6 +83,10 @@ class ClientConfig(
 		renderWebLineDebugColors = builder
 			.comment("Render each web line with a stable color derived from its UUID.")
 			.define("renderWebLineDebugColors", false)
+
+		renderTentacleTetherPlanes = builder
+			.comment("Render translucent triangles between each group of three tentacle tethers per player.")
+			.define("renderTentacleTetherPlanes", false)
 	}
 
 	companion object {

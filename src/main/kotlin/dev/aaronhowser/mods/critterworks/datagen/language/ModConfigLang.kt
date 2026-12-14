@@ -62,5 +62,6 @@ object ModConfigLang {
 		addConfig(ClientConfig.CONFIG.renderScoochwormAttachmentProbe, "Render Scoochworm Attachment Probe")
 		addConfig(ClientConfig.CONFIG.renderScoochwormPath, "Render Scoochworm Path")
 		addConfig(ClientConfig.CONFIG.renderWebLineDebugColors, "Render Web Line Debug Colors")
+		addConfig(ClientConfig.CONFIG.renderTentacleTetherPlanes, "Render Tentacle Tether Planes")
 	}
 }
