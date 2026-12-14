@@ -4,6 +4,7 @@ import dev.aaronhowser.mods.aaron.misc.AaronExtensions.status
 import dev.aaronhowser.mods.aaron.packet.AaronPacket
 import dev.aaronhowser.mods.aaron.serialization.AaronExtraStreamCodecs
 import dev.aaronhowser.mods.critterworks.Critterworks
+import dev.aaronhowser.mods.critterworks.handler.tentacle_tether.TentacleTethers
 import dev.aaronhowser.mods.critterworks.registry.ModAttachmentTypes
 import io.netty.buffer.ByteBuf
 import net.minecraft.network.codec.ByteBufCodecs
@@ -23,7 +24,7 @@ class AddOrRemoveTentaclePacket(
 
 	override fun handleOnServer(context: IPayloadContext) {
 		val player = context.player()
-		val oldTethers = player.getData(ModAttachmentTypes.TETHER_TENTACLES)
+		val oldTethers = player.getData(ModAttachmentTypes.TETHER_TENTACLES).points
 
 		val newTethers = if (isAdding) {
 			oldTethers + tetherPos
@@ -31,7 +32,7 @@ class AddOrRemoveTentaclePacket(
 			oldTethers - tetherPos
 		}.distinct()
 
-		player.setData(ModAttachmentTypes.TETHER_TENTACLES, newTethers)
+		player.setData(ModAttachmentTypes.TETHER_TENTACLES, TentacleTethers(newTethers))
 		player.status("${newTethers.size} tethers")
 	}
 

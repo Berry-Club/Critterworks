@@ -46,7 +46,7 @@ object TentacleTetherRenderer {
 		renderType: RenderType,
 		pose: PoseStack.Pose
 	) {
-		val tetherPositions = player.getData(ModAttachmentTypes.TETHER_TENTACLES)
+		val tetherPositions = player.getData(ModAttachmentTypes.TETHER_TENTACLES).points
 		if (tetherPositions.isEmpty()) return
 
 		val midpoint = player.getPosition(partialTick)

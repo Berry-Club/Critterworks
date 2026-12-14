@@ -23,6 +23,7 @@ object ClientTentacleTetherHandler {
 
 		val existingTether = player
 			.getData(ModAttachmentTypes.TETHER_TENTACLES)
+			.points
 			.firstOrNull { it.closerThan(hitLocation, 1.0) }
 
 		if (existingTether != null) {
