@@ -12,7 +12,7 @@ data class HullPlane(
 		return normal.dot(origin.vectorTo(point))
 	}
 
-	fun isAbove(point: Vec3): Boolean {
+	fun pointIsBelow(point: Vec3): Boolean {
 		return distance(point) <= Mth.EPSILON
 	}
 
