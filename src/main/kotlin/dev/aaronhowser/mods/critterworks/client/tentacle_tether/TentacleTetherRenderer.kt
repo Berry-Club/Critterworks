@@ -81,27 +81,42 @@ object TentacleTetherRenderer {
 					val crossProduct = firstEdge.cross(first.vectorTo(third))
 					if (crossProduct.lengthSqr() <= minimumAreaSquared) continue
 
-					val thirdHash = third.hashCode()
-					val smallestHash = minOf(firstHash, secondHash, thirdHash)
-					val largestHash = maxOf(firstHash, secondHash, thirdHash)
-					val middleHash = firstHash + secondHash + thirdHash - smallestHash - largestHash
-					val triangleHash = 31 * (31 * smallestHash + middleHash) + largestHash
-
-					val random = Random(31 * playerHash + triangleHash)
-
-					var color = Color.HSBtoRGB(random.nextFloat(), 0.75f, 1.0f)
-					color = (color and 0xFFFFFF) or 0x33000000
-
+					val color = getPlaneColor(playerHash, firstHash, secondHash, third.hashCode())
 					val thirdVertex = cameraPosition.vectorTo(third)
-
-					// The quad render type draws a triangle when its last two vertices coincide.
-					addPlaneVertex(buffer, pose, firstVertex, color)
-					addPlaneVertex(buffer, pose, secondVertex, color)
-					addPlaneVertex(buffer, pose, thirdVertex, color)
-					addPlaneVertex(buffer, pose, thirdVertex, color)
+					renderPlaneTriangle(buffer, pose, firstVertex, secondVertex, thirdVertex, color)
 				}
 			}
 		}
+	}
+
+	private fun getPlaneColor(
+		playerHash: Int,
+		firstHash: Int,
+		secondHash: Int,
+		thirdHash: Int
+	): Int {
+		val smallestHash = minOf(firstHash, secondHash, thirdHash)
+		val largestHash = maxOf(firstHash, secondHash, thirdHash)
+		val middleHash = firstHash + secondHash + thirdHash - smallestHash - largestHash
+		val triangleHash = 31 * (31 * smallestHash + middleHash) + largestHash
+
+		val random = Random(31 * playerHash + triangleHash)
+		val color = Color.HSBtoRGB(random.nextFloat(), 0.75f, 1.0f)
+		return (color and 0xFFFFFF) or 0x33000000
+	}
+
+	private fun renderPlaneTriangle(
+		buffer: VertexConsumer,
+		pose: PoseStack.Pose,
+		firstVertex: Vec3,
+		secondVertex: Vec3,
+		thirdVertex: Vec3,
+		color: Int
+	) {
+		addPlaneVertex(buffer, pose, firstVertex, color)
+		addPlaneVertex(buffer, pose, secondVertex, color)
+		addPlaneVertex(buffer, pose, thirdVertex, color)
+		addPlaneVertex(buffer, pose, thirdVertex, color)
 	}
 
 	private fun addPlaneVertex(buffer: VertexConsumer, pose: PoseStack.Pose, position: Vec3, color: Int) {
