@@ -21,7 +21,6 @@ class TentacleTethers(
 
 	private fun createPlanes(): List<HullPlane> {
 		val planes = mutableListOf<HullPlane>()
-		val epsilon = Mth.EPSILON.toDouble()
 
 		for (firstIndex in 0 until points.size - 2) {
 			val origin = points[firstIndex]
@@ -30,46 +29,46 @@ class TentacleTethers(
 				val firstEdge = origin.vectorTo(points[secondIndex])
 
 				for (thirdIndex in secondIndex + 1 until points.size) {
-					val crossProduct = firstEdge.cross(origin.vectorTo(points[thirdIndex]))
-					val length = crossProduct.length()
-					if (length <= epsilon) continue
+					val secondEdge = origin.vectorTo(points[thirdIndex])
+					val normal = firstEdge.cross(secondEdge)
+					val length = normal.length()
+					if (length <= Mth.EPSILON) continue
 
-					val plane = HullPlane(origin, crossProduct.scale(1.0 / length))
-					var hasPositiveDistance = false
-					var hasNegativeDistance = false
-
-					for (point in points) {
-						val distance = plane.distance(point)
-						if (distance > epsilon) hasPositiveDistance = true
-						if (distance < -epsilon) hasNegativeDistance = true
-						if (hasPositiveDistance && hasNegativeDistance) break
-					}
-
-					if (hasPositiveDistance && hasNegativeDistance) continue
-
-					val outwardPlane =
-						if (hasPositiveDistance) HullPlane(origin, plane.normal.scale(-1.0))
-						else plane
-
-					val isCoplanar = !hasPositiveDistance && !hasNegativeDistance
-					var isDuplicate = false
-
-					for (existingPlane in planes) {
-						val alignment = existingPlane.normal.dot(outwardPlane.normal)
-						val matchingAlignment = if (isCoplanar) abs(alignment) else alignment
-
-						if (matchingAlignment > 1.0 - epsilon && abs(existingPlane.distance(origin)) < epsilon) {
-							isDuplicate = true
-							break
-						}
-					}
-
-					if (!isDuplicate) planes.add(outwardPlane)
+					addHullPlane(HullPlane(origin, normal.scale(1.0 / length)), planes)
 				}
 			}
 		}
 
 		return planes
+	}
+
+	private fun addHullPlane(plane: HullPlane, planes: MutableList<HullPlane>) {
+		var hasPointsAbove = false
+		var hasPointsBelow = false
+
+		for (point in points) {
+			val distance = plane.distance(point)
+			if (distance > Mth.EPSILON) hasPointsAbove = true
+			if (distance < -Mth.EPSILON) hasPointsBelow = true
+			if (hasPointsAbove && hasPointsBelow) return
+		}
+
+		val outwardPlane = if (hasPointsAbove) plane.copy(normal = plane.normal.scale(-1.0)) else plane
+		val allPointsOnPlane = !hasPointsAbove && !hasPointsBelow
+
+		for (existingPlane in planes) {
+			if (planesMatch(existingPlane, outwardPlane, allPointsOnPlane)) return
+		}
+
+		planes.add(outwardPlane)
+	}
+
+	private fun planesMatch(existingPlane: HullPlane, candidate: HullPlane, allPointsOnPlane: Boolean): Boolean {
+		val alignment = existingPlane.normal.dot(candidate.normal)
+		val matchingAlignment = if (allPointsOnPlane) abs(alignment) else alignment
+
+		return matchingAlignment > 1.0 - Mth.EPSILON &&
+			abs(existingPlane.distance(candidate.origin)) < Mth.EPSILON
 	}
 
 	companion object {
