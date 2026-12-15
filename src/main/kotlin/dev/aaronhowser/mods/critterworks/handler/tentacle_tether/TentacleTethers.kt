@@ -13,12 +13,12 @@ class TentacleTethers(
 	val points: List<Vec3>
 ) {
 
-	val planes: List<HullPlane> by lazy(::createPlanes)
+	val hullPlanes: List<HullPlane> by lazy(::createPlanes)
 
 	fun contains(point: Vec3): Boolean {
-		if (points.size < 4 || planes.size < 4) return false
+		if (points.size < 4 || hullPlanes.size < 4) return false
 
-		for (plane in planes) {
+		for (plane in hullPlanes) {
 			if (!plane.pointIsBelow(point)) return false
 		}
 
