@@ -77,6 +77,7 @@
   "critterworks.configuration.punchprawnKnockback": "Worn Punchprawn Knockback",
   "critterworks.configuration.renderScoochwormAttachmentProbe": "Render Scoochworm Attachment Probe",
   "critterworks.configuration.renderScoochwormPath": "Render Scoochworm Path",
+  "critterworks.configuration.renderTentacleTetherHullOutline": "Render Tentacle Tether Hull Outline",
   "critterworks.configuration.renderTentacleTetherPlanes": "Render Tentacle Tether Planes",
   "critterworks.configuration.renderWebLineDebugColors": "Render Web Line Debug Colors",
   "critterworks.configuration.rendering": "Rendering",

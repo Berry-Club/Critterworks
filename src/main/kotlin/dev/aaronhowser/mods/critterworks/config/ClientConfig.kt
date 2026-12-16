@@ -20,6 +20,7 @@ class ClientConfig(
 	lateinit var renderScoochwormPath: ModConfigSpec.BooleanValue
 	lateinit var renderWebLineDebugColors: ModConfigSpec.BooleanValue
 	lateinit var renderTentacleTetherPlanes: ModConfigSpec.BooleanValue
+	lateinit var renderTentacleTetherHullOutline: ModConfigSpec.BooleanValue
 
 	init {
 		general()
@@ -87,6 +88,10 @@ class ClientConfig(
 		renderTentacleTetherPlanes = builder
 			.comment("Render translucent triangles between each group of three tentacle tethers per player.")
 			.define("renderTentacleTetherPlanes", false)
+
+		renderTentacleTetherHullOutline = builder
+			.comment("Render the outer edges of each player's tentacle tether convex hull.")
+			.define("renderTentacleTetherHullOutline", false)
 	}
 
 	companion object {

@@ -6,7 +6,6 @@ import dev.aaronhowser.mods.critterworks.Critterworks
 import dev.aaronhowser.mods.critterworks.config.ClientConfig
 import dev.aaronhowser.mods.critterworks.registry.ModAttachmentTypes
 import net.minecraft.client.Minecraft
-import net.minecraft.client.renderer.MultiBufferSource
 import net.minecraft.client.renderer.RenderType
 import net.minecraft.util.Mth
 import net.minecraft.world.entity.player.Player
@@ -35,9 +34,17 @@ object TentacleTetherRenderer {
 		val bufferSource = minecraft.renderBuffers().bufferSource()
 		val renderType = RenderType.lines()
 		val pose = event.poseStack.last()
+		val renderHullOutline = ClientConfig.CONFIG.renderTentacleTetherHullOutline.get()
 
 		for (player in level.players()) {
-			renderPlayerTethers(player, partialTick, cameraPosition, bufferSource, renderType, pose)
+			renderPlayerTethers(
+				player,
+				partialTick,
+				cameraPosition,
+				bufferSource.getBuffer(renderType),
+				pose,
+				renderHullOutline
+			)
 		}
 
 		bufferSource.endBatch(renderType)
@@ -128,36 +135,56 @@ object TentacleTetherRenderer {
 		player: Player,
 		partialTick: Float,
 		cameraPosition: Vec3,
-		bufferSource: MultiBufferSource.BufferSource,
-		renderType: RenderType,
-		pose: PoseStack.Pose
+		buffer: VertexConsumer,
+		pose: PoseStack.Pose,
+		renderHullOutline: Boolean
 	) {
-		val tetherPositions = player.getData(ModAttachmentTypes.TETHER_TENTACLES).points
-		if (tetherPositions.isEmpty()) return
+		val tethers = player.getData(ModAttachmentTypes.TETHER_TENTACLES)
+		val points = tethers.points
+		if (points.isEmpty()) return
 
 		val midpoint = player.getPosition(partialTick)
 			.add(0.0, player.bbHeight / 2.0, 0.0)
-		val start = midpoint.subtract(cameraPosition)
 
-		for (tetherPosition in tetherPositions) {
-			val direction = tetherPosition.subtract(midpoint)
-				.normalize()
-			if (direction.lengthSqr() == 0.0) continue
+		for (firstIndex in points.indices) {
+			val first = points[firstIndex]
+			renderLine(buffer, pose, cameraPosition, midpoint, first, 0xFFFFFFFF.toInt())
+			if (!renderHullOutline) continue
 
-			val end = tetherPosition.subtract(cameraPosition)
-			val normalX = direction.x.toFloat()
-			val normalY = direction.y.toFloat()
-			val normalZ = direction.z.toFloat()
-			val buffer = bufferSource.getBuffer(renderType)
+			for (secondIndex in firstIndex + 1 until points.size) {
+				val second = points[secondIndex]
+				if (!tethers.isHullEdge(first, second)) continue
 
-			buffer.addVertex(pose, start.x.toFloat(), start.y.toFloat(), start.z.toFloat())
-				.setColor(0xFFFFFFFF.toInt())
-				.setNormal(pose, normalX, normalY, normalZ)
-
-			buffer.addVertex(pose, end.x.toFloat(), end.y.toFloat(), end.z.toFloat())
-				.setColor(0xFFFFFFFF.toInt())
-				.setNormal(pose, normalX, normalY, normalZ)
+				renderLine(buffer, pose, cameraPosition, first, second, 0xFF00FFFF.toInt())
+			}
 		}
+	}
+
+	private fun renderLine(
+		buffer: VertexConsumer,
+		pose: PoseStack.Pose,
+		cameraPosition: Vec3,
+		first: Vec3,
+		second: Vec3,
+		color: Int
+	) {
+		val direction = first.vectorTo(second)
+			.normalize()
+		if (direction == Vec3.ZERO) return
+
+		val start = first.subtract(cameraPosition)
+		val end = second.subtract(cameraPosition)
+		val normalX = direction.x.toFloat()
+		val normalY = direction.y.toFloat()
+		val normalZ = direction.z.toFloat()
+
+		buffer.addVertex(pose, start.x.toFloat(), start.y.toFloat(), start.z.toFloat())
+			.setColor(color)
+			.setNormal(pose, normalX, normalY, normalZ)
+
+		buffer.addVertex(pose, end.x.toFloat(), end.y.toFloat(), end.z.toFloat())
+			.setColor(color)
+			.setNormal(pose, normalX, normalY, normalZ)
 	}
 
 }

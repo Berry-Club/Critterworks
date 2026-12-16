@@ -25,6 +25,49 @@ class TentacleTethers(
 		return true
 	}
 
+	fun isHullEdge(start: Vec3, end: Vec3): Boolean {
+		if (hullPlanes.isEmpty()) return false
+
+		val edge = start.vectorTo(end)
+		val direction = edge.normalize()
+		if (direction == Vec3.ZERO) return false
+
+		// A three-dimensional edge belongs to two distinct hull faces.
+		if (hullPlanes.size > 1) {
+			var sharedFaces = 0
+			for (plane in hullPlanes) {
+				if (abs(plane.distance(start)) > Mth.EPSILON) continue
+				if (abs(plane.distance(end)) > Mth.EPSILON) continue
+				sharedFaces++
+			}
+
+			if (sharedFaces < 2) return false
+		}
+
+		val length = edge.length()
+		val sideNormal = hullPlanes.first().normal.cross(direction)
+		var hasPositive = false
+		var hasNegative = false
+
+		for (point in points) {
+			val offset = start.vectorTo(point)
+			val projection = offset.dot(direction)
+			if (projection > Mth.EPSILON && projection < length - Mth.EPSILON) {
+				val perpendicular = offset.cross(direction)
+				if (perpendicular.lengthSqr() <= Mth.EPSILON * Mth.EPSILON) return false
+			}
+
+			// For a flat hull, perimeter edges have all points on one side.
+			if (hullPlanes.size != 1) continue
+			val side = offset.dot(sideNormal)
+			if (side > Mth.EPSILON) hasPositive = true
+			if (side < -Mth.EPSILON) hasNegative = true
+			if (hasPositive && hasNegative) return false
+		}
+
+		return true
+	}
+
 	private fun createPlanes(): List<HullPlane> {
 		val planes = mutableListOf<HullPlane>()
 
