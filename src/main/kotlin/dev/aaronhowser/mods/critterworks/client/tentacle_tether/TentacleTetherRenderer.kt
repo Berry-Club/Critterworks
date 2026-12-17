@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.MultiBufferSource
 import net.minecraft.client.renderer.RenderType
 import net.minecraft.client.renderer.texture.OverlayTexture
 import net.minecraft.core.BlockPos
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.util.Mth
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.phys.Vec3
@@ -30,12 +31,14 @@ import kotlin.math.roundToInt
 )
 object TentacleTetherRenderer {
 
-	private val segmentModel = Critterworks.modResource("geo/entity/tentacle_tether_segment.geo.json")
-	private val segmentTexture = Critterworks.modResource("textures/entity/tentacle_tether_segment.png")
+	private val segmentModel: ResourceLocation =
+		Critterworks.modResource("geo/entity/tentacle_tether_segment.geo.json")
+	private val segmentTexture: ResourceLocation =
+		Critterworks.modResource("textures/entity/tentacle_tether_segment.png")
 
 	private const val SEGMENT_LENGTH = 8.0 / 16.0
-	private const val START_SCALE = 0.5
-	private const val TIP_SCALE = 0.25
+	private const val START_SCALE = 0.75
+	private const val TIP_SCALE = 0.5
 
 	@SubscribeEvent
 	fun renderTethers(event: RenderLevelStageEvent) {
