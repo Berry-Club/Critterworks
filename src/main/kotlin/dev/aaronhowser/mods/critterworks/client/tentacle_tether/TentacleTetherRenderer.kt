@@ -94,15 +94,15 @@ object TentacleTetherRenderer {
 		val points = player.getData(ModAttachmentTypes.TETHER_TENTACLES).points
 		if (points.isEmpty()) return
 
-		val midpoint = player.getPosition(partialTick)
-			.add(0.0, player.bbHeight / 2.0, 0.0)
+		val start = player.getPosition(partialTick)
+			.add(0.0, player.bbHeight / 4.0, 0.0)
 
 		poseStack.withPose {
-			val relativePosition = midpoint.subtract(cameraPosition)
+			val relativePosition = start.subtract(cameraPosition)
 			poseStack.translate(relativePosition.x, relativePosition.y, relativePosition.z)
 
 			for (point in points) {
-				renderTether(player, midpoint, point, poseStack, buffer, cube, alpha)
+				renderTether(player, start, point, poseStack, buffer, cube, alpha)
 			}
 		}
 	}
@@ -120,37 +120,44 @@ object TentacleTetherRenderer {
 		val distance = offset.length()
 		if (distance <= Mth.EPSILON) return
 
-		// A linear taper has the same mean scale regardless of the segment count.
 		val averageLength = SEGMENT_LENGTH * (1.0 + TIP_SCALE) / 2.0
 		val segmentCount = (distance / averageLength).roundToInt()
 			.coerceAtLeast(1)
 		val lengthAdjustment = distance / (segmentCount * averageLength)
 
-		poseStack.pushPose()
+		poseStack.withPose {
+			poseStack.mulPose(
+				Axis.YP.rotation(
+					atan2(-offset.x, -offset.z).toFloat()
+				)
+			)
 
-		// Aim local +Y along the tether with north (-Z) facing the ground.
-		poseStack.mulPose(Axis.YP.rotation(atan2(-offset.x, -offset.z).toFloat()))
-		poseStack.mulPose(Axis.XP.rotation(-atan2(offset.horizontalDistance(), offset.y).toFloat()))
+			poseStack.mulPose(
+				Axis.XP.rotation(
+					-atan2(offset.horizontalDistance(), offset.y).toFloat()
+				)
+			)
 
-		var travelled = 0.0
-		for (index in 0 until segmentCount) {
-			val progress = (index + 0.5) / segmentCount
-			val scale = Mth.lerp(progress, 1.0, TIP_SCALE)
-			val lengthScale = scale * lengthAdjustment
-			val length = SEGMENT_LENGTH * lengthScale
-			val center = start.lerp(end, (travelled + length / 2.0) / distance)
-			val light = LevelRenderer.getLightColor(player.level(), BlockPos.containing(center))
+			var travelled = 0.0
+			for (index in 0 until segmentCount) {
+				val progress = (index + 0.5) / segmentCount
 
-			poseStack.pushPose()
-			poseStack.translate(0.0, travelled, 0.0)
-			poseStack.scale(scale.toFloat(), lengthScale.toFloat(), scale.toFloat())
-			renderSegment(cube, poseStack.last(), buffer, light, alpha)
-			poseStack.popPose()
+				val scale = Mth.lerp(progress, 1.0, TIP_SCALE)
+				val lengthScale = scale * lengthAdjustment
+				val length = SEGMENT_LENGTH * lengthScale
 
-			travelled += length
+				val center = start.lerp(end, (travelled + length / 2.0) / distance)
+				val light = LevelRenderer.getLightColor(player.level(), BlockPos.containing(center))
+
+				poseStack.withPose {
+					poseStack.translate(0.0, travelled, 0.0)
+					poseStack.scale(scale.toFloat(), lengthScale.toFloat(), scale.toFloat())
+					renderSegment(cube, poseStack.last(), buffer, light, alpha)
+				}
+
+				travelled += length
+			}
 		}
-
-		poseStack.popPose()
 	}
 
 	private fun renderSegment(cube: GeoCube, pose: PoseStack.Pose, buffer: VertexConsumer, light: Int, alpha: Int) {
@@ -160,6 +167,7 @@ object TentacleTetherRenderer {
 			val normal = quad.normal()
 			for (vertex in quad.vertices()) {
 				val position = vertex.position()
+
 				buffer.addVertex(pose, position.x, position.y, position.z)
 					.setColor(255, 255, 255, alpha)
 					.setUv(vertex.texU(), vertex.texV())
