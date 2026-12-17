@@ -28,7 +28,10 @@ import dev.aaronhowser.mods.critterworks.item.SnailShieldItem
 import dev.aaronhowser.mods.critterworks.item.SnailShieldItem.Companion.snailShellState
 import dev.aaronhowser.mods.critterworks.packet.client_to_server.SnailShieldMovedPacket
 import dev.aaronhowser.mods.critterworks.particle.FireflyParticleProvider
-import dev.aaronhowser.mods.critterworks.registry.*
+import dev.aaronhowser.mods.critterworks.registry.ModBlockEntityTypes
+import dev.aaronhowser.mods.critterworks.registry.ModEntityTypes
+import dev.aaronhowser.mods.critterworks.registry.ModItems
+import dev.aaronhowser.mods.critterworks.registry.ModParticleTypes
 import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.entity.player.PlayerRenderer
 import net.minecraft.core.registries.BuiltInRegistries

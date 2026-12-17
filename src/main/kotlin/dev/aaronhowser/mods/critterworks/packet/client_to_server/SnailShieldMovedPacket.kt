@@ -6,7 +6,6 @@ import dev.aaronhowser.mods.aaron.packet.AaronPacket
 import dev.aaronhowser.mods.critterworks.Critterworks
 import dev.aaronhowser.mods.critterworks.item.SnailShieldItem
 import dev.aaronhowser.mods.critterworks.item.SnailShieldItem.Companion.snailShellState
-import dev.aaronhowser.mods.critterworks.registry.ModAttachmentTypes
 import io.netty.buffer.ByteBuf
 import net.minecraft.client.player.LocalPlayer
 import net.minecraft.network.codec.StreamCodec

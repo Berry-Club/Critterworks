@@ -8,8 +8,6 @@ import dev.aaronhowser.mods.critterworks.config.ServerConfig
 import dev.aaronhowser.mods.critterworks.datagen.ModDamageTypes
 import dev.aaronhowser.mods.critterworks.datagen.language.ModMessageLang
 import dev.aaronhowser.mods.critterworks.item.SnailShieldItem.Companion.snailShellState
-import dev.aaronhowser.mods.critterworks.item.SnailShieldItem.SnailShieldState
-import dev.aaronhowser.mods.critterworks.registry.ModAttachmentTypes
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.core.registries.Registries
 import net.minecraft.nbt.CompoundTag
