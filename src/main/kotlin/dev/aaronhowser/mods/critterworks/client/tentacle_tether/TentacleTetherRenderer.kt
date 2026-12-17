@@ -68,7 +68,7 @@ object TentacleTetherRenderer {
 
 		for (player in players) {
 			if (player === firstPersonPlayer) continue
-			renderPlayerTethers(event, player, opaqueBuffer, cube, 255)
+			renderPlayerTethers(event, player, opaqueBuffer, cube, firstPerson = false)
 		}
 
 		bufferSource.endBatch(opaqueType)
@@ -77,7 +77,7 @@ object TentacleTetherRenderer {
 
 		val translucentType = RenderType.entityTranslucentCull(segmentTexture)
 		val translucentBuffer = bufferSource.getBuffer(translucentType)
-		renderPlayerTethers(event, firstPersonPlayer, translucentBuffer, cube, 64)
+		renderPlayerTethers(event, firstPersonPlayer, translucentBuffer, cube, firstPerson = true)
 		bufferSource.endBatch(translucentType)
 	}
 
@@ -86,7 +86,7 @@ object TentacleTetherRenderer {
 		player: Player,
 		buffer: VertexConsumer,
 		cube: GeoCube,
-		alpha: Int
+		firstPerson: Boolean
 	) {
 		val cameraPosition = event.camera.position
 		val poseStack = event.poseStack
@@ -109,7 +109,7 @@ object TentacleTetherRenderer {
 			poseStack.translate(relativePosition.x, relativePosition.y, relativePosition.z)
 
 			for (point in points) {
-				renderTether(player, start, point, poseStack, buffer, cube, alpha)
+				renderTether(player, start, point, poseStack, buffer, cube, firstPerson)
 			}
 		}
 	}
@@ -121,7 +121,7 @@ object TentacleTetherRenderer {
 		poseStack: PoseStack,
 		buffer: VertexConsumer,
 		cube: GeoCube,
-		alpha: Int
+		firstPerson: Boolean
 	) {
 		val offset = start.vectorTo(end)
 		val distance = offset.length()
@@ -154,15 +154,24 @@ object TentacleTetherRenderer {
 				val length = SEGMENT_LENGTH * lengthScale
 
 				val center = start.lerp(end, (travelled + length / 2.0) / distance)
+				val segmentStart = travelled
+				travelled += length
+
+				val alpha = if (firstPerson && segmentCount > 1) {
+					(255.0 * index / (segmentCount - 1)).roundToInt()
+				} else {
+					255
+				}
+
+				if (alpha == 0) continue
+
 				val light = LevelRenderer.getLightColor(player.level(), BlockPos.containing(center))
 
 				poseStack.withPose {
-					poseStack.translate(0.0, travelled, 0.0)
+					poseStack.translate(0.0, segmentStart, 0.0)
 					poseStack.scale(scale.toFloat(), lengthScale.toFloat(), scale.toFloat())
 					renderSegment(cube, poseStack.last(), buffer, light, alpha)
 				}
-
-				travelled += length
 			}
 		}
 	}
