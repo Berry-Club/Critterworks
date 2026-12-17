@@ -95,8 +95,8 @@ object TentacleTetherRenderer {
 		val poseStack = event.poseStack
 		val partialTick = event.partialTick.getGameTimeDeltaPartialTick(true)
 
-		val points = player.getData(ModAttachmentTypes.TETHER_TENTACLES).points
-		if (points.isEmpty()) return
+		val points = player.getExistingDataOrNull(ModAttachmentTypes.TETHER_TENTACLES)?.points
+		if (points.isNullOrEmpty()) return
 
 		val bodyYaw = Mth.rotLerp(partialTick, player.yBodyRotO, player.yBodyRot)
 		val forward = Vec3.directionFromRotation(0f, bodyYaw)
