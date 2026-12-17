@@ -25,6 +25,7 @@ import dev.aaronhowser.mods.critterworks.handler.snail.ClientEvilSnails
 import dev.aaronhowser.mods.critterworks.handler.tentacle_tether.ClientTentacleTetherHandler
 import dev.aaronhowser.mods.critterworks.item.CritterCageItem
 import dev.aaronhowser.mods.critterworks.item.SnailShieldItem
+import dev.aaronhowser.mods.critterworks.item.SnailShieldItem.Companion.snailShellState
 import dev.aaronhowser.mods.critterworks.packet.client_to_server.SnailShieldMovedPacket
 import dev.aaronhowser.mods.critterworks.particle.FireflyParticleProvider
 import dev.aaronhowser.mods.critterworks.registry.*
@@ -48,7 +49,7 @@ object ClientEvents {
 	@SubscribeEvent
 	fun renderShelledPlayer(event: RenderPlayerEvent.Pre) {
 		val player = event.entity
-		if (!player.getData(ModAttachmentTypes.SNAIL_SHIELD_STATE).isShelled) return
+		if (!player.snailShellState.isShelled) return
 		if (!SnailShieldRenderer.render(event)) return
 
 		event.isCanceled = true
@@ -57,7 +58,7 @@ object ClientEvents {
 	@SubscribeEvent
 	fun hideShelledPlayerHands(event: RenderHandEvent) {
 		val player = Minecraft.getInstance().player ?: return
-		if (!player.getData(ModAttachmentTypes.SNAIL_SHIELD_STATE).isShelled) return
+		if (!player.snailShellState.isShelled) return
 
 		event.isCanceled = true
 	}
@@ -65,7 +66,7 @@ object ClientEvents {
 	@SubscribeEvent
 	fun preserveFovWhileShelled(event: ComputeFovModifierEvent) {
 		val player = event.player
-		if (!player.getData(ModAttachmentTypes.SNAIL_SHIELD_STATE).isShelled) return
+		if (!player.snailShellState.isShelled) return
 
 		val movementSpeedAttribute = player.getAttribute(Attributes.MOVEMENT_SPEED) ?: return
 		val shellModifier = movementSpeedAttribute.getModifier(SnailShieldItem.SHELLED_MOVEMENT_SPEED_MODIFIER) ?: return
@@ -95,7 +96,7 @@ object ClientEvents {
 	fun handleInteractionInput(event: InputEvent.InteractionKeyMappingTriggered) {
 		val player = Minecraft.getInstance().player
 		if (player != null
-			&& player.getData(ModAttachmentTypes.SNAIL_SHIELD_STATE).isShelled
+			&& player.snailShellState.isShelled
 			&& (event.isAttack || event.isUseItem)
 		) {
 			event.isCanceled = true

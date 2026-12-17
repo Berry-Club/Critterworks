@@ -237,14 +237,14 @@ class PunchprawnEntity(
 		const val WIDTH = 1f
 		const val HEIGHT = 1f
 
-		private var LivingEntity.wornPunchprawn: Optional<CompoundTag>
-			get() = getData(ModAttachmentTypes.WORN_PUNCHPRAWN)
+		var LivingEntity.wornPunchprawn: Optional<CompoundTag>
+			get() = getExistingDataOrNull(ModAttachmentTypes.WORN_PUNCHPRAWN) ?: Optional.empty()
 			set(value) {
 				setData(ModAttachmentTypes.WORN_PUNCHPRAWN, value)
 			}
 
 		private var LivingEntity.punchPrawnCooldown: Int
-			get() = getData(ModAttachmentTypes.PUNCHPRAWN_COOLDOWN)
+			get() = getExistingDataOrNull(ModAttachmentTypes.PUNCHPRAWN_COOLDOWN) ?: 0
 			set(value) {
 				setData(ModAttachmentTypes.PUNCHPRAWN_COOLDOWN, value)
 			}

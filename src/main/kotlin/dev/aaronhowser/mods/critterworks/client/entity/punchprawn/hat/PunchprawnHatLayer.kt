@@ -3,6 +3,7 @@ package dev.aaronhowser.mods.critterworks.client.entity.punchprawn.hat
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.math.Axis
 import dev.aaronhowser.mods.aaron.misc.AaronDsls.withPose
+import dev.aaronhowser.mods.critterworks.entity.PunchprawnEntity.Companion.wornPunchprawn
 import dev.aaronhowser.mods.critterworks.registry.ModAttachmentTypes
 import net.minecraft.client.model.PlayerModel
 import net.minecraft.client.player.AbstractClientPlayer
@@ -30,7 +31,7 @@ class PunchprawnHatLayer(
 		netHeadYaw: Float,
 		headPitch: Float
 	) {
-		if (player.getData(ModAttachmentTypes.WORN_PUNCHPRAWN).isEmpty) return
+		if (player.wornPunchprawn.isEmpty) return
 		if (player.isInvisible) return
 
 		poseStack.withPose {

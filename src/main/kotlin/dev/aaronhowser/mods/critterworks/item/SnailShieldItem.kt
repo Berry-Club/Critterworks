@@ -84,7 +84,7 @@ class SnailShieldItem(properties: Properties) : Item(properties), GeoItem {
 	}
 
 	override fun isFoil(stack: ItemStack): Boolean {
-		return AaronClientUtil.localPlayer?.shellState?.isShelled.isTrue()
+		return AaronClientUtil.localPlayer?.snailShellState?.isShelled.isTrue()
 	}
 
 	override fun isValidRepairItem(stack: ItemStack, repairCandidate: ItemStack): Boolean {
@@ -107,13 +107,13 @@ class SnailShieldItem(properties: Properties) : Item(properties), GeoItem {
 		private val SHELLED_EXPLOSION_KNOCKBACK_RESISTANCE_MODIFIER = Critterworks.modResource("shelled_explosion_knockback_resistance")
 
 		private var LivingEntity.shellStillTicks: Int
-			get() = getData(ModAttachmentTypes.SNAIL_SHIELD_STATIONARY_TICKS)
+			get() = getExistingDataOrNull(ModAttachmentTypes.SNAIL_SHIELD_STATIONARY_TICKS) ?: 0
 			set(value) {
 				setData(ModAttachmentTypes.SNAIL_SHIELD_STATIONARY_TICKS, value)
 			}
 
-		private var LivingEntity.shellState: SnailShieldState
-			get() = getData(ModAttachmentTypes.SNAIL_SHIELD_STATE)
+		var LivingEntity.snailShellState: SnailShieldState
+			get() = getExistingDataOrNull(ModAttachmentTypes.SNAIL_SHIELD_STATE) ?: SnailShieldState.UNSHELLED
 			set(value) {
 				setData(ModAttachmentTypes.SNAIL_SHIELD_STATE, value)
 			}
@@ -131,12 +131,12 @@ class SnailShieldItem(properties: Properties) : Item(properties), GeoItem {
 				&& !player.abilities.flying
 				&& player.isHolding(ModItems.SNAIL_SHIELD.get())
 
-			val oldState = player.shellState
+			val oldState = player.snailShellState
 			val newState = getNewShellState(player, isActivatingShell)
 
 			if (newState == oldState) return
 
-			player.shellState = newState
+			player.snailShellState = newState
 			updateAttributeModifiers(player, newState.isShelled)
 
 			playTransitionSound(player, oldState, newState)
@@ -228,7 +228,7 @@ class SnailShieldItem(properties: Properties) : Item(properties), GeoItem {
 
 		private fun refreshClientDimensions(player: Player) {
 			val baseDimensions = player.getDimensions(player.pose)
-			val expectedDimensions = if (player.shellState.isShelled) {
+			val expectedDimensions = if (player.snailShellState.isShelled) {
 				baseDimensions.scale(SHELLED_DIMENSIONS_SCALE)
 			} else {
 				baseDimensions
@@ -274,7 +274,7 @@ class SnailShieldItem(properties: Properties) : Item(properties), GeoItem {
 			if (event.isCanceled) return
 
 			val player = event.entity as? Player ?: return
-			if (!player.shellState.isShelled) return
+			if (!player.snailShellState.isShelled) return
 
 			event.isCanceled = true
 
@@ -299,7 +299,7 @@ class SnailShieldItem(properties: Properties) : Item(properties), GeoItem {
 
 		fun handleTargetChange(event: LivingChangeTargetEvent) {
 			val target = event.newAboutToBeSetTarget ?: return
-			if (target.shellState != SnailShieldState.FULLY_SHELLED) return
+			if (target.snailShellState != SnailShieldState.FULLY_SHELLED) return
 			if (event.entity.type.isEntity(ModEntityTypeTagsProvider.CAN_TARGET_FULLY_SHELLED_PLAYERS)) return
 
 			event.newAboutToBeSetTarget = null
@@ -310,8 +310,8 @@ class SnailShieldItem(properties: Properties) : Item(properties), GeoItem {
 
 			player.shellStillTicks = 0
 
-			if (player.shellState == SnailShieldState.FULLY_SHELLED) {
-				player.shellState = SnailShieldState.PARTIALLY_SHELLED
+			if (player.snailShellState == SnailShieldState.FULLY_SHELLED) {
+				player.snailShellState = SnailShieldState.PARTIALLY_SHELLED
 
 				player.level().playSound(
 					null,

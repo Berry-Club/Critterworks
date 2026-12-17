@@ -42,7 +42,7 @@ object TentacleTetherDebugRenderer {
 		val lineBuffer = bufferSource.getBuffer(lines)
 
 		for (player in players) {
-			val tethers = player.getData(ModAttachmentTypes.TETHER_TENTACLES)
+			val tethers = player.getExistingDataOrNull(ModAttachmentTypes.TETHER_TENTACLES) ?: return
 			for ((start, end) in tethers.hullEdges) {
 				renderLine(lineBuffer, pose, cameraPosition, start, end, 0xFF00FFFF.toInt())
 			}
@@ -74,7 +74,7 @@ object TentacleTetherDebugRenderer {
 		buffer: VertexConsumer,
 		pose: PoseStack.Pose
 	) {
-		val tethers = player.getData(ModAttachmentTypes.TETHER_TENTACLES)
+		val tethers = player.getExistingDataOrNull(ModAttachmentTypes.TETHER_TENTACLES) ?: return
 		val playerHash = player.uuid.hashCode()
 
 		for (plane in tethers.hullPlanes) {
@@ -111,7 +111,7 @@ object TentacleTetherDebugRenderer {
 
 	private fun isEdgeOnPlane(plane: HullPlane, start: Vec3, end: Vec3): Boolean {
 		return abs(plane.distance(start)) <= Mth.EPSILON &&
-				abs(plane.distance(end)) <= Mth.EPSILON
+			abs(plane.distance(end)) <= Mth.EPSILON
 	}
 
 	private fun getTriangleWinding(plane: HullPlane, start: Vec3, end: Vec3): Double {

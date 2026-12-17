@@ -3,8 +3,8 @@ package dev.aaronhowser.mods.critterworks.client.entity.snail_shield
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.blaze3d.vertex.VertexConsumer
 import dev.aaronhowser.mods.aaron.misc.AaronDsls.withPose
+import dev.aaronhowser.mods.critterworks.item.SnailShieldItem.Companion.snailShellState
 import dev.aaronhowser.mods.critterworks.item.SnailShieldItem.SnailShieldState
-import dev.aaronhowser.mods.critterworks.registry.ModAttachmentTypes
 import net.minecraft.client.model.SkullModel
 import net.minecraft.client.model.geom.ModelLayers
 import net.minecraft.client.player.AbstractClientPlayer
@@ -38,7 +38,7 @@ class SnailShieldHeadLayer(
 		if (bone.name != SHELL_BONE_NAME) return
 
 		val player = shellRenderer.currentEntity as? AbstractClientPlayer ?: return
-		val shellState = player.getData(ModAttachmentTypes.SNAIL_SHIELD_STATE)
+		val shellState = player.snailShellState
 		if (shellState != SnailShieldState.PARTIALLY_SHELLED) return
 
 		poseStack.withPose {

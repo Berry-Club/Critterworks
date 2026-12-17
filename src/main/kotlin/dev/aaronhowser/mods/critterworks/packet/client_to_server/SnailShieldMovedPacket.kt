@@ -5,6 +5,7 @@ import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isServerSide
 import dev.aaronhowser.mods.aaron.packet.AaronPacket
 import dev.aaronhowser.mods.critterworks.Critterworks
 import dev.aaronhowser.mods.critterworks.item.SnailShieldItem
+import dev.aaronhowser.mods.critterworks.item.SnailShieldItem.Companion.snailShellState
 import dev.aaronhowser.mods.critterworks.registry.ModAttachmentTypes
 import io.netty.buffer.ByteBuf
 import net.minecraft.client.player.LocalPlayer
@@ -34,9 +35,7 @@ class SnailShieldMovedPacket private constructor() : AaronPacket() {
 
 		fun handleClientMovement(player: Player) {
 			if (player.isServerSide) return
-
-			val shellState = player.getData(ModAttachmentTypes.SNAIL_SHIELD_STATE)
-			if (!shellState.isShelled) return
+			if (!player.snailShellState.isShelled) return
 
 			val hasMovementInput = (player as LocalPlayer).input.moveVector.lengthSquared() > Constants.EPSILON
 			if (!hasMovementInput) return

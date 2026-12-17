@@ -24,7 +24,11 @@ class AddOrRemoveTentaclePacket(
 
 	override fun handleOnServer(context: IPayloadContext) {
 		val player = context.player()
-		val oldTethers = player.getData(ModAttachmentTypes.TETHER_TENTACLES).points
+
+		val oldTethers = player
+			.getExistingDataOrNull(ModAttachmentTypes.TETHER_TENTACLES)
+			?.points
+			.orEmpty()
 
 		val newTethers = if (isAdding) {
 			oldTethers + tetherPos

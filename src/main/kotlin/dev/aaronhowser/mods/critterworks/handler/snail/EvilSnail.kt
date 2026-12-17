@@ -7,6 +7,7 @@ import dev.aaronhowser.mods.aaron.misc.AaronExtensions.toComponent
 import dev.aaronhowser.mods.critterworks.config.ServerConfig
 import dev.aaronhowser.mods.critterworks.datagen.ModDamageTypes
 import dev.aaronhowser.mods.critterworks.datagen.language.ModMessageLang
+import dev.aaronhowser.mods.critterworks.item.SnailShieldItem.Companion.snailShellState
 import dev.aaronhowser.mods.critterworks.item.SnailShieldItem.SnailShieldState
 import dev.aaronhowser.mods.critterworks.registry.ModAttachmentTypes
 import net.minecraft.core.particles.ParticleTypes
@@ -69,8 +70,7 @@ class EvilSnail(
 		}
 
 		if (player.boundingBox.intersects(boundingBox)) {
-			val isShieldActive = player
-				.getData(ModAttachmentTypes.SNAIL_SHIELD_STATE) != SnailShieldState.UNSHELLED
+			val isShieldActive = player.snailShellState.isShelled
 			val damageSource = player.damageSources()
 				.source(ModDamageTypes.EVIL_SNAIL)
 
