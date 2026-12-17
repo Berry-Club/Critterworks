@@ -22,15 +22,15 @@ class HoppingSpiderRenderer(
 		packedOverlay: Int
 	) {
 		super.scaleModelForRender(
-		widthScale * HoppingSpiderEntity.RENDER_SCALE,
-		heightScale * HoppingSpiderEntity.RENDER_SCALE,
-		poseStack,
-		animatable,
-		model,
-		isReRender,
-		partialTick,
-		packedLight,
-		packedOverlay
+			widthScale * HoppingSpiderEntity.RENDER_SCALE,
+			heightScale * HoppingSpiderEntity.RENDER_SCALE,
+			poseStack,
+			animatable,
+			model,
+			isReRender,
+			partialTick,
+			packedLight,
+			packedOverlay
 		)
 	}
 }
