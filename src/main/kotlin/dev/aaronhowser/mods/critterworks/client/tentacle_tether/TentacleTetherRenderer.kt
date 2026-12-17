@@ -4,8 +4,10 @@ import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.blaze3d.vertex.VertexConsumer
 import dev.aaronhowser.mods.critterworks.Critterworks
 import dev.aaronhowser.mods.critterworks.config.ClientConfig
+import dev.aaronhowser.mods.critterworks.handler.tentacle_tether.HullPlane
 import dev.aaronhowser.mods.critterworks.registry.ModAttachmentTypes
 import net.minecraft.client.Minecraft
+import net.minecraft.client.renderer.MultiBufferSource
 import net.minecraft.client.renderer.RenderType
 import net.minecraft.util.Mth
 import net.minecraft.world.entity.player.Player
@@ -15,6 +17,7 @@ import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.fml.common.EventBusSubscriber
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent
 import java.awt.Color
+import kotlin.math.abs
 import kotlin.random.Random
 
 @EventBusSubscriber(
@@ -29,36 +32,51 @@ object TentacleTetherRenderer {
 
 		val minecraft = Minecraft.getInstance()
 		val level = minecraft.level ?: return
-		val cameraPosition = event.camera.position
-		val partialTick = event.partialTick.getGameTimeDeltaPartialTick(true)
-		val bufferSource = minecraft.renderBuffers().bufferSource()
+		val players = level.players()
+		val bufferSource = minecraft.renderBuffers()
+			.bufferSource()
+
+		renderTetherLines(event, players, bufferSource)
+
+		if (ClientConfig.CONFIG.renderTentacleTetherPlanes.get()) {
+			renderHullPlanes(event, players, bufferSource)
+		}
+	}
+
+	private fun renderTetherLines(
+		event: RenderLevelStageEvent,
+		players: List<Player>,
+		bufferSource: MultiBufferSource.BufferSource
+	) {
 		val renderType = RenderType.lines()
+		val buffer = bufferSource.getBuffer(renderType)
+		val cameraPosition = event.camera.position
 		val pose = event.poseStack.last()
+		val partialTick = event.partialTick.getGameTimeDeltaPartialTick(true)
 		val renderHullOutline = ClientConfig.CONFIG.renderTentacleTetherHullOutline.get()
 
-		for (player in level.players()) {
-			renderPlayerTethers(
-				player,
-				partialTick,
-				cameraPosition,
-				bufferSource.getBuffer(renderType),
-				pose,
-				renderHullOutline
-			)
+		for (player in players) {
+			renderPlayerTethers(player, partialTick, cameraPosition, buffer, pose, renderHullOutline)
 		}
 
 		bufferSource.endBatch(renderType)
+	}
 
-		if (ClientConfig.CONFIG.renderTentacleTetherPlanes.get()) {
-			val planeRenderType = RenderType.debugQuads()
-			val planeBuffer = bufferSource.getBuffer(planeRenderType)
+	private fun renderHullPlanes(
+		event: RenderLevelStageEvent,
+		players: List<Player>,
+		bufferSource: MultiBufferSource.BufferSource
+	) {
+		val renderType = RenderType.debugQuads()
+		val buffer = bufferSource.getBuffer(renderType)
+		val cameraPosition = event.camera.position
+		val pose = event.poseStack.last()
 
-			for (player in level.players()) {
-				renderPlayerPlanes(player, cameraPosition, planeBuffer, pose)
-			}
-
-			bufferSource.endBatch(planeRenderType)
+		for (player in players) {
+			renderPlayerPlanes(player, cameraPosition, buffer, pose)
 		}
+
+		bufferSource.endBatch(renderType)
 	}
 
 	private fun renderPlayerPlanes(
@@ -67,47 +85,55 @@ object TentacleTetherRenderer {
 		buffer: VertexConsumer,
 		pose: PoseStack.Pose
 	) {
-		val points = player.getData(ModAttachmentTypes.TETHER_TENTACLES).points
+		val tethers = player.getData(ModAttachmentTypes.TETHER_TENTACLES)
 		val playerHash = player.uuid.hashCode()
-		val minimumAreaSquared = Mth.EPSILON.toDouble() * Mth.EPSILON
 
-		for (firstIndex in 0 until points.size - 2) {
-			val first = points[firstIndex]
-			val firstVertex = cameraPosition.vectorTo(first)
-			val firstHash = first.hashCode()
+		for (plane in tethers.hullPlanes) {
+			val color = getPlaneColor(playerHash, plane.hashCode())
+			renderHullPlane(plane, tethers.hullEdges, cameraPosition, buffer, pose, color)
+		}
+	}
 
-			for (secondIndex in firstIndex + 1 until points.size - 1) {
-				val second = points[secondIndex]
-				val firstEdge = first.vectorTo(second)
-				val secondVertex = cameraPosition.vectorTo(second)
-				val secondHash = second.hashCode()
+	private fun renderHullPlane(
+		plane: HullPlane,
+		edges: List<Pair<Vec3, Vec3>>,
+		cameraPosition: Vec3,
+		buffer: VertexConsumer,
+		pose: PoseStack.Pose,
+		color: Int
+	) {
+		val origin = cameraPosition.vectorTo(plane.origin)
 
-				for (thirdIndex in secondIndex + 1 until points.size) {
-					val third = points[thirdIndex]
+		for ((start, end) in edges) {
+			if (!isEdgeOnPlane(plane, start, end)) continue
 
-					val crossProduct = firstEdge.cross(first.vectorTo(third))
-					if (crossProduct.lengthSqr() <= minimumAreaSquared) continue
+			val winding = getTriangleWinding(plane, start, end)
+			if (abs(winding) <= Mth.EPSILON) continue
 
-					val color = getPlaneColor(playerHash, firstHash, secondHash, third.hashCode())
-					val thirdVertex = cameraPosition.vectorTo(third)
-					renderPlaneTriangle(buffer, pose, firstVertex, secondVertex, thirdVertex, color)
-				}
+			val first = cameraPosition.vectorTo(start)
+			val second = cameraPosition.vectorTo(end)
+			if (winding > 0) {
+				renderPlaneTriangle(buffer, pose, origin, first, second, color)
+			} else {
+				renderPlaneTriangle(buffer, pose, origin, second, first, color)
 			}
 		}
 	}
 
-	private fun getPlaneColor(
-		playerHash: Int,
-		firstHash: Int,
-		secondHash: Int,
-		thirdHash: Int
-	): Int {
-		val smallestHash = minOf(firstHash, secondHash, thirdHash)
-		val largestHash = maxOf(firstHash, secondHash, thirdHash)
-		val middleHash = firstHash + secondHash + thirdHash - smallestHash - largestHash
-		val triangleHash = 31 * (31 * smallestHash + middleHash) + largestHash
+	private fun isEdgeOnPlane(plane: HullPlane, start: Vec3, end: Vec3): Boolean {
+		return abs(plane.distance(start)) <= Mth.EPSILON &&
+				abs(plane.distance(end)) <= Mth.EPSILON
+	}
 
-		val random = Random(31 * playerHash + triangleHash)
+	private fun getTriangleWinding(plane: HullPlane, start: Vec3, end: Vec3): Double {
+		val normal = plane.origin.vectorTo(start)
+			.cross(plane.origin.vectorTo(end))
+
+		return normal.dot(plane.normal)
+	}
+
+	private fun getPlaneColor(playerHash: Int, planeHash: Int): Int {
+		val random = Random(31 * playerHash + planeHash)
 		val color = Color.HSBtoRGB(random.nextFloat(), 0.75f, 1.0f)
 		return (color and 0xFFFFFF) or 0x33000000
 	}
@@ -169,19 +195,20 @@ object TentacleTetherRenderer {
 			.normalize()
 		if (direction == Vec3.ZERO) return
 
-		val start = first.subtract(cameraPosition)
-		val end = second.subtract(cameraPosition)
-		val normalX = direction.x.toFloat()
-		val normalY = direction.y.toFloat()
-		val normalZ = direction.z.toFloat()
+		addLineVertex(buffer, pose, first.subtract(cameraPosition), direction, color)
+		addLineVertex(buffer, pose, second.subtract(cameraPosition), direction, color)
+	}
 
-		buffer.addVertex(pose, start.x.toFloat(), start.y.toFloat(), start.z.toFloat())
+	private fun addLineVertex(
+		buffer: VertexConsumer,
+		pose: PoseStack.Pose,
+		position: Vec3,
+		direction: Vec3,
+		color: Int
+	) {
+		buffer.addVertex(pose, position.x.toFloat(), position.y.toFloat(), position.z.toFloat())
 			.setColor(color)
-			.setNormal(pose, normalX, normalY, normalZ)
-
-		buffer.addVertex(pose, end.x.toFloat(), end.y.toFloat(), end.z.toFloat())
-			.setColor(color)
-			.setNormal(pose, normalX, normalY, normalZ)
+			.setNormal(pose, direction.x.toFloat(), direction.y.toFloat(), direction.z.toFloat())
 	}
 
 }
