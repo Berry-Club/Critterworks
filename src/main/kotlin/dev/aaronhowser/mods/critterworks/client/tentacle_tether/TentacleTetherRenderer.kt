@@ -94,8 +94,14 @@ object TentacleTetherRenderer {
 		val points = player.getData(ModAttachmentTypes.TETHER_TENTACLES).points
 		if (points.isEmpty()) return
 
+		val bodyYaw = Mth.rotLerp(partialTick, player.yBodyRotO, player.yBodyRot)
+		val forward = Vec3.directionFromRotation(0f, bodyYaw)
+		val waistHeight = player.bbHeight * 5.0 / 12.0
+		val backOffset = if (player.isCrouching) 7.0 / 16.0 else 2.0 / 16.0
+
 		val start = player.getPosition(partialTick)
-			.add(0.0, player.bbHeight / 4.0, 0.0)
+			.add(0.0, waistHeight, 0.0)
+			.subtract(forward.scale(backOffset * player.scale))
 
 		poseStack.withPose {
 			val relativePosition = start.subtract(cameraPosition)
