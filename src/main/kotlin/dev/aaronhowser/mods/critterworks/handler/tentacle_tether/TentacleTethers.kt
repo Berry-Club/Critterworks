@@ -91,7 +91,7 @@ class TentacleTethers(
 		return planes
 	}
 
-	private fun addHullPlane(plane: HullPlane, planes: MutableList<HullPlane>) {
+	private fun isInteriorPlane(plane: HullPlane): Boolean {
 		var hasPointsAbove = false
 		var hasPointsBelow = false
 
@@ -99,25 +99,49 @@ class TentacleTethers(
 			val distance = plane.distance(point)
 			if (distance > Mth.EPSILON) hasPointsAbove = true
 			if (distance < -Mth.EPSILON) hasPointsBelow = true
-			if (hasPointsAbove && hasPointsBelow) return
+			if (hasPointsAbove && hasPointsBelow) return true
 		}
 
-		val outwardPlane = if (hasPointsAbove) plane.copy(normal = plane.normal.scale(-1.0)) else plane
-		val allPointsOnPlane = !hasPointsAbove && !hasPointsBelow
+		return false
+	}
+
+	private fun isFacingOutside(plane: HullPlane): Boolean {
+		for (point in points) {
+			val distance = plane.distance(point)
+			if (abs(distance) > Mth.EPSILON) return distance < 0
+		}
+
+		return true
+	}
+
+	private fun addHullPlane(plane: HullPlane, planes: MutableList<HullPlane>) {
+		if (isInteriorPlane(plane)) return
+
+		val outwardPlane = if (isFacingOutside(plane)) {
+			plane
+		} else {
+			plane.copy(normal = plane.normal.scale(-1.0))
+		}
 
 		for (existingPlane in planes) {
-			if (planesMatch(existingPlane, outwardPlane, allPointsOnPlane)) return
+			if (planesMatch(existingPlane, outwardPlane)) return
 		}
 
 		planes.add(outwardPlane)
 	}
 
-	private fun planesMatch(existingPlane: HullPlane, candidate: HullPlane, allPointsOnPlane: Boolean): Boolean {
+	private fun planesMatch(existingPlane: HullPlane, candidate: HullPlane): Boolean {
 		val alignment = existingPlane.normal.dot(candidate.normal)
-		val matchingAlignment = if (allPointsOnPlane) abs(alignment) else alignment
+		if (abs(alignment) <= 1.0 - Mth.EPSILON) return false
+		if (abs(existingPlane.distance(candidate.origin)) >= Mth.EPSILON) return false
+		if (alignment > 0) return true
 
-		return matchingAlignment > 1.0 - Mth.EPSILON &&
-			abs(existingPlane.distance(candidate.origin)) < Mth.EPSILON
+		// Opposite normals describe the same face only for a flat hull.
+		for (point in points) {
+			if (abs(candidate.distance(point)) > Mth.EPSILON) return false
+		}
+
+		return true
 	}
 
 	companion object {
