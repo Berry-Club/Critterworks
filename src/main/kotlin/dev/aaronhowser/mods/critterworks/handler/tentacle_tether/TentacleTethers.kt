@@ -97,6 +97,25 @@ class TentacleTethers(
 		return planes
 	}
 
+	private fun addHullPlane(
+		plane: HullPlane,
+		planes: MutableList<HullPlane>
+	) {
+		if (isInteriorPlane(plane)) return
+
+		val outwardPlane = if (isFacingOutside(plane)) {
+			plane
+		} else {
+			plane.copy(normal = plane.normal.scale(-1.0))
+		}
+
+		for (existingPlane in planes) {
+			if (planesMatch(existingPlane, outwardPlane)) return
+		}
+
+		planes += outwardPlane
+	}
+
 	private fun isInteriorPlane(plane: HullPlane): Boolean {
 		var hasPointsAbove = false
 		var hasPointsBelow = false
@@ -118,25 +137,6 @@ class TentacleTethers(
 		}
 
 		return true
-	}
-
-	private fun addHullPlane(
-		plane: HullPlane,
-		planes: MutableList<HullPlane>
-	) {
-		if (isInteriorPlane(plane)) return
-
-		val outwardPlane = if (isFacingOutside(plane)) {
-			plane
-		} else {
-			plane.copy(normal = plane.normal.scale(-1.0))
-		}
-
-		for (existingPlane in planes) {
-			if (planesMatch(existingPlane, outwardPlane)) return
-		}
-
-		planes += outwardPlane
 	}
 
 	private fun planesMatch(
