@@ -1,5 +1,11 @@
 # 1.7.0
 
+### Added
+
+- Octopus grappling hook
+	- Name pending
+	- Wear it on your back and press a keybind
+
 ### Changed
 
 - Platypus can now be milked
@@ -13,11 +19,11 @@
 		- Blocked hits will reflect a portion of damage onto the attacker
 		- Blocking at the perfect moment will reflect much more
 	- Spawns naturally on riverbanks and in river water
-    - Pick it up with a Critter Catcher
+	- Pick it up with a Critter Catcher
 - Webstone Weaver
 	- Can be used to place lines of Webstone across blocks
 		- Act like Hopping Spider web lines, but can't be used by Hopping Spiders
-        - Uses 2 Webstone per block
+		- Uses 2 Webstone per block
 	- They carry a redstone signal that does not decay
 	- This signal is carried along through connected Webstone lines
 	- Signals input and output via the blocks they're connected to
@@ -30,7 +36,7 @@
 		- Simply carries the input signal to the output, without letting the output power the input
 	- Inverting Arachnode
 		- Outputs a signal when the input does not have one
-    - For now, just find them in dungeon/stronghold chests
+	- For now, just find them in dungeon/stronghold chests
 - Webstone Probe
 	- Use it on a Webstone line or node to see its signal strength
 - Snail Slime block
@@ -41,7 +47,7 @@
 - Hopping Spiders have an entity now
 	- One spawns next to each Hopping Spider Nest during worldgen
 	- Dropping a Hopping Spider item on the ground will spawn the entity after 5 seconds
-    - They like looking at dropped items and do a lil dance!
+	- They like looking at dropped items and do a lil dance!
 
 ### Changed
 
