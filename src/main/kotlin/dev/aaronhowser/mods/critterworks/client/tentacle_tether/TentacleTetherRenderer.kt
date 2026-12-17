@@ -34,7 +34,8 @@ object TentacleTetherRenderer {
 	private val segmentTexture = Critterworks.modResource("textures/entity/tentacle_tether_segment.png")
 
 	private const val SEGMENT_LENGTH = 8.0 / 16.0
-	private const val TIP_SCALE = 0.5
+	private const val START_SCALE = 0.5
+	private const val TIP_SCALE = 0.25
 
 	@SubscribeEvent
 	fun renderTethers(event: RenderLevelStageEvent) {
@@ -126,7 +127,7 @@ object TentacleTetherRenderer {
 		val distance = offset.length()
 		if (distance <= Mth.EPSILON) return
 
-		val averageLength = SEGMENT_LENGTH * (1.0 + TIP_SCALE) / 2.0
+		val averageLength = SEGMENT_LENGTH * (START_SCALE + TIP_SCALE) / 2.0
 		val segmentCount = (distance / averageLength).roundToInt()
 			.coerceAtLeast(1)
 		val lengthAdjustment = distance / (segmentCount * averageLength)
@@ -148,7 +149,7 @@ object TentacleTetherRenderer {
 			for (index in 0 until segmentCount) {
 				val progress = (index + 0.5) / segmentCount
 
-				val scale = Mth.lerp(progress, 1.0, TIP_SCALE)
+				val scale = Mth.lerp(progress, START_SCALE, TIP_SCALE)
 				val lengthScale = scale * lengthAdjustment
 				val length = SEGMENT_LENGTH * lengthScale
 
