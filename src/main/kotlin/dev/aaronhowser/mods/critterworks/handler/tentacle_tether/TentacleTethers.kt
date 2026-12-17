@@ -83,7 +83,13 @@ class TentacleTethers(
 					val length = normal.length()
 					if (length <= Mth.EPSILON) continue
 
-					addHullPlane(HullPlane(origin, normal.scale(1.0 / length)), planes)
+					addHullPlane(
+						HullPlane(
+							origin,
+							normal = normal.scale(1.0 / length)
+						),
+						planes
+					)
 				}
 			}
 		}
@@ -114,7 +120,10 @@ class TentacleTethers(
 		return true
 	}
 
-	private fun addHullPlane(plane: HullPlane, planes: MutableList<HullPlane>) {
+	private fun addHullPlane(
+		plane: HullPlane,
+		planes: MutableList<HullPlane>
+	) {
 		if (isInteriorPlane(plane)) return
 
 		val outwardPlane = if (isFacingOutside(plane)) {
@@ -127,18 +136,21 @@ class TentacleTethers(
 			if (planesMatch(existingPlane, outwardPlane)) return
 		}
 
-		planes.add(outwardPlane)
+		planes += outwardPlane
 	}
 
-	private fun planesMatch(existingPlane: HullPlane, candidate: HullPlane): Boolean {
-		val alignment = existingPlane.normal.dot(candidate.normal)
+	private fun planesMatch(
+		thisPlane: HullPlane,
+		thatPlane: HullPlane
+	): Boolean {
+		val alignment = thisPlane.normal.dot(thatPlane.normal)
+
 		if (abs(alignment) <= 1.0 - Mth.EPSILON) return false
-		if (abs(existingPlane.distance(candidate.origin)) >= Mth.EPSILON) return false
+		if (abs(thisPlane.distance(thatPlane.origin)) >= Mth.EPSILON) return false
 		if (alignment > 0) return true
 
-		// Opposite normals describe the same face only for a flat hull.
 		for (point in points) {
-			if (abs(candidate.distance(point)) > Mth.EPSILON) return false
+			if (abs(thatPlane.distance(point)) > Mth.EPSILON) return false
 		}
 
 		return true
