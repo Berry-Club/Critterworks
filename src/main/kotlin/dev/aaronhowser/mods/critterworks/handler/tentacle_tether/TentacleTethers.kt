@@ -14,55 +14,13 @@ class TentacleTethers(
 ) {
 
 	val hullPlanes: List<HullPlane> by lazy(::createPlanes)
+	val hullEdges: List<Pair<Vec3, Vec3>> by lazy(::createEdges)
 
 	fun contains(point: Vec3): Boolean {
 		if (points.size < 4 || hullPlanes.size < 4) return false
 
 		for (plane in hullPlanes) {
 			if (!plane.pointIsBelow(point)) return false
-		}
-
-		return true
-	}
-
-	fun isHullEdge(start: Vec3, end: Vec3): Boolean {
-		if (hullPlanes.isEmpty()) return false
-
-		val edge = start.vectorTo(end)
-		val direction = edge.normalize()
-		if (direction == Vec3.ZERO) return false
-
-		// A three-dimensional edge belongs to two distinct hull faces.
-		if (hullPlanes.size > 1) {
-			var sharedFaces = 0
-			for (plane in hullPlanes) {
-				if (abs(plane.distance(start)) > Mth.EPSILON) continue
-				if (abs(plane.distance(end)) > Mth.EPSILON) continue
-				sharedFaces++
-			}
-
-			if (sharedFaces < 2) return false
-		}
-
-		val length = edge.length()
-		val sideNormal = hullPlanes.first().normal.cross(direction)
-		var hasPositive = false
-		var hasNegative = false
-
-		for (point in points) {
-			val offset = start.vectorTo(point)
-			val projection = offset.dot(direction)
-			if (projection > Mth.EPSILON && projection < length - Mth.EPSILON) {
-				val perpendicular = offset.cross(direction)
-				if (perpendicular.lengthSqr() <= Mth.EPSILON * Mth.EPSILON) return false
-			}
-
-			// For a flat hull, perimeter edges have all points on one side.
-			if (hullPlanes.size != 1) continue
-			val side = offset.dot(sideNormal)
-			if (side > Mth.EPSILON) hasPositive = true
-			if (side < -Mth.EPSILON) hasNegative = true
-			if (hasPositive && hasNegative) return false
 		}
 
 		return true
@@ -154,6 +112,76 @@ class TentacleTethers(
 		}
 
 		return true
+	}
+
+	private fun createEdges(): List<Pair<Vec3, Vec3>> {
+		if (hullPlanes.isEmpty()) return emptyList()
+
+		val edges = mutableListOf<Pair<Vec3, Vec3>>()
+
+		for (firstIndex in points.indices) {
+			val start = points[firstIndex]
+
+			for (secondIndex in firstIndex + 1 until points.size) {
+				val end = points[secondIndex]
+
+				if (isHullEdge(start, end)) {
+					edges += Pair(start, end)
+				}
+			}
+		}
+
+		return edges
+	}
+
+	private fun isHullEdge(start: Vec3, end: Vec3): Boolean {
+		val edge = start.vectorTo(end)
+		val direction = edge.normalize()
+		if (direction == Vec3.ZERO) return false
+
+		if (hullPlanes.size > 1 && !sharesTwoHullFaces(start, end)) return false
+		if (hasPointBetweenEndpoints(start, direction, edge.length())) return false
+
+		return hullPlanes.size > 1 || isFlatHullPerimeterEdge(start, direction)
+	}
+
+	private fun sharesTwoHullFaces(start: Vec3, end: Vec3): Boolean {
+		var sharedFaces = 0
+
+		for (plane in hullPlanes) {
+			if (abs(plane.distance(start)) > Mth.EPSILON) continue
+			if (abs(plane.distance(end)) > Mth.EPSILON) continue
+
+			sharedFaces++
+			if (sharedFaces == 2) return true
+		}
+
+		return false
+	}
+
+	private fun hasPointBetweenEndpoints(
+		start: Vec3,
+		direction: Vec3,
+		length: Double
+	): Boolean {
+		for (point in points) {
+			val offset = start.vectorTo(point)
+			val projection = offset.dot(direction)
+			if (projection <= Mth.EPSILON || projection >= length - Mth.EPSILON) continue
+
+			val perpendicular = offset.cross(direction)
+			if (perpendicular.lengthSqr() <= Mth.EPSILON * Mth.EPSILON) return true
+		}
+
+		return false
+	}
+
+	private fun isFlatHullPerimeterEdge(start: Vec3, direction: Vec3): Boolean {
+		val sideNormal = hullPlanes.first()
+			.normal
+			.cross(direction)
+
+		return !isInteriorPlane(HullPlane(start, sideNormal))
 	}
 
 	companion object {

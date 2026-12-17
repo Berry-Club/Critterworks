@@ -146,17 +146,14 @@ object TentacleTetherRenderer {
 		val midpoint = player.getPosition(partialTick)
 			.add(0.0, player.bbHeight / 2.0, 0.0)
 
-		for (firstIndex in points.indices) {
-			val first = points[firstIndex]
-			renderLine(buffer, pose, cameraPosition, midpoint, first, 0xFFFFFFFF.toInt())
-			if (!renderHullOutline) continue
+		for (point in points) {
+			renderLine(buffer, pose, cameraPosition, midpoint, point, 0xFFFFFFFF.toInt())
+		}
 
-			for (secondIndex in firstIndex + 1 until points.size) {
-				val second = points[secondIndex]
-				if (!tethers.isHullEdge(first, second)) continue
+		if (!renderHullOutline) return
 
-				renderLine(buffer, pose, cameraPosition, first, second, 0xFF00FFFF.toInt())
-			}
+		for ((start, end) in tethers.hullEdges) {
+			renderLine(buffer, pose, cameraPosition, start, end, 0xFF00FFFF.toInt())
 		}
 	}
 
