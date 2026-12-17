@@ -55,36 +55,56 @@ object TentacleTetherRenderer {
 		players: List<Player>,
 		bufferSource: MultiBufferSource.BufferSource
 	) {
-		val cameraPosition = event.camera.position
-		val poseStack = event.poseStack
-		val partialTick = event.partialTick.getGameTimeDeltaPartialTick(true)
-
 		val model = GeckoLibCache.getBakedModels()[segmentModel] ?: return
 		val cube = model.topLevelBones()
 			.first().cubes
 			.first()
 
-		val renderType = RenderType.entityCutout(segmentTexture)
-		val buffer = bufferSource.getBuffer(renderType)
+		val camera = event.camera
+		val firstPersonPlayer = if (camera.isDetached) null else camera.entity as? Player
+		val opaqueType = RenderType.entityCutout(segmentTexture)
+		val opaqueBuffer = bufferSource.getBuffer(opaqueType)
 
 		for (player in players) {
-			val points = player.getData(ModAttachmentTypes.TETHER_TENTACLES).points
-			if (points.isEmpty()) continue
-
-			val midpoint = player.getPosition(partialTick)
-				.add(0.0, player.bbHeight / 2.0, 0.0)
-
-			poseStack.withPose {
-				val relativePosition = midpoint.subtract(cameraPosition)
-				poseStack.translate(relativePosition.x, relativePosition.y, relativePosition.z)
-
-				for (point in points) {
-					renderTether(player, midpoint, point, poseStack, buffer, cube)
-				}
-			}
+			if (player === firstPersonPlayer) continue
+			renderPlayerTethers(event, player, opaqueBuffer, cube, 255)
 		}
 
-		bufferSource.endBatch(renderType)
+		bufferSource.endBatch(opaqueType)
+
+		if (firstPersonPlayer == null) return
+
+		val translucentType = RenderType.entityTranslucentCull(segmentTexture)
+		val translucentBuffer = bufferSource.getBuffer(translucentType)
+		renderPlayerTethers(event, firstPersonPlayer, translucentBuffer, cube, 64)
+		bufferSource.endBatch(translucentType)
+	}
+
+	private fun renderPlayerTethers(
+		event: RenderLevelStageEvent,
+		player: Player,
+		buffer: VertexConsumer,
+		cube: GeoCube,
+		alpha: Int
+	) {
+		val cameraPosition = event.camera.position
+		val poseStack = event.poseStack
+		val partialTick = event.partialTick.getGameTimeDeltaPartialTick(true)
+
+		val points = player.getData(ModAttachmentTypes.TETHER_TENTACLES).points
+		if (points.isEmpty()) return
+
+		val midpoint = player.getPosition(partialTick)
+			.add(0.0, player.bbHeight / 2.0, 0.0)
+
+		poseStack.withPose {
+			val relativePosition = midpoint.subtract(cameraPosition)
+			poseStack.translate(relativePosition.x, relativePosition.y, relativePosition.z)
+
+			for (point in points) {
+				renderTether(player, midpoint, point, poseStack, buffer, cube, alpha)
+			}
+		}
 	}
 
 	private fun renderTether(
@@ -93,7 +113,8 @@ object TentacleTetherRenderer {
 		end: Vec3,
 		poseStack: PoseStack,
 		buffer: VertexConsumer,
-		cube: GeoCube
+		cube: GeoCube,
+		alpha: Int
 	) {
 		val offset = start.vectorTo(end)
 		val distance = offset.length()
@@ -123,7 +144,7 @@ object TentacleTetherRenderer {
 			poseStack.pushPose()
 			poseStack.translate(0.0, travelled, 0.0)
 			poseStack.scale(scale.toFloat(), lengthScale.toFloat(), scale.toFloat())
-			renderSegment(cube, poseStack.last(), buffer, light)
+			renderSegment(cube, poseStack.last(), buffer, light, alpha)
 			poseStack.popPose()
 
 			travelled += length
@@ -132,7 +153,7 @@ object TentacleTetherRenderer {
 		poseStack.popPose()
 	}
 
-	private fun renderSegment(cube: GeoCube, pose: PoseStack.Pose, buffer: VertexConsumer, light: Int) {
+	private fun renderSegment(cube: GeoCube, pose: PoseStack.Pose, buffer: VertexConsumer, light: Int, alpha: Int) {
 		for (quad in cube.quads()) {
 			if (quad == null) continue
 
@@ -140,7 +161,7 @@ object TentacleTetherRenderer {
 			for (vertex in quad.vertices()) {
 				val position = vertex.position()
 				buffer.addVertex(pose, position.x, position.y, position.z)
-					.setColor(-1)
+					.setColor(255, 255, 255, alpha)
 					.setUv(vertex.texU(), vertex.texV())
 					.setOverlay(OverlayTexture.NO_OVERLAY)
 					.setLight(light)
