@@ -28,18 +28,10 @@ class GrapplingOctopusItem(properties: Properties) : Item(properties), ICurioIte
 	}
 
 	companion object {
-		private val DEFAULT_STATS = OctopusStats(
-			maxArms = 8,
-			maxArmLength = 16.0,
-			flightSpeedMod = 1.0,
-			maxStamina = 100.0,
-			staminaDrain = 1.0
-		)
-
 		val DEFAULT_PROPERTIES: () -> Properties = {
 			Properties()
 				.stacksTo(1)
-				.component(ModDataComponents.OCTOPUS_STATS.get(), DEFAULT_STATS)
+				.component(ModDataComponents.OCTOPUS_STATS.get(), OctopusStats.DEFAULT)
 		}
 
 		@JvmStatic
