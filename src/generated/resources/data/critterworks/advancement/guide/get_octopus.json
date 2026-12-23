@@ -1,0 +1,33 @@
+{
+  "parent": "critterworks:guide/root",
+  "criteria": {
+    "has_grappling_octopus": {
+      "conditions": {
+        "items": [
+          {
+            "items": "critterworks:grappling_octopus"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.critterworks.get_octopus.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "critterworks:grappling_octopus"
+    },
+    "title": {
+      "translate": "advancement.critterworks.get_octopus.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_grappling_octopus"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
