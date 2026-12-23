@@ -19,7 +19,7 @@ import net.neoforged.neoforge.common.NeoForgeMod
 import net.neoforged.neoforge.event.tick.PlayerTickEvent
 import kotlin.math.abs
 
-class TentacleTethers(
+data class TentacleTethers(
 	val points: List<Vec3>
 ) {
 
@@ -63,7 +63,7 @@ class TentacleTethers(
 		player.tetherTentacles = if (newPoints.isEmpty()) {
 			null
 		} else {
-			TentacleTethers(newPoints)
+			copy(points = newPoints)
 		}
 
 		return true
