@@ -17,10 +17,10 @@ class TardigradeItem(properties: Properties) : Item(properties) {
 		tooltipComponents: MutableList<Component>,
 		tooltipFlag: TooltipFlag
 	) {
-		if (tooltipFlag.hasShiftDown()) {
-			tooltipComponents += ModMenuLang.TARDIGRADE_INSTRUCTIONS.toGrayComponent()
+		tooltipComponents += if (tooltipFlag.hasShiftDown()) {
+			ModMenuLang.TARDIGRADE_INSTRUCTIONS.toGrayComponent()
 		} else {
-			tooltipComponents += ModMenuLang.SHIFT_FOR_INFO
+			ModMenuLang.SHIFT_FOR_INFO
 				.toComponent()
 				.withStyle(ChatFormatting.DARK_GRAY)
 		}
