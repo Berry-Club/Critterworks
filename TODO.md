@@ -130,22 +130,6 @@
 - Grasshopper mount
 	- Only move from charged jumps like Jump King
 
-# Octopus Grappling Hook
-
-- Worn like a backpack, keybind to extend tentacle tether
-- Works like the Redstone Hook from Hooked
-- `Octopus Traveler` advancement name
-- Stats so they arent OP from the start
-	- Usable arm count
-	- Arm length
-	- Max stamina
-	- Stamina drain per arm
-	- Movement speed
-- Different behavior for different amount of tethers?
-  - With one tether, you can reel in and out
-  - Two, you can move along a straight line between the points
-  - Three and above, can move freely in the polyhedron made by the points
-
 # Tool/Weapon critters
 
 - Pistol Shrimp?
