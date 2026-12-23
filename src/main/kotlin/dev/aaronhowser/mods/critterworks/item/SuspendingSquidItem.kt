@@ -1,5 +1,6 @@
 package dev.aaronhowser.mods.critterworks.item
 
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isItem
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isTrue
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.toComponent
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.toGrayComponent
@@ -27,9 +28,11 @@ class SuspendingSquidItem(properties: Properties) : Item(properties), ICurioItem
 		newStack: ItemStack,
 		stack: ItemStack
 	) {
-		val player = slotContext.entity
-		if (player is ServerPlayer) {
-			player.tetherTentacles = null
+		if (!newStack.isItem(this)) {
+			val player = slotContext.entity
+			if (player is ServerPlayer) {
+				player.tetherTentacles = null
+			}
 		}
 
 		super.onUnequip(slotContext, newStack, stack)
