@@ -2,7 +2,6 @@ package dev.aaronhowser.mods.critterworks.handler.tentacle_tether
 
 import com.mojang.serialization.Codec
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.furtherThan
-import dev.aaronhowser.mods.aaron.misc.AaronExtensions.status
 import dev.aaronhowser.mods.aaron.serialization.AaronExtraStreamCodecs
 import dev.aaronhowser.mods.critterworks.Critterworks
 import dev.aaronhowser.mods.critterworks.registry.ModAttachmentTypes
@@ -37,12 +36,15 @@ class TentacleTethers(
 	}
 
 	fun tick(player: Player) {
-		val isInBounds = contains(player.position())
+		val waistPosition = getWaistPos(player, 1f)
+		var isInBounds = contains(waistPosition)
+
+		if (!isInBounds && player.abilities.flying) {
+			keepInsideHull(player, waistPosition)
+			isInBounds = contains(getWaistPos(player, 1f))
+		}
 
 		setFlight(player, isInBounds)
-		if (!isInBounds && player.abilities.flying) {
-			keepInsideHull(player)
-		}
 	}
 
 	private fun setFlight(player: Player, isInBounds: Boolean) {
@@ -64,22 +66,21 @@ class TentacleTethers(
 		}
 	}
 
-	private fun keepInsideHull(player: Player) {
+	private fun keepInsideHull(player: Player, waistPosition: Vec3) {
 		if (hullPlanes.size < 4) return
 
-		val start = player.position()
-		var correctedPos = start
+		var correctedWaistPosition = waistPosition
 		var movement = player.deltaMovement
 
 		for (pass in 1..4) {
 			var corrected = false
 
 			for (plane in hullPlanes) {
-				val distance = plane.distance(correctedPos)
+				val distance = plane.distance(correctedWaistPosition)
 				if (distance <= Mth.EPSILON) continue
 
 				val vecFromPlane = plane.normal.scale(distance)
-				correctedPos = correctedPos.subtract(vecFromPlane)
+				correctedWaistPosition = correctedWaistPosition.subtract(vecFromPlane)
 				corrected = true
 
 				val outwardSpeed = movement.dot(plane.normal)
@@ -92,9 +93,9 @@ class TentacleTethers(
 			if (!corrected) break
 		}
 
-		if (correctedPos == start || start.furtherThan(correctedPos, 4.0)) return
+		if (correctedWaistPosition == waistPosition || waistPosition.furtherThan(correctedWaistPosition, 4.0)) return
 
-		player.move(MoverType.SELF, start.vectorTo(correctedPos))
+		player.move(MoverType.SELF, waistPosition.vectorTo(correctedWaistPosition))
 		player.deltaMovement = movement
 	}
 
@@ -290,6 +291,17 @@ class TentacleTethers(
 			} else {
 				tethers.tick(player)
 			}
+		}
+
+		fun getWaistPos(player: Player, partialTick: Float): Vec3 {
+			val bodyYaw = Mth.rotLerp(partialTick, player.yBodyRotO, player.yBodyRot)
+			val forward = Vec3.directionFromRotation(0f, bodyYaw)
+			val waistHeight = player.bbHeight * 5.0 / 12.0
+			val backOffset = if (player.isCrouching) 7.0 / 16.0 else 2.0 / 16.0
+
+			return player.getPosition(partialTick)
+				.add(0.0, waistHeight, 0.0)
+				.subtract(forward.scale(backOffset * player.scale))
 		}
 	}
 

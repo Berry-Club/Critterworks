@@ -5,6 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer
 import com.mojang.math.Axis
 import dev.aaronhowser.mods.aaron.misc.AaronDsls.withPose
 import dev.aaronhowser.mods.critterworks.Critterworks
+import dev.aaronhowser.mods.critterworks.handler.tentacle_tether.TentacleTethers
 import dev.aaronhowser.mods.critterworks.handler.tentacle_tether.TentacleTethers.Companion.tetherTentacles
 import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.LevelRenderer
@@ -98,14 +99,7 @@ object TentacleTetherRenderer {
 		val points = player.tetherTentacles?.points
 		if (points.isNullOrEmpty()) return
 
-		val bodyYaw = Mth.rotLerp(partialTick, player.yBodyRotO, player.yBodyRot)
-		val forward = Vec3.directionFromRotation(0f, bodyYaw)
-		val waistHeight = player.bbHeight * 5.0 / 12.0
-		val backOffset = if (player.isCrouching) 7.0 / 16.0 else 2.0 / 16.0
-
-		val start = player.getPosition(partialTick)
-			.add(0.0, waistHeight, 0.0)
-			.subtract(forward.scale(backOffset * player.scale))
+		val start = TentacleTethers.getWaistPos(player, partialTick)
 
 		poseStack.withPose {
 			val relativePosition = start.subtract(cameraPosition)
