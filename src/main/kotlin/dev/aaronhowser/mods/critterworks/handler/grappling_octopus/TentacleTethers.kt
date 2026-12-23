@@ -41,7 +41,6 @@ data class TentacleTethers(
 		val stats = SuspendingSquidItem.getSquidStats(player)
 		if (stats == null || stats.maxArms <= 0 || stats.maxArmLength <= 0.0) {
 			player.tetherTentacles = null
-			setFlight(player, false)
 			return
 		}
 
@@ -52,7 +51,7 @@ data class TentacleTethers(
 		}
 
 		if (activeTethers == null) {
-			setFlight(player, false)
+			setFlight(player, mayFly = false)
 			return
 		}
 
@@ -82,25 +81,6 @@ data class TentacleTethers(
 		if (activePoints.size == points.size) return this
 
 		return copy(points = activePoints)
-	}
-
-	private fun setFlight(player: Player, isInBounds: Boolean) {
-		val flightAttribute = player.getAttribute(NeoForgeMod.CREATIVE_FLIGHT) ?: return
-
-		if (!isInBounds) {
-			flightAttribute.removeModifier(TETHER_FLIGHT_MOD)
-			return
-		}
-
-		if (!flightAttribute.hasModifier(TETHER_FLIGHT_MOD)) {
-			flightAttribute.addOrUpdateTransientModifier(
-				AttributeModifier(
-					TETHER_FLIGHT_MOD,
-					1.0,
-					AttributeModifier.Operation.ADD_VALUE
-				)
-			)
-		}
 	}
 
 	private fun keepInsideHull(player: Player, waistPosition: Vec3) {
@@ -318,6 +298,7 @@ data class TentacleTethers(
 
 				if (value == null) {
 					removeData(ModAttachmentTypes.TETHER_TENTACLES)
+					setFlight(this, mayFly = false)
 				} else {
 					setData(ModAttachmentTypes.TETHER_TENTACLES, value)
 				}
@@ -343,6 +324,25 @@ data class TentacleTethers(
 			return player.getPosition(partialTick)
 				.add(0.0, waistHeight, 0.0)
 				.subtract(forward.scale(backOffset * player.scale))
+		}
+
+		private fun setFlight(player: Player, mayFly: Boolean) {
+			val flightAttribute = player.getAttribute(NeoForgeMod.CREATIVE_FLIGHT) ?: return
+
+			if (!mayFly) {
+				flightAttribute.removeModifier(TETHER_FLIGHT_MOD)
+				return
+			}
+
+			if (!flightAttribute.hasModifier(TETHER_FLIGHT_MOD)) {
+				flightAttribute.addOrUpdateTransientModifier(
+					AttributeModifier(
+						TETHER_FLIGHT_MOD,
+						1.0,
+						AttributeModifier.Operation.ADD_VALUE
+					)
+				)
+			}
 		}
 	}
 
