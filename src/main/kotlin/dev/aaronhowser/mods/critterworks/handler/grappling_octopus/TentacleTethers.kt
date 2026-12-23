@@ -46,7 +46,7 @@ data class TentacleTethers(
 		}
 
 		val waistPosition = getWaistPos(player, 1f)
-		val activeTethers = getActiveTethers(waistPosition, stats)
+		val activeTethers = getActiveTethers(player, waistPosition, stats)
 		if (activeTethers !== this) {
 			player.tetherTentacles = activeTethers
 		}
@@ -70,10 +70,11 @@ data class TentacleTethers(
 	// but to feel like a string that's about to snap
 	//TODO: Play a sound, like a snapped string
 	private fun getActiveTethers(
+		player: Player,
 		waistPosition: Vec3,
 		stats: SquidStats
 	): TentacleTethers? {
-		val maximumDistance = stats.maxArmLength * 1.2
+		val maximumDistance = stats.maxArmLength * if (player.abilities.flying) 2.1 else 1.2
 		val activePoints = points.filter { it.closerThan(waistPosition, maximumDistance) }
 			.takeLast(stats.maxArms)
 
