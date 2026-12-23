@@ -38,6 +38,11 @@ class GrapplingOctopusItem(properties: Properties) : Item(properties), ICurioIte
 				?.stack()
 				?: ItemStack.EMPTY
 		}
+
+		@JvmStatic
+		fun getOctopusStats(player: Player): OctopusStats? {
+			return getWornOctopus(player).get(ModDataComponents.OCTOPUS_STATS)
+		}
 	}
 
 }
