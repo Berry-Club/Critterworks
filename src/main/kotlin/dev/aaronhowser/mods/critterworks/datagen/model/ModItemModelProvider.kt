@@ -172,7 +172,7 @@ class ModItemModelProvider(
 			ModItems.WEB_PORT.get(),
 			ModItems.SCOOCHWORM_GPS.get(),
 			ModItems.SPARKPOLLEN_POUCH.get(),
-			ModItems.GRAPPLING_OCTOPUS.get(),
+			ModItems.SUSPENDING_SQUID.get(),
 			ModItems.TARDIGRADE.get(),
 			ModItems.PEARL.get(),
 			ModItems.SNAIL_SLIME.get(),

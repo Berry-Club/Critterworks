@@ -5,7 +5,7 @@ import dev.aaronhowser.mods.aaron.misc.AaronExtensions.furtherThan
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isClientSide
 import dev.aaronhowser.mods.aaron.serialization.AaronExtraStreamCodecs
 import dev.aaronhowser.mods.critterworks.Critterworks
-import dev.aaronhowser.mods.critterworks.item.GrapplingOctopusItem
+import dev.aaronhowser.mods.critterworks.item.SuspendingSquidItem
 import dev.aaronhowser.mods.critterworks.registry.ModAttachmentTypes
 import io.netty.buffer.ByteBuf
 import net.minecraft.network.codec.ByteBufCodecs
@@ -38,7 +38,7 @@ data class TentacleTethers(
 	}
 
 	fun tick(player: Player) {
-		val stats = GrapplingOctopusItem.getOctopusStats(player)
+		val stats = SuspendingSquidItem.getSquidStats(player)
 		if (stats == null || stats.maxArms <= 0 || stats.maxArmLength <= 0.0) {
 			player.tetherTentacles = null
 			setFlight(player, false)
@@ -71,7 +71,7 @@ data class TentacleTethers(
 	//TODO: Play a sound, like a snapped string
 	private fun getActiveTethers(
 		waistPosition: Vec3,
-		stats: OctopusStats
+		stats: SquidStats
 	): TentacleTethers? {
 		val maximumDistance = stats.maxArmLength * 1.2
 		val activePoints = points.filter { it.closerThan(waistPosition, maximumDistance) }

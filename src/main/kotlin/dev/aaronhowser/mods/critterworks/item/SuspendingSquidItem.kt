@@ -1,6 +1,6 @@
 package dev.aaronhowser.mods.critterworks.item
 
-import dev.aaronhowser.mods.critterworks.handler.grappling_octopus.OctopusStats
+import dev.aaronhowser.mods.critterworks.handler.grappling_octopus.SquidStats
 import dev.aaronhowser.mods.critterworks.handler.grappling_octopus.TentacleTethers.Companion.tetherTentacles
 import dev.aaronhowser.mods.critterworks.registry.ModDataComponents
 import dev.aaronhowser.mods.critterworks.registry.ModItems
@@ -12,7 +12,7 @@ import top.theillusivec4.curios.api.SlotContext
 import top.theillusivec4.curios.api.type.capability.ICurioItem
 import kotlin.jvm.optionals.getOrNull
 
-class GrapplingOctopusItem(properties: Properties) : Item(properties), ICurioItem {
+class SuspendingSquidItem(properties: Properties) : Item(properties), ICurioItem {
 
 	override fun onUnequip(
 		slotContext: SlotContext,
@@ -31,23 +31,23 @@ class GrapplingOctopusItem(properties: Properties) : Item(properties), ICurioIte
 		val DEFAULT_PROPERTIES: () -> Properties = {
 			Properties()
 				.stacksTo(1)
-				.component(ModDataComponents.OCTOPUS_STATS.get(), OctopusStats.DEFAULT)
+				.component(ModDataComponents.SQUID_STATS.get(), SquidStats.DEFAULT)
 		}
 
 		@JvmStatic
-		fun getWornOctopus(player: Player): ItemStack {
+		fun getWornSquid(player: Player): ItemStack {
 			val inventory = CuriosApi.getCuriosInventory(player)
 				.getOrNull() ?: return ItemStack.EMPTY
 
-			return inventory.findFirstCurio(ModItems.GRAPPLING_OCTOPUS.get())
+			return inventory.findFirstCurio(ModItems.SUSPENDING_SQUID.get())
 				.getOrNull()
 				?.stack()
 				?: ItemStack.EMPTY
 		}
 
 		@JvmStatic
-		fun getOctopusStats(player: Player): OctopusStats? {
-			return getWornOctopus(player).get(ModDataComponents.OCTOPUS_STATS)
+		fun getSquidStats(player: Player): SquidStats? {
+			return getWornSquid(player).get(ModDataComponents.SQUID_STATS)
 		}
 	}
 

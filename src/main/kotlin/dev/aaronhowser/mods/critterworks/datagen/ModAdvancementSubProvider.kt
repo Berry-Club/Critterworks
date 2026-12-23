@@ -332,13 +332,13 @@ class ModAdvancementSubProvider(
 
 		advancement()
 			.display(
-				ModItems.GRAPPLING_OCTOPUS,
-				ModAdvancementLang.GET_OCTOPUS_TITLE.toComponent(),
-				ModAdvancementLang.GET_OCTOPUS_DESC.toComponent(),
+				ModItems.SUSPENDING_SQUID,
+				ModAdvancementLang.GET_SQUID_TITLE.toComponent(),
+				ModAdvancementLang.GET_SQUID_DESC.toComponent(),
 			)
 			.parent(root)
-			.has(ModItems.GRAPPLING_OCTOPUS)
-			.save(ModAdvancements.GET_OCTOPUS)
+			.has(ModItems.SUSPENDING_SQUID)
+			.save(ModAdvancements.GET_SQUID)
 	}
 
 	private fun interactedWith(entityType: EntityType<*>): Criterion<PlayerInteractTrigger.TriggerInstance> {

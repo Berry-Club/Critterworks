@@ -2,8 +2,7 @@
 
 ### Added
 
-- Octopus grappling hook
-	- Name pending
+- Suspending Squid
 	- Wear it on your back and press a keybind
 
 ### Changed

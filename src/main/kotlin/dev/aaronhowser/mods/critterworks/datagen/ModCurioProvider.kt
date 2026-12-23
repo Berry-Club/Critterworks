@@ -15,16 +15,16 @@ class ModCurioProvider(
 ) : CuriosDataProvider(Critterworks.MOD_ID, output, fileHelper, registries) {
 
 	override fun generate(registries: HolderLookup.Provider, fileHelper: ExistingFileHelper) {
-		createSlot(GRAPPLING_OCTOPUS_SLOT)
+		createSlot(SUSPENDING_SQUID_SLOT)
 			.size(1)
 			.icon(ResourceLocation.fromNamespaceAndPath("curios", "slot/empty_back_slot"))
 
 		createEntities("player")
 			.addPlayer()
-			.addSlots(GRAPPLING_OCTOPUS_SLOT)
+			.addSlots(SUSPENDING_SQUID_SLOT)
 	}
 
 	companion object {
-		const val GRAPPLING_OCTOPUS_SLOT = "grappling_octopus"
+		const val SUSPENDING_SQUID_SLOT = "suspending_squid"
 	}
 }

@@ -216,8 +216,8 @@ class ModItemTagsProvider(
 
 		copy(ModBlockTagsProvider.SCOOCHSTEM_LOGS, SCOOCHSTEM_LOGS)
 
-		tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("curios", ModCurioProvider.GRAPPLING_OCTOPUS_SLOT)))
-			.add(ModItems.GRAPPLING_OCTOPUS)
+		tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("curios", ModCurioProvider.SUSPENDING_SQUID_SLOT)))
+			.add(ModItems.SUSPENDING_SQUID)
 
 		tag(TARDIGRADE_BLACKLIST)
 			.add(ModItems.TARDIGRADE)

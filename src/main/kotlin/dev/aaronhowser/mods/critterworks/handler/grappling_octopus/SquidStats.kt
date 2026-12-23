@@ -7,7 +7,7 @@ import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
 
 //TODO: Color
-data class OctopusStats(
+data class SquidStats(
 	val maxArms: Int,
 	val maxArmLength: Double,
 	val flightSpeedMod: Double,
@@ -16,7 +16,7 @@ data class OctopusStats(
 ) {
 
 	companion object {
-		val DEFAULT = OctopusStats(
+		val DEFAULT = SquidStats(
 			maxArms = 8,
 			maxArmLength = 16.0,
 			flightSpeedMod = 1.0,
@@ -24,35 +24,35 @@ data class OctopusStats(
 			staminaDrain = 1.0
 		)
 
-		val CODEC: Codec<OctopusStats> =
+		val CODEC: Codec<SquidStats> =
 			RecordCodecBuilder.create { instance ->
 				instance.group(
 					Codec.INT
 						.fieldOf("count")
-						.forGetter(OctopusStats::maxArms),
+						.forGetter(SquidStats::maxArms),
 					Codec.DOUBLE
 						.fieldOf("length")
-						.forGetter(OctopusStats::maxArmLength),
+						.forGetter(SquidStats::maxArmLength),
 					Codec.DOUBLE
 						.fieldOf("speed")
-						.forGetter(OctopusStats::flightSpeedMod),
+						.forGetter(SquidStats::flightSpeedMod),
 					Codec.DOUBLE
 						.fieldOf("stamina")
-						.forGetter(OctopusStats::maxStamina),
+						.forGetter(SquidStats::maxStamina),
 					Codec.DOUBLE
 						.fieldOf("stamina_drain")
-						.forGetter(OctopusStats::staminaDrain),
-				).apply(instance, ::OctopusStats)
+						.forGetter(SquidStats::staminaDrain),
+				).apply(instance, ::SquidStats)
 			}
 
-		val STREAM_CODEC: StreamCodec<ByteBuf, OctopusStats> =
+		val STREAM_CODEC: StreamCodec<ByteBuf, SquidStats> =
 			StreamCodec.composite(
-				ByteBufCodecs.VAR_INT, OctopusStats::maxArms,
-				ByteBufCodecs.DOUBLE, OctopusStats::maxArmLength,
-				ByteBufCodecs.DOUBLE, OctopusStats::flightSpeedMod,
-				ByteBufCodecs.DOUBLE, OctopusStats::maxStamina,
-				ByteBufCodecs.DOUBLE, OctopusStats::staminaDrain,
-				::OctopusStats
+				ByteBufCodecs.VAR_INT, SquidStats::maxArms,
+				ByteBufCodecs.DOUBLE, SquidStats::maxArmLength,
+				ByteBufCodecs.DOUBLE, SquidStats::flightSpeedMod,
+				ByteBufCodecs.DOUBLE, SquidStats::maxStamina,
+				ByteBufCodecs.DOUBLE, SquidStats::staminaDrain,
+				::SquidStats
 			)
 	}
 

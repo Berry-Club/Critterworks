@@ -126,5 +126,6 @@ object ModMenuLang {
 		add(CRITTER_CATCHER_TOOLTIP, "Catches certain mobs as items")
 		add(GPS_TOOLTIP, "Makes a Scoochworm load its chunks")
 		add(GPS_INSTALLED_TOOLTIP, "%s/%s installed")
+		add("curios.identifier.grappling_octopus", "Suspending Squid")
 	}
 }

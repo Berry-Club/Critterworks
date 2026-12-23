@@ -1,11 +1,11 @@
 {
   "parent": "critterworks:guide/root",
   "criteria": {
-    "has_grappling_octopus": {
+    "has_suspending_squid": {
       "conditions": {
         "items": [
           {
-            "items": "critterworks:grappling_octopus"
+            "items": "critterworks:suspending_squid"
           }
         ]
       },
@@ -18,7 +18,7 @@
     },
     "icon": {
       "count": 1,
-      "id": "critterworks:grappling_octopus"
+      "id": "critterworks:suspending_squid"
     },
     "title": {
       "translate": "advancement.critterworks.get_octopus.title"
@@ -26,7 +26,7 @@
   },
   "requirements": [
     [
-      "has_grappling_octopus"
+      "has_suspending_squid"
     ]
   ],
   "sends_telemetry_event": true

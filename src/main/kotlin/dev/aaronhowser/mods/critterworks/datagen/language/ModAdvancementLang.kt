@@ -55,8 +55,8 @@ object ModAdvancementLang {
 	const val GET_ARACHNODE_TITLE = "advancement.critterworks.get_arachnode.title"
 	const val GET_ARACHNODE_DESC = "advancement.critterworks.get_arachnode.desc"
 
-	const val GET_OCTOPUS_TITLE = "advancement.critterworks.get_octopus.title"
-	const val GET_OCTOPUS_DESC = "advancement.critterworks.get_octopus.desc"
+	const val GET_SQUID_TITLE = "advancement.critterworks.get_octopus.title"
+	const val GET_SQUID_DESC = "advancement.critterworks.get_octopus.desc"
 
 	fun add(provider: ModLanguageProvider) {
 		provider.apply {
@@ -106,8 +106,8 @@ object ModAdvancementLang {
 			add(GET_WEB_WEAVER_DESC, "The Web Weaver makes Webstone Lines")
 			add(GET_ARACHNODE_TITLE, "Turing Tarantula")
 			add(GET_ARACHNODE_DESC, "Arachnodes perform logic on Webstone Lines")
-			add(GET_OCTOPUS_TITLE, "Octopus Traveler")
-			add(GET_OCTOPUS_DESC, "Get a Grappling Octopus")
+			add(GET_SQUID_TITLE, "Octopus Traveler")
+			add(GET_SQUID_DESC, "Get a Suspending Squid. This name made more sense in development.")
 		}
 	}
 }

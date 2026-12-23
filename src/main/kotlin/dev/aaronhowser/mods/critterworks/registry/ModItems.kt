@@ -58,8 +58,8 @@ object ModItems : AaronItemRegistry() {
 
 	val PARRY_PLATYPUS: DeferredItem<ParryPlatypusItem> =
 		register("parry_platypus", ::ParryPlatypusItem, ParryPlatypusItem.DEFAULT_PROPERTIES)
-	val GRAPPLING_OCTOPUS: DeferredItem<GrapplingOctopusItem> =
-		register("grappling_octopus", ::GrapplingOctopusItem, GrapplingOctopusItem.DEFAULT_PROPERTIES)
+	val SUSPENDING_SQUID: DeferredItem<SuspendingSquidItem> =
+		register("suspending_squid", ::SuspendingSquidItem, SuspendingSquidItem.DEFAULT_PROPERTIES)
 
 	val TARDIGRADE: DeferredItem<TardigradeItem> =
 		register("tardigrade", ::TardigradeItem)

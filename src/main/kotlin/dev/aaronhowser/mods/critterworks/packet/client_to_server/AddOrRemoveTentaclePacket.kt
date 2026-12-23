@@ -6,7 +6,7 @@ import dev.aaronhowser.mods.aaron.serialization.AaronExtraStreamCodecs
 import dev.aaronhowser.mods.critterworks.Critterworks
 import dev.aaronhowser.mods.critterworks.handler.grappling_octopus.TentacleTethers
 import dev.aaronhowser.mods.critterworks.handler.grappling_octopus.TentacleTethers.Companion.tetherTentacles
-import dev.aaronhowser.mods.critterworks.item.GrapplingOctopusItem
+import dev.aaronhowser.mods.critterworks.item.SuspendingSquidItem
 import io.netty.buffer.ByteBuf
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
@@ -25,7 +25,7 @@ class AddOrRemoveTentaclePacket(
 
 	override fun handleOnServer(context: IPayloadContext) {
 		val player = context.player()
-		val stats = GrapplingOctopusItem.getOctopusStats(player)
+		val stats = SuspendingSquidItem.getSquidStats(player)
 
 		if (stats == null) {
 			player.tetherTentacles = null
