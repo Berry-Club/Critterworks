@@ -35,8 +35,6 @@ class TentacleTethers(
 	}
 
 	fun tick(player: Player) {
-		if (player.isClientSide) return
-
 		val isInBounds = contains(player.position())
 		val flightAttribute = player.getAttribute(NeoForgeMod.CREATIVE_FLIGHT)
 
@@ -50,6 +48,10 @@ class TentacleTethers(
 						AttributeModifier.Operation.ADD_VALUE
 					)
 				)
+			}
+
+			if (!player.onGround()) {
+				player.abilities.flying = true
 			}
 		} else {
 			player.status("Outside!")
