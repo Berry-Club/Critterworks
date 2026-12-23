@@ -196,12 +196,8 @@ object CommonEvents {
 	}
 
 	@SubscribeEvent
-	fun beforePlayerTick(event: PlayerTickEvent.Pre) {
-		TentacleTethers.handlePlayerTick(event)
-	}
-
-	@SubscribeEvent
 	fun afterPlayerTick(event: PlayerTickEvent.Post) {
+		TentacleTethers.handlePlayerTick(event)
 		SnailShieldItem.handlePlayerTick(event)
 		PunchprawnEntity.handlePlayerTick(event)
 	}

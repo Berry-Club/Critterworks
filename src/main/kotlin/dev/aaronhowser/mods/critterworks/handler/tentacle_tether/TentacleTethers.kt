@@ -1,6 +1,7 @@
 package dev.aaronhowser.mods.critterworks.handler.tentacle_tether
 
 import com.mojang.serialization.Codec
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.furtherThan
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.status
 import dev.aaronhowser.mods.aaron.serialization.AaronExtraStreamCodecs
 import dev.aaronhowser.mods.critterworks.Critterworks
@@ -10,6 +11,7 @@ import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.util.Mth
+import net.minecraft.world.entity.MoverType
 import net.minecraft.world.entity.ai.attributes.AttributeModifier
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.phys.Vec3
@@ -24,39 +26,87 @@ class TentacleTethers(
 	val hullPlanes: List<HullPlane> by lazy(::createPlanes)
 	val hullEdges: List<Pair<Vec3, Vec3>> by lazy(::createEdges)
 
-	fun contains(point: Vec3): Boolean {
+	fun contains(point: Vec3, tolerance: Double = Mth.EPSILON.toDouble()): Boolean {
 		if (points.size < 4 || hullPlanes.size < 4) return false
 
 		for (plane in hullPlanes) {
-			if (!plane.pointIsBelow(point)) return false
+			if (plane.distance(point) > tolerance) return false
 		}
 
 		return true
 	}
 
 	fun tick(player: Player) {
-		val isInBounds = contains(player.position())
-		val flightAttribute = player.getAttribute(NeoForgeMod.CREATIVE_FLIGHT)
 
-		if (isInBounds) {
+		if (player.abilities.flying) {
+			keepInsideHull(player)
+		}
+
+		val tolerance = if (player.abilities.flying) 0.1 else Mth.EPSILON.toDouble()
+		if (contains(player.position(), tolerance)) {
 			player.status("Inside!")
-			if (flightAttribute != null && !flightAttribute.hasModifier(TETHER_FLIGHT_MOD)) {
-				flightAttribute.addOrUpdateTransientModifier(
-					AttributeModifier(
-						TETHER_FLIGHT_MOD,
-						1.0,
-						AttributeModifier.Operation.ADD_VALUE
-					)
-				)
-			}
+			setFlight(player, true)
 
 			if (!player.onGround()) {
 				player.abilities.flying = true
 			}
 		} else {
 			player.status("Outside!")
-			flightAttribute?.removeModifier(TETHER_FLIGHT_MOD)
+			setFlight(player, false)
 		}
+	}
+
+	private fun setFlight(player: Player, isInBounds: Boolean) {
+		val flightAttribute = player.getAttribute(NeoForgeMod.CREATIVE_FLIGHT) ?: return
+
+		if (!isInBounds) {
+			flightAttribute.removeModifier(TETHER_FLIGHT_MOD)
+			return
+		}
+
+		if (!flightAttribute.hasModifier(TETHER_FLIGHT_MOD)) {
+			flightAttribute.addOrUpdateTransientModifier(
+				AttributeModifier(
+					TETHER_FLIGHT_MOD,
+					1.0,
+					AttributeModifier.Operation.ADD_VALUE
+				)
+			)
+		}
+	}
+
+	private fun keepInsideHull(player: Player) {
+		if (hullPlanes.size < 4) return
+
+		val start = player.position()
+		var position = start
+		var movement = player.deltaMovement
+
+		for (pass in 1..4) {
+			var corrected = false
+
+			for (plane in hullPlanes) {
+				val distance = plane.distance(position)
+				if (distance <= Mth.EPSILON) continue
+
+				val vecFromPlane = plane.normal.scale(distance)
+				position = position.subtract(vecFromPlane)
+				corrected = true
+
+				val outwardSpeed = movement.dot(plane.normal)
+				if (outwardSpeed > 0) {
+					val outwardMovement = plane.normal.scale(outwardSpeed)
+					movement = movement.subtract(outwardMovement)
+				}
+			}
+
+			if (!corrected) break
+		}
+
+		if (position == start || start.furtherThan(position, 4.0)) return
+
+		player.move(MoverType.SELF, start.vectorTo(position))
+		player.deltaMovement = movement
 	}
 
 	private fun createPlanes(): List<HullPlane> {
@@ -97,7 +147,8 @@ class TentacleTethers(
 		val outwardPlane = if (isFacingOutside(plane)) {
 			plane
 		} else {
-			plane.copy(normal = plane.normal.scale(-1.0))
+			val outwardNormal = plane.normal.scale(-1.0)
+			plane.copy(normal = outwardNormal)
 		}
 
 		for (existingPlane in planes) {
@@ -241,7 +292,7 @@ class TentacleTethers(
 				}
 			}
 
-		fun handlePlayerTick(event: PlayerTickEvent.Pre) {
+		fun handlePlayerTick(event: PlayerTickEvent.Post) {
 			val player = event.entity
 			val tethers = player.tetherTentacles
 
