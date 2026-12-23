@@ -285,6 +285,7 @@ class TentacleTethers(
 	companion object {
 		//TODO: Make this part of the Octopus item
 		const val RANGE = 32.0
+		const val MAX_COUNT = 8
 
 		val CODEC: Codec<TentacleTethers> =
 			Vec3.CODEC

@@ -20,13 +20,16 @@ object ClientTentacleTetherHandler {
 
 		val hitLocation = hitResult.location
 
-		val existingTether = player
-			.tetherTentacles
-			?.points
-			?.firstOrNull { it.closerThan(hitLocation, 1.0) }
+		val existingTethers = player.tetherTentacles?.points.orEmpty()
+		val existingTether = existingTethers.firstOrNull { it.closerThan(hitLocation, 1.0) }
 
 		if (existingTether != null) {
 			AddOrRemoveTentaclePacket(existingTether, isAdding = false).messageServer()
+			return
+		}
+
+		if (existingTethers.count() > TentacleTethers.MAX_COUNT) {
+			player.status("Too many!")
 			return
 		}
 
