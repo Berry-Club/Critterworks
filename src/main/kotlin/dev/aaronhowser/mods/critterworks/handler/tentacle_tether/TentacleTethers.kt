@@ -2,6 +2,7 @@ package dev.aaronhowser.mods.critterworks.handler.tentacle_tether
 
 import com.mojang.serialization.Codec
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.furtherThan
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isClientSide
 import dev.aaronhowser.mods.aaron.serialization.AaronExtraStreamCodecs
 import dev.aaronhowser.mods.critterworks.Critterworks
 import dev.aaronhowser.mods.critterworks.registry.ModAttachmentTypes
@@ -300,6 +301,8 @@ class TentacleTethers(
 		var Player.tetherTentacles: TentacleTethers?
 			get() = getExistingDataOrNull(ModAttachmentTypes.TETHER_TENTACLES)
 			set(value) {
+				if (isClientSide) return
+
 				if (value == null) {
 					removeData(ModAttachmentTypes.TETHER_TENTACLES)
 				} else {
