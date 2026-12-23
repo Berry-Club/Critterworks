@@ -27,6 +27,8 @@ data class TentacleTethers(
 	val hullPlanes: List<HullPlane> by lazy(::createPlanes)
 	val hullEdges: List<Pair<Vec3, Vec3>> by lazy(::createEdges)
 
+	fun contains(player: Player): Boolean = contains(getWaistPos(player, 1f))
+
 	fun contains(point: Vec3): Boolean {
 		if (points.size < 4 || hullPlanes.size < 4) return false
 

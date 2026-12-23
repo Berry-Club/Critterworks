@@ -51,5 +51,7 @@ object ModDataComponents : AaronDataComponentRegistry() {
 		unit("has_tardigrade")
 	val SQUID_STATS: DeferredHolder<DataComponentType<*>, DataComponentType<SquidStats>> =
 		register("squid_stats", SquidStats.CODEC, SquidStats.STREAM_CODEC)
+	val SQUID_STAMINA: DeferredHolder<DataComponentType<*>, DataComponentType<Double>> =
+		double("squid_stamina")
 
 }

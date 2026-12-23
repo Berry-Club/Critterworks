@@ -1,5 +1,6 @@
 package dev.aaronhowser.mods.critterworks.item
 
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isTrue
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.toComponent
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.toGrayComponent
 import dev.aaronhowser.mods.critterworks.datagen.language.ModMenuLang
@@ -9,6 +10,7 @@ import dev.aaronhowser.mods.critterworks.registry.ModDataComponents
 import dev.aaronhowser.mods.critterworks.registry.ModItems
 import net.minecraft.ChatFormatting
 import net.minecraft.network.chat.Component
+import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
@@ -26,11 +28,31 @@ class SuspendingSquidItem(properties: Properties) : Item(properties), ICurioItem
 		stack: ItemStack
 	) {
 		val player = slotContext.entity
-		if (player is Player) {
+		if (player is ServerPlayer) {
 			player.tetherTentacles = null
 		}
 
 		super.onUnequip(slotContext, newStack, stack)
+	}
+
+	override fun curioTick(slotContext: SlotContext, stack: ItemStack) {
+		val player = slotContext.entity as? ServerPlayer ?: return
+		val stats = stack.get(ModDataComponents.SQUID_STATS) ?: return
+		val maxStamina = stats.maxStamina
+
+		val tethers = player.tetherTentacles
+		val shouldRecharge = stack.squidStamina < maxStamina
+			&& (!player.abilities.flying || tethers == null || !tethers.contains(player))
+
+		if (shouldRecharge) {
+			stack.squidStamina = (stack.squidStamina + 1).coerceAtMost(maxStamina)
+			return
+		}
+
+		val shouldDrain = player.abilities.flying && tethers?.contains(player).isTrue()
+		if (shouldDrain) {
+			stack.squidStamina = (stack.squidStamina - stats.staminaDrain).coerceAtLeast(0.0)
+		}
 	}
 
 	override fun appendHoverText(
@@ -64,7 +86,14 @@ class SuspendingSquidItem(properties: Properties) : Item(properties), ICurioItem
 			Properties()
 				.stacksTo(1)
 				.component(ModDataComponents.SQUID_STATS.get(), SquidStats.DEFAULT)
+				.component(ModDataComponents.SQUID_STAMINA, SquidStats.DEFAULT.maxStamina)
 		}
+
+		private var ItemStack.squidStamina: Double
+			get() = getOrDefault(ModDataComponents.SQUID_STAMINA, 0.0)
+			set(value) {
+				set(ModDataComponents.SQUID_STAMINA, value)
+			}
 
 		@JvmStatic
 		fun getWornSquid(player: Player): ItemStack {
