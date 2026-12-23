@@ -93,7 +93,7 @@ class TentacleTethers(
 			if (!corrected) break
 		}
 
-		if (correctedWaistPosition == waistPosition || waistPosition.furtherThan(correctedWaistPosition, 4.0)) return
+		if (correctedWaistPosition == waistPosition || waistPosition.furtherThan(correctedWaistPosition, 2.0)) return
 
 		player.move(MoverType.SELF, waistPosition.vectorTo(correctedWaistPosition))
 		player.deltaMovement = movement
