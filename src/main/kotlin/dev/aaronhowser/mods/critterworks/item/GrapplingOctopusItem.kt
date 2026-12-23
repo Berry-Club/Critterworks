@@ -15,13 +15,17 @@ import kotlin.jvm.optionals.getOrNull
 
 class GrapplingOctopusItem(properties: Properties) : Item(properties), ICurioItem {
 
-	override fun canUnequip(slotContext: SlotContext, stack: ItemStack): Boolean {
+	override fun onUnequip(
+		slotContext: SlotContext,
+		newStack: ItemStack,
+		stack: ItemStack
+	) {
 		val player = slotContext.entity
 		if (player is Player) {
 			player.tetherTentacles = null
 		}
 
-		return super.canUnequip(slotContext, stack)
+		super.onUnequip(slotContext, newStack, stack)
 	}
 
 	companion object {
