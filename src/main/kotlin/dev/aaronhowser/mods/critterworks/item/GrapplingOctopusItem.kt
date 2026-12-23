@@ -1,7 +1,6 @@
 package dev.aaronhowser.mods.critterworks.item
 
 import dev.aaronhowser.mods.critterworks.handler.grappling_octopus.OctopusStats
-import dev.aaronhowser.mods.critterworks.handler.grappling_octopus.TentacleTethers
 import dev.aaronhowser.mods.critterworks.handler.grappling_octopus.TentacleTethers.Companion.tetherTentacles
 import dev.aaronhowser.mods.critterworks.registry.ModDataComponents
 import dev.aaronhowser.mods.critterworks.registry.ModItems
@@ -30,8 +29,8 @@ class GrapplingOctopusItem(properties: Properties) : Item(properties), ICurioIte
 
 	companion object {
 		private val DEFAULT_STATS = OctopusStats(
-			maxArms = TentacleTethers.MAX_COUNT,
-			maxArmLength = TentacleTethers.RANGE,
+			maxArms = 8,
+			maxArmLength = 16.0,
 			flightSpeedMod = 1.0,
 			maxStamina = 100.0,
 			staminaDrain = 1.0

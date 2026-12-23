@@ -4,6 +4,7 @@ import dev.aaronhowser.mods.aaron.client.AaronClientUtil
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.getPovResult
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.status
 import dev.aaronhowser.mods.critterworks.handler.grappling_octopus.TentacleTethers.Companion.tetherTentacles
+import dev.aaronhowser.mods.critterworks.item.GrapplingOctopusItem
 import dev.aaronhowser.mods.critterworks.packet.client_to_server.AddOrRemoveTentaclePacket
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.phys.HitResult
@@ -15,6 +16,7 @@ object ClientTentacleTetherHandler {
 
 	fun handleKeyPressed() {
 		val player = AaronClientUtil.localPlayer ?: return
+		val stats = GrapplingOctopusItem.getOctopusStats(player) ?: return
 
 		val existingTethers = player.tetherTentacles?.points.orEmpty()
 		val targetedTether = findTargetedTether(player, existingTethers)
@@ -24,14 +26,11 @@ object ClientTentacleTetherHandler {
 			return
 		}
 
-		val hitResult = player.getPovResult(TentacleTethers.RANGE)
+		if (stats.maxArms <= 0 || stats.maxArmLength <= 0.0) return
+
+		val hitResult = player.getPovResult(stats.maxArmLength)
 		if (hitResult.type == HitResult.Type.MISS) {
 			player.status("Miss!")
-			return
-		}
-
-		if (existingTethers.count() > TentacleTethers.MAX_COUNT) {
-			player.status("Too many!")
 			return
 		}
 

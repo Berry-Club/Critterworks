@@ -6,6 +6,7 @@ import dev.aaronhowser.mods.aaron.serialization.AaronExtraStreamCodecs
 import dev.aaronhowser.mods.critterworks.Critterworks
 import dev.aaronhowser.mods.critterworks.handler.grappling_octopus.TentacleTethers
 import dev.aaronhowser.mods.critterworks.handler.grappling_octopus.TentacleTethers.Companion.tetherTentacles
+import dev.aaronhowser.mods.critterworks.item.GrapplingOctopusItem
 import io.netty.buffer.ByteBuf
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
@@ -24,6 +25,12 @@ class AddOrRemoveTentaclePacket(
 
 	override fun handleOnServer(context: IPayloadContext) {
 		val player = context.player()
+		val stats = GrapplingOctopusItem.getOctopusStats(player)
+
+		if (stats == null) {
+			player.tetherTentacles = null
+			return
+		}
 
 		val oldTethers = player
 			.tetherTentacles
@@ -31,12 +38,22 @@ class AddOrRemoveTentaclePacket(
 			.orEmpty()
 
 		val newTethers = if (isAdding) {
+			if (stats.maxArms <= 0 || stats.maxArmLength <= 0.0) return
+			val distance = player.eyePosition.distanceTo(tetherPos)
+			if (!distance.isFinite() || distance > stats.maxArmLength) return
+			if (tetherPos in oldTethers) return
+
 			oldTethers + tetherPos
 		} else {
 			oldTethers - tetherPos
-		}.distinct()
+		}.takeLast(stats.maxArms)
 
-		player.tetherTentacles = TentacleTethers(newTethers)
+		player.tetherTentacles = if (newTethers.isEmpty()) {
+			null
+		} else {
+			TentacleTethers(newTethers)
+		}
+
 		player.status("${newTethers.size} tethers")
 	}
 

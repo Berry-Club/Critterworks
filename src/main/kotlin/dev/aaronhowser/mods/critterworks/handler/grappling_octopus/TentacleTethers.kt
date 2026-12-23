@@ -5,6 +5,7 @@ import dev.aaronhowser.mods.aaron.misc.AaronExtensions.furtherThan
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isClientSide
 import dev.aaronhowser.mods.aaron.serialization.AaronExtraStreamCodecs
 import dev.aaronhowser.mods.critterworks.Critterworks
+import dev.aaronhowser.mods.critterworks.item.GrapplingOctopusItem
 import dev.aaronhowser.mods.critterworks.registry.ModAttachmentTypes
 import io.netty.buffer.ByteBuf
 import net.minecraft.network.codec.ByteBufCodecs
@@ -37,14 +38,29 @@ data class TentacleTethers(
 	}
 
 	fun tick(player: Player) {
-		val waistPosition = getWaistPos(player, 1f)
-		if (removeDistantPoints(player, waistPosition)) return
+		val stats = GrapplingOctopusItem.getOctopusStats(player)
+		if (stats == null || stats.maxArms <= 0 || stats.maxArmLength <= 0.0) {
+			player.tetherTentacles = null
+			setFlight(player, false)
+			return
+		}
 
-		var isInBounds = contains(waistPosition)
+		val waistPosition = getWaistPos(player, 1f)
+		val activeTethers = getActiveTethers(waistPosition, stats)
+		if (activeTethers !== this) {
+			player.tetherTentacles = activeTethers
+		}
+
+		if (activeTethers == null) {
+			setFlight(player, false)
+			return
+		}
+
+		var isInBounds = activeTethers.contains(waistPosition)
 
 		if (!isInBounds && player.abilities.flying) {
-			keepInsideHull(player, waistPosition)
-			isInBounds = contains(getWaistPos(player, 1f))
+			activeTethers.keepInsideHull(player, waistPosition)
+			isInBounds = activeTethers.contains(getWaistPos(player, 1f))
 		}
 
 		setFlight(player, isInBounds)
@@ -53,20 +69,18 @@ data class TentacleTethers(
 	//TODO: What if it also slightly pulled you towards far ones? Not enough to actually stop you from moving or anything,
 	// but to feel like a string that's about to snap
 	//TODO: Play a sound, like a snapped string
-	private fun removeDistantPoints(
-		player: Player,
-		waistPos: Vec3
-	): Boolean {
-		val newPoints = points.filter { it.closerThan(waistPos, RANGE * 1.2) }
-		if (newPoints.size == points.size) return false
+	private fun getActiveTethers(
+		waistPosition: Vec3,
+		stats: OctopusStats
+	): TentacleTethers? {
+		val maximumDistance = stats.maxArmLength * 1.2
+		val activePoints = points.filter { it.closerThan(waistPosition, maximumDistance) }
+			.takeLast(stats.maxArms)
 
-		player.tetherTentacles = if (newPoints.isEmpty()) {
-			null
-		} else {
-			copy(points = newPoints)
-		}
+		if (activePoints.isEmpty()) return null
+		if (activePoints.size == points.size) return this
 
-		return true
+		return copy(points = activePoints)
 	}
 
 	private fun setFlight(player: Player, isInBounds: Boolean) {
@@ -283,10 +297,6 @@ data class TentacleTethers(
 	}
 
 	companion object {
-		//TODO: Make this part of the Octopus item
-		const val RANGE = 32.0
-		const val MAX_COUNT = 8
-
 		val CODEC: Codec<TentacleTethers> =
 			Vec3.CODEC
 				.listOf()
