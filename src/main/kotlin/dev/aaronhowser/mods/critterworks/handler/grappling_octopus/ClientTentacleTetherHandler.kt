@@ -1,9 +1,9 @@
-package dev.aaronhowser.mods.critterworks.handler.tentacle_tether
+package dev.aaronhowser.mods.critterworks.handler.grappling_octopus
 
 import dev.aaronhowser.mods.aaron.client.AaronClientUtil
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.getPovResult
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.status
-import dev.aaronhowser.mods.critterworks.handler.tentacle_tether.TentacleTethers.Companion.tetherTentacles
+import dev.aaronhowser.mods.critterworks.handler.grappling_octopus.TentacleTethers.Companion.tetherTentacles
 import dev.aaronhowser.mods.critterworks.packet.client_to_server.AddOrRemoveTentaclePacket
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.phys.HitResult

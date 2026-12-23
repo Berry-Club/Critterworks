@@ -1,4 +1,4 @@
-package dev.aaronhowser.mods.critterworks.handler.tentacle_tether
+package dev.aaronhowser.mods.critterworks.handler.grappling_octopus
 
 import com.mojang.serialization.Codec
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.furtherThan

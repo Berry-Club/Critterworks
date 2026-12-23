@@ -22,7 +22,7 @@ import dev.aaronhowser.mods.critterworks.client.web.ClientWebLineInteractionHand
 import dev.aaronhowser.mods.critterworks.client.web.ClientWebState
 import dev.aaronhowser.mods.critterworks.control.ModKeyMappings
 import dev.aaronhowser.mods.critterworks.handler.snail.ClientEvilSnails
-import dev.aaronhowser.mods.critterworks.handler.tentacle_tether.ClientTentacleTetherHandler
+import dev.aaronhowser.mods.critterworks.handler.grappling_octopus.ClientTentacleTetherHandler
 import dev.aaronhowser.mods.critterworks.item.CritterCageItem
 import dev.aaronhowser.mods.critterworks.item.SnailShieldItem
 import dev.aaronhowser.mods.critterworks.item.SnailShieldItem.Companion.snailShellState

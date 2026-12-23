@@ -1,4 +1,4 @@
-package dev.aaronhowser.mods.critterworks.handler.tentacle_tether
+package dev.aaronhowser.mods.critterworks.handler.grappling_octopus
 
 import net.minecraft.util.Mth
 import net.minecraft.world.phys.Vec3

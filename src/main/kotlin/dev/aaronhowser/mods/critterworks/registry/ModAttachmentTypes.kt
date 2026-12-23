@@ -1,7 +1,7 @@
 package dev.aaronhowser.mods.critterworks.registry
 
 import dev.aaronhowser.mods.critterworks.Critterworks
-import dev.aaronhowser.mods.critterworks.handler.tentacle_tether.TentacleTethers
+import dev.aaronhowser.mods.critterworks.handler.grappling_octopus.TentacleTethers
 import dev.aaronhowser.mods.critterworks.item.SnailShieldItem
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.codec.ByteBufCodecs
