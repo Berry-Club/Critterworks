@@ -62,8 +62,9 @@ object ModMenuLang {
 	const val SQUID_ARMS = "tooltip.critterworks.squid_stats.arms"
 	const val SQUID_ARM_LENGTH = "tooltip.critterworks.squid_stats.length"
 	const val SQUID_SPEED = "tooltip.critterworks.squid_stats.speed"
-	const val SQUID_STAMINA = "tooltip.critterworks.squid_stats.stamina"
-	const val SQUID_STAMINA_DRAIN = "tooltip.critterworks.squid_stats.drain"
+	const val SQUID_MAX_STAMINA = "tooltip.critterworks.squid_stats.max_stamina"
+	const val SQUID_STAMINA_DRAIN = "tooltip.critterworks.squid_stats.stamina_drain"
+	const val SQUID_CURRENT_STAMINA = "tooltip.critterworks.squid.current_stamina"
 
 	fun add(provider: ModLanguageProvider) {
 		fun add(key: String, value: String) = provider.add(key, value)
@@ -135,7 +136,8 @@ object ModMenuLang {
 		add(SQUID_ARMS, "Arms: %d")
 		add(SQUID_ARM_LENGTH, "Length: %s")
 		add(SQUID_SPEED, "Speed: %s")
-		add(SQUID_STAMINA, "Stamina: %s")
+		add(SQUID_MAX_STAMINA, "Max Stamina: %s")
 		add(SQUID_STAMINA_DRAIN, "Stamina Drain: %s/s")
+		add(SQUID_CURRENT_STAMINA, "Stamina: %s")
 	}
 }

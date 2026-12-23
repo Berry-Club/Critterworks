@@ -64,18 +64,21 @@ class SuspendingSquidItem(properties: Properties) : Item(properties), ICurioItem
 		tooltipComponents: MutableList<Component>,
 		tooltipFlag: TooltipFlag
 	) {
+		val currentStamina = "%.2f".format(stack.squidStamina)
+		tooltipComponents += ModMenuLang.SQUID_CURRENT_STAMINA.toGrayComponent(currentStamina)
+
 		if (tooltipFlag.hasShiftDown()) {
 			val stats = stack.getOrDefault(ModDataComponents.SQUID_STATS, SquidStats.DEFAULT)
 
 			val length = "%.2f".format(stats.maxArmLength)
 			val speed = "%.2f".format(stats.flightSpeedMod)
-			val stamina = "%.2f".format(stats.maxStamina)
+			val maxStamina = "%.2f".format(stats.maxStamina)
 			val drain = "%.2f".format(stats.staminaDrain)
 
 			tooltipComponents += ModMenuLang.SQUID_ARMS.toGrayComponent(stats.maxArms)
 			tooltipComponents += ModMenuLang.SQUID_ARM_LENGTH.toGrayComponent(length)
 			tooltipComponents += ModMenuLang.SQUID_SPEED.toGrayComponent(speed)
-			tooltipComponents += ModMenuLang.SQUID_STAMINA.toGrayComponent(stamina)
+			tooltipComponents += ModMenuLang.SQUID_MAX_STAMINA.toGrayComponent(maxStamina)
 			tooltipComponents += ModMenuLang.SQUID_STAMINA_DRAIN.toGrayComponent(drain)
 		} else {
 			tooltipComponents += ModMenuLang.SHIFT_FOR_INFO
