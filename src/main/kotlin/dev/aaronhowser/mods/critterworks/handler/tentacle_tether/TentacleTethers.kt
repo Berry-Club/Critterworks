@@ -4,13 +4,17 @@ import com.mojang.serialization.Codec
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isClientSide
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.status
 import dev.aaronhowser.mods.aaron.serialization.AaronExtraStreamCodecs
+import dev.aaronhowser.mods.critterworks.Critterworks
 import dev.aaronhowser.mods.critterworks.registry.ModAttachmentTypes
 import io.netty.buffer.ByteBuf
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.util.Mth
+import net.minecraft.world.entity.ai.attributes.AttributeModifier
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.phys.Vec3
+import net.neoforged.neoforge.common.NeoForgeMod
 import kotlin.math.abs
 
 class TentacleTethers(
@@ -33,10 +37,23 @@ class TentacleTethers(
 	fun tick(player: Player) {
 		if (player.isClientSide) return
 
-		if (contains(player.position())) {
+		val isInBounds = contains(player.position())
+		val flightAttribute = player.getAttribute(NeoForgeMod.CREATIVE_FLIGHT)
+
+		if (isInBounds) {
 			player.status("Inside!")
+			if (flightAttribute != null && !flightAttribute.hasModifier(TETHER_FLIGHT_MOD)) {
+				flightAttribute.addOrUpdateTransientModifier(
+					AttributeModifier(
+						TETHER_FLIGHT_MOD,
+						1.0,
+						AttributeModifier.Operation.ADD_VALUE
+					)
+				)
+			}
 		} else {
 			player.status("Outside!")
+			flightAttribute?.removeModifier(TETHER_FLIGHT_MOD)
 		}
 	}
 
@@ -208,6 +225,9 @@ class TentacleTethers(
 			AaronExtraStreamCodecs.VEC3
 				.apply(ByteBufCodecs.list())
 				.map(::TentacleTethers, TentacleTethers::points)
+
+		val TETHER_FLIGHT_MOD: ResourceLocation =
+			Critterworks.modResource("tentacle_tether_flight")
 
 		var Player.tetherTentacles: TentacleTethers?
 			get() = getExistingDataOrNull(ModAttachmentTypes.TETHER_TENTACLES)
