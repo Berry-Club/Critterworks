@@ -1,6 +1,8 @@
 package dev.aaronhowser.mods.critterworks.handler.tentacle_tether
 
 import com.mojang.serialization.Codec
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isClientSide
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.status
 import dev.aaronhowser.mods.aaron.serialization.AaronExtraStreamCodecs
 import dev.aaronhowser.mods.critterworks.registry.ModAttachmentTypes
 import io.netty.buffer.ByteBuf
@@ -29,7 +31,13 @@ class TentacleTethers(
 	}
 
 	fun tick(player: Player) {
+		if (player.isClientSide) return
 
+		if (contains(player.position())) {
+			player.status("Inside!")
+		} else {
+			player.status("Outside!")
+		}
 	}
 
 	private fun createPlanes(): List<HullPlane> {

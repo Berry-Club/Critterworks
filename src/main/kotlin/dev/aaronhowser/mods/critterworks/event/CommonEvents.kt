@@ -8,6 +8,7 @@ import dev.aaronhowser.mods.critterworks.datagen.tag.ModDamageTypeTagsProvider
 import dev.aaronhowser.mods.critterworks.entity.*
 import dev.aaronhowser.mods.critterworks.handler.chunkloader.ChunkLoaderHandler
 import dev.aaronhowser.mods.critterworks.handler.snail.EvilSnailHandler
+import dev.aaronhowser.mods.critterworks.handler.tentacle_tether.TentacleTethers.Companion.tetherTentacles
 import dev.aaronhowser.mods.critterworks.handler.web.item.ItemWebHandler
 import dev.aaronhowser.mods.critterworks.handler.web.redstone.RedstoneWebHandler
 import dev.aaronhowser.mods.critterworks.item.ParryPlatypusItem
@@ -191,6 +192,12 @@ object CommonEvents {
 		) {
 			event.entity.setUnlimitedLifetime()
 		}
+	}
+
+	@SubscribeEvent
+	fun beforePlayerTick(event: PlayerTickEvent.Pre) {
+		val player = event.entity
+		player.tetherTentacles?.tick(player)
 	}
 
 	@SubscribeEvent
