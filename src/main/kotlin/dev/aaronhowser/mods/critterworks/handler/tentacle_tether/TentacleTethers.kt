@@ -57,7 +57,7 @@ class TentacleTethers(
 		player: Player,
 		waistPos: Vec3
 	): Boolean {
-		val newPoints = points.filter { it.closerThan(waistPos, RANGE * 2) }
+		val newPoints = points.filter { it.closerThan(waistPos, RANGE * 1.2) }
 		if (newPoints.size == points.size) return false
 
 		player.tetherTentacles = if (newPoints.isEmpty()) {
