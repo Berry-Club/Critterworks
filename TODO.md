@@ -168,7 +168,11 @@
 	- Star-Nosed Mole, nose spins like a drill?
 - Monkey Wrench???
 	- Debug Stickbug lmao
-- Tether Toad that just pulls you towards where you aim
+- Dart Frog
+  - Shoots out tongue, pulls you to where it hits
+  - Straight line
+  - If you have min hunger you can eat it slightly and get nausea, like licking an actual dart frog
+  - Poison entities it touches if they aren't tamed?
 
 # Guidebook
 
