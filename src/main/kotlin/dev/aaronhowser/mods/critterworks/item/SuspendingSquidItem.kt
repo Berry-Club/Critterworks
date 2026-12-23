@@ -73,7 +73,7 @@ class SuspendingSquidItem(properties: Properties) : Item(properties), ICurioItem
 			val length = "%.2f".format(stats.maxArmLength)
 			val speed = "%.2f".format(stats.flightSpeedMod)
 			val maxStamina = "%.2f".format(stats.maxStamina)
-			val drain = "%.2f".format(stats.staminaDrain)
+			val drain = "%.2f".format(stats.staminaDrain * 20) // Drain is per tick, tooltip is per second
 
 			tooltipComponents += ModMenuLang.SQUID_ARMS.toGrayComponent(stats.maxArms)
 			tooltipComponents += ModMenuLang.SQUID_ARM_LENGTH.toGrayComponent(length)
