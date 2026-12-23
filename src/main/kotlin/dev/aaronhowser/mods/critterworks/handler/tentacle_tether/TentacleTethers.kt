@@ -52,6 +52,7 @@ class TentacleTethers(
 
 	//TODO: What if it also slightly pulled you towards far ones? Not enough to actually stop you from moving or anything,
 	// but to feel like a string that's about to snap
+	//TODO: Play a sound, like a snapped string
 	private fun removeDistantPoints(
 		player: Player,
 		waistPos: Vec3
