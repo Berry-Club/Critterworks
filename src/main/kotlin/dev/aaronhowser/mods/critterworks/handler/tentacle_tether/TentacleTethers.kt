@@ -29,7 +29,7 @@ class TentacleTethers(
 		if (points.size < 4 || hullPlanes.size < 4) return false
 
 		for (plane in hullPlanes) {
-			if (plane.distance(point) > Mth.EPSILON) return false
+			if (plane.distance(point) > 0.01) return false
 		}
 
 		return true
@@ -72,7 +72,7 @@ class TentacleTethers(
 		var correctedWaistPosition = waistPosition
 		var movement = player.deltaMovement
 
-		for (pass in 1..4) {
+		for (pass in 1..16) {
 			var corrected = false
 
 			for (plane in hullPlanes) {
