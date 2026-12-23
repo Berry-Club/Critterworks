@@ -6,6 +6,7 @@ import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isClientSide
 import dev.aaronhowser.mods.aaron.serialization.AaronExtraStreamCodecs
 import dev.aaronhowser.mods.critterworks.Critterworks
 import dev.aaronhowser.mods.critterworks.item.SuspendingSquidItem
+import dev.aaronhowser.mods.critterworks.item.SuspendingSquidItem.Companion.squidStamina
 import dev.aaronhowser.mods.critterworks.registry.ModAttachmentTypes
 import io.netty.buffer.ByteBuf
 import net.minecraft.network.codec.ByteBufCodecs
@@ -41,8 +42,16 @@ data class TentacleTethers(
 
 	fun tick(player: Player) {
 		val stats = SuspendingSquidItem.getSquidStats(player)
-		if (stats == null || stats.maxArms <= 0 || stats.maxArmLength <= 0.0) {
+		if (stats == null
+			|| stats.maxArms <= 0
+			|| stats.maxArmLength <= 0.0
+		) {
 			player.tetherTentacles = null
+			return
+		}
+
+		if (SuspendingSquidItem.getWornSquid(player).squidStamina <= 0.0) {
+			setFlight(player, mayFly = false)
 			return
 		}
 

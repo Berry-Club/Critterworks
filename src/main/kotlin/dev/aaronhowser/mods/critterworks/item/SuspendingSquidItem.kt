@@ -89,7 +89,7 @@ class SuspendingSquidItem(properties: Properties) : Item(properties), ICurioItem
 				.component(ModDataComponents.SQUID_STAMINA, SquidStats.DEFAULT.maxStamina)
 		}
 
-		private var ItemStack.squidStamina: Double
+		var ItemStack.squidStamina: Double
 			get() = getOrDefault(ModDataComponents.SQUID_STAMINA, 0.0)
 			set(value) {
 				set(ModDataComponents.SQUID_STAMINA, value)
