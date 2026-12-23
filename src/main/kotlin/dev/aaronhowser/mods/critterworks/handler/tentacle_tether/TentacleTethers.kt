@@ -69,34 +69,56 @@ class TentacleTethers(
 	private fun keepInsideHull(player: Player, waistPosition: Vec3) {
 		if (hullPlanes.size < 4) return
 
-		var correctedWaistPosition = waistPosition
-		var movement = player.deltaMovement
+		val closestPoint = getClosestHullPoint(waistPosition) ?: return
+		if (waistPosition.furtherThan(closestPoint, 4.0)) return
 
-		for (pass in 1..4) {
-			var corrected = false
+		val correction = waistPosition.vectorTo(closestPoint)
+		player.move(MoverType.SELF, correction)
 
-			for (plane in hullPlanes) {
-				val distance = plane.distance(correctedWaistPosition)
-				if (distance <= Mth.EPSILON) continue
+		val movement = player.deltaMovement
+		val movementAlongCorrection = movement.dot(correction)
+		if (movementAlongCorrection < 0) {
+			val outwardMovement = correction.scale(movementAlongCorrection / correction.lengthSqr())
+			player.deltaMovement = movement.subtract(outwardMovement)
+		}
+	}
 
-				val vecFromPlane = plane.normal.scale(distance)
-				correctedWaistPosition = correctedWaistPosition.subtract(vecFromPlane)
-				corrected = true
+	private fun getClosestHullPoint(waistPosition: Vec3): Vec3? {
+		var farthestPlane = hullPlanes.first()
+		var farthestDistance = farthestPlane.distance(waistPosition)
 
-				val outwardSpeed = movement.dot(plane.normal)
-				if (outwardSpeed > 0) {
-					val outwardMovement = plane.normal.scale(outwardSpeed)
-					movement = movement.subtract(outwardMovement)
-				}
+		for (plane in hullPlanes) {
+			val distance = plane.distance(waistPosition)
+			if (distance > farthestDistance) {
+				farthestPlane = plane
+				farthestDistance = distance
 			}
-
-			if (!corrected) break
 		}
 
-		if (correctedWaistPosition == waistPosition || waistPosition.furtherThan(correctedWaistPosition, 4.0)) return
+		val planeOffset = farthestPlane.normal.scale(farthestDistance)
+		val pointOnPlane = waistPosition.subtract(planeOffset)
+		if (contains(pointOnPlane)) return pointOnPlane
 
-		player.move(MoverType.SELF, waistPosition.vectorTo(correctedWaistPosition))
-		player.deltaMovement = movement
+		var closestPoint: Vec3? = null
+		var closestDistanceSquared = Double.POSITIVE_INFINITY
+
+		for ((start, end) in hullEdges) {
+			val edge = start.vectorTo(end)
+			val startToWaist = start.vectorTo(waistPosition)
+
+			val progressAlongEdge = startToWaist.dot(edge) / edge.lengthSqr()
+			val clampedProgress = progressAlongEdge.coerceIn(0.0, 1.0)
+
+			val pointOnEdge = start.add(edge.scale(clampedProgress))
+			val distanceSquared = waistPosition.distanceToSqr(pointOnEdge)
+
+			if (distanceSquared < closestDistanceSquared) {
+				closestPoint = pointOnEdge
+				closestDistanceSquared = distanceSquared
+			}
+		}
+
+		return closestPoint
 	}
 
 	private fun createPlanes(): List<HullPlane> {
