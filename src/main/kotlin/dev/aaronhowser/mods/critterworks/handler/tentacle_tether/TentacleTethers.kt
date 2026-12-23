@@ -37,6 +37,8 @@ class TentacleTethers(
 
 	fun tick(player: Player) {
 		val waistPosition = getWaistPos(player, 1f)
+		if (removeDistantPoints(player, waistPosition)) return
+
 		var isInBounds = contains(waistPosition)
 
 		if (!isInBounds && player.abilities.flying) {
@@ -45,6 +47,24 @@ class TentacleTethers(
 		}
 
 		setFlight(player, isInBounds)
+	}
+
+	//TODO: What if it also slightly pulled you towards far ones? Not enough to actually stop you from moving or anything,
+	// but to feel like a string that's about to snap
+	private fun removeDistantPoints(
+		player: Player,
+		waistPos: Vec3
+	): Boolean {
+		val newPoints = points.filter { it.closerThan(waistPos, RANGE * 2) }
+		if (newPoints.size == points.size) return false
+
+		player.tetherTentacles = if (newPoints.isEmpty()) {
+			null
+		} else {
+			TentacleTethers(newPoints)
+		}
+
+		return true
 	}
 
 	private fun setFlight(player: Player, isInBounds: Boolean) {
@@ -261,6 +281,9 @@ class TentacleTethers(
 	}
 
 	companion object {
+		//TODO: Make this part of the Octopus item
+		const val RANGE = 32.0
+
 		val CODEC: Codec<TentacleTethers> =
 			Vec3.CODEC
 				.listOf()

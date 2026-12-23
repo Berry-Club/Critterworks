@@ -12,8 +12,7 @@ object ClientTentacleTetherHandler {
 	fun handleKeyPressed() {
 		val player = AaronClientUtil.localPlayer ?: return
 
-		val range = 32.0
-		val hitResult = player.getPovResult(range)
+		val hitResult = player.getPovResult(TentacleTethers.RANGE)
 		if (hitResult.type == HitResult.Type.MISS) {
 			player.status("Miss!")
 			return
