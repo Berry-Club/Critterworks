@@ -37,17 +37,11 @@ class TentacleTethers(
 	}
 
 	fun tick(player: Player) {
+		val isInBounds = contains(player.position())
 
-		if (player.abilities.flying) {
+		setFlight(player, isInBounds)
+		if (!isInBounds && player.abilities.flying) {
 			keepInsideHull(player)
-		}
-
-		if (contains(player.position())) {
-			player.status("Inside!")
-			setFlight(player, true)
-		} else {
-			player.status("Outside!")
-			setFlight(player, false)
 		}
 	}
 
