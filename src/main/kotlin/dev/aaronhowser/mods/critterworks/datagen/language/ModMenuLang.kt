@@ -59,6 +59,11 @@ object ModMenuLang {
 	const val LOCKBOX_INSTRUCTIONS = "tooltip.critterworks.lockbox.instructions"
 	const val GPS_TOOLTIP = "tooltip.critterworks.gps.tooltip"
 	const val GPS_INSTALLED_TOOLTIP = "tooltip.critterworks.gps.installed"
+	const val SQUID_ARMS = "tooltip.critterworks.squid_stats.arms"
+	const val SQUID_ARM_LENGTH = "tooltip.critterworks.squid_stats.length"
+	const val SQUID_SPEED = "tooltip.critterworks.squid_stats.speed"
+	const val SQUID_STAMINA = "tooltip.critterworks.squid_stats.stamina"
+	const val SQUID_STAMINA_DRAIN = "tooltip.critterworks.squid_stats.drain"
 
 	fun add(provider: ModLanguageProvider) {
 		fun add(key: String, value: String) = provider.add(key, value)
@@ -127,5 +132,10 @@ object ModMenuLang {
 		add(GPS_TOOLTIP, "Makes a Scoochworm load its chunks")
 		add(GPS_INSTALLED_TOOLTIP, "%s/%s installed")
 		add("curios.identifier.grappling_octopus", "Suspending Squid")
+		add(SQUID_ARMS, "Arms: %d")
+		add(SQUID_ARM_LENGTH, "Length: %s")
+		add(SQUID_SPEED, "Speed: %s")
+		add(SQUID_STAMINA, "Stamina: %s")
+		add(SQUID_STAMINA_DRAIN, "Stamina Drain: %s/s")
 	}
 }

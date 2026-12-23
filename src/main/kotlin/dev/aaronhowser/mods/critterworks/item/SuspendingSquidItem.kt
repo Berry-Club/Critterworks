@@ -1,12 +1,18 @@
 package dev.aaronhowser.mods.critterworks.item
 
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.toComponent
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.toGrayComponent
+import dev.aaronhowser.mods.critterworks.datagen.language.ModMenuLang
 import dev.aaronhowser.mods.critterworks.handler.grappling_octopus.SquidStats
 import dev.aaronhowser.mods.critterworks.handler.grappling_octopus.TentacleTethers.Companion.tetherTentacles
 import dev.aaronhowser.mods.critterworks.registry.ModDataComponents
 import dev.aaronhowser.mods.critterworks.registry.ModItems
+import net.minecraft.ChatFormatting
+import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.TooltipFlag
 import top.theillusivec4.curios.api.CuriosApi
 import top.theillusivec4.curios.api.SlotContext
 import top.theillusivec4.curios.api.type.capability.ICurioItem
@@ -25,6 +31,27 @@ class SuspendingSquidItem(properties: Properties) : Item(properties), ICurioItem
 		}
 
 		super.onUnequip(slotContext, newStack, stack)
+	}
+
+	override fun appendHoverText(
+		stack: ItemStack,
+		context: TooltipContext,
+		tooltipComponents: MutableList<Component>,
+		tooltipFlag: TooltipFlag
+	) {
+		if (tooltipFlag.hasShiftDown()) {
+			val stats = stack.getOrDefault(ModDataComponents.SQUID_STATS, SquidStats.DEFAULT)
+
+			tooltipComponents += ModMenuLang.SQUID_ARMS.toGrayComponent(stats.maxArms)
+			tooltipComponents += ModMenuLang.SQUID_ARM_LENGTH.toGrayComponent(stats.maxArmLength.toString())
+			tooltipComponents += ModMenuLang.SQUID_SPEED.toGrayComponent(stats.flightSpeedMod.toString())
+			tooltipComponents += ModMenuLang.SQUID_STAMINA.toGrayComponent(stats.maxStamina.toString())
+			tooltipComponents += ModMenuLang.SQUID_STAMINA_DRAIN.toGrayComponent(stats.staminaDrain.toString())
+		} else {
+			tooltipComponents += ModMenuLang.SHIFT_FOR_INFO
+				.toComponent()
+				.withStyle(ChatFormatting.DARK_GRAY)
+		}
 	}
 
 	companion object {
