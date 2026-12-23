@@ -74,18 +74,18 @@ class TentacleTethers(
 		if (hullPlanes.size < 4) return
 
 		val start = player.position()
-		var position = start
+		var correctedPos = start
 		var movement = player.deltaMovement
 
 		for (pass in 1..4) {
 			var corrected = false
 
 			for (plane in hullPlanes) {
-				val distance = plane.distance(position)
+				val distance = plane.distance(correctedPos)
 				if (distance <= Mth.EPSILON) continue
 
 				val vecFromPlane = plane.normal.scale(distance)
-				position = position.subtract(vecFromPlane)
+				correctedPos = correctedPos.subtract(vecFromPlane)
 				corrected = true
 
 				val outwardSpeed = movement.dot(plane.normal)
@@ -98,9 +98,9 @@ class TentacleTethers(
 			if (!corrected) break
 		}
 
-		if (position == start || start.furtherThan(position, 4.0)) return
+		if (correctedPos == start || start.furtherThan(correctedPos, 4.0)) return
 
-		player.move(MoverType.SELF, start.vectorTo(position))
+		player.move(MoverType.SELF, start.vectorTo(correctedPos))
 		player.deltaMovement = movement
 	}
 
