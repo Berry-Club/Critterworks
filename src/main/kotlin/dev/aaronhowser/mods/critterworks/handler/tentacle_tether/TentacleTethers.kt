@@ -2,10 +2,12 @@ package dev.aaronhowser.mods.critterworks.handler.tentacle_tether
 
 import com.mojang.serialization.Codec
 import dev.aaronhowser.mods.aaron.serialization.AaronExtraStreamCodecs
+import dev.aaronhowser.mods.critterworks.registry.ModAttachmentTypes
 import io.netty.buffer.ByteBuf
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.util.Mth
+import net.minecraft.world.entity.player.Player
 import net.minecraft.world.phys.Vec3
 import kotlin.math.abs
 
@@ -24,6 +26,10 @@ class TentacleTethers(
 		}
 
 		return true
+	}
+
+	fun tick(player: Player) {
+
 	}
 
 	private fun createPlanes(): List<HullPlane> {
@@ -194,6 +200,16 @@ class TentacleTethers(
 			AaronExtraStreamCodecs.VEC3
 				.apply(ByteBufCodecs.list())
 				.map(::TentacleTethers, TentacleTethers::points)
+
+		var Player.tetherTentacles: TentacleTethers?
+			get() = getExistingDataOrNull(ModAttachmentTypes.TETHER_TENTACLES)
+			set(value) {
+				if (value == null) {
+					removeData(ModAttachmentTypes.TETHER_TENTACLES)
+				} else {
+					setData(ModAttachmentTypes.TETHER_TENTACLES, value)
+				}
+			}
 	}
 
 }

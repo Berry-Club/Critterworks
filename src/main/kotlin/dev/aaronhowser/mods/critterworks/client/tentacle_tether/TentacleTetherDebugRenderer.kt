@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.blaze3d.vertex.VertexConsumer
 import dev.aaronhowser.mods.critterworks.config.ClientConfig
 import dev.aaronhowser.mods.critterworks.handler.tentacle_tether.HullPlane
+import dev.aaronhowser.mods.critterworks.handler.tentacle_tether.TentacleTethers.Companion.tetherTentacles
 import dev.aaronhowser.mods.critterworks.registry.ModAttachmentTypes
 import net.minecraft.client.renderer.MultiBufferSource
 import net.minecraft.client.renderer.RenderType
@@ -42,7 +43,7 @@ object TentacleTetherDebugRenderer {
 		val lineBuffer = bufferSource.getBuffer(lines)
 
 		for (player in players) {
-			val tethers = player.getExistingDataOrNull(ModAttachmentTypes.TETHER_TENTACLES) ?: return
+			val tethers = player.tetherTentacles ?: return
 			for ((start, end) in tethers.hullEdges) {
 				renderLine(lineBuffer, pose, cameraPosition, start, end, 0xFF00FFFF.toInt())
 			}
@@ -74,7 +75,7 @@ object TentacleTetherDebugRenderer {
 		buffer: VertexConsumer,
 		pose: PoseStack.Pose
 	) {
-		val tethers = player.getExistingDataOrNull(ModAttachmentTypes.TETHER_TENTACLES) ?: return
+		val tethers = player.tetherTentacles ?: return
 		val playerHash = player.uuid.hashCode()
 
 		for (plane in tethers.hullPlanes) {

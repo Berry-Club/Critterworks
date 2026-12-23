@@ -5,6 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer
 import com.mojang.math.Axis
 import dev.aaronhowser.mods.aaron.misc.AaronDsls.withPose
 import dev.aaronhowser.mods.critterworks.Critterworks
+import dev.aaronhowser.mods.critterworks.handler.tentacle_tether.TentacleTethers.Companion.tetherTentacles
 import dev.aaronhowser.mods.critterworks.registry.ModAttachmentTypes
 import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.LevelRenderer
@@ -95,7 +96,7 @@ object TentacleTetherRenderer {
 		val poseStack = event.poseStack
 		val partialTick = event.partialTick.getGameTimeDeltaPartialTick(true)
 
-		val points = player.getExistingDataOrNull(ModAttachmentTypes.TETHER_TENTACLES)?.points
+		val points = player.tetherTentacles?.points
 		if (points.isNullOrEmpty()) return
 
 		val bodyYaw = Mth.rotLerp(partialTick, player.yBodyRotO, player.yBodyRot)

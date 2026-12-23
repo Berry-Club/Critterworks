@@ -3,6 +3,7 @@ package dev.aaronhowser.mods.critterworks.handler.tentacle_tether
 import dev.aaronhowser.mods.aaron.client.AaronClientUtil
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.getPovResult
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.status
+import dev.aaronhowser.mods.critterworks.handler.tentacle_tether.TentacleTethers.Companion.tetherTentacles
 import dev.aaronhowser.mods.critterworks.packet.client_to_server.AddOrRemoveTentaclePacket
 import dev.aaronhowser.mods.critterworks.registry.ModAttachmentTypes
 import net.minecraft.world.phys.HitResult
@@ -22,7 +23,7 @@ object ClientTentacleTetherHandler {
 		val hitLocation = hitResult.location
 
 		val existingTether = player
-			.getExistingDataOrNull(ModAttachmentTypes.TETHER_TENTACLES)
+			.tetherTentacles
 			?.points
 			?.firstOrNull { it.closerThan(hitLocation, 1.0) }
 
