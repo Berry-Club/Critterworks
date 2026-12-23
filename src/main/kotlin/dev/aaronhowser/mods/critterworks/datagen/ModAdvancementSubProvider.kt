@@ -159,8 +159,18 @@ class ModAdvancementSubProvider(
 			.addCriterion("eat_aaronberry", consumed(ModItems.AARONBERRY.get()))
 			.save(ModAdvancements.EAT_AARONBERRY)
 
-		advancement()
+		val critterCatcher = advancement()
 			.parent(root)
+			.display(
+				ModItems.CRITTER_CATCHER,
+				ModAdvancementLang.GET_CRITTER_CATCHER_TITLE.toComponent(),
+				ModAdvancementLang.GET_CRITTER_CATCHER_DESC.toComponent(),
+			)
+			.has(ModItems.CRITTER_CATCHER)
+			.save(ModAdvancements.GET_CRITTER_CATCHER)
+
+		advancement()
+			.parent(critterCatcher)
 			.display(
 				ModItems.ITEM_FILTERFEEDER,
 				ModAdvancementLang.CATCH_FILTERFEEDER_TITLE.toComponent(),
@@ -336,7 +346,7 @@ class ModAdvancementSubProvider(
 				ModAdvancementLang.GET_SQUID_TITLE.toComponent(),
 				ModAdvancementLang.GET_SQUID_DESC.toComponent(),
 			)
-			.parent(root)
+			.parent(critterCatcher)
 			.has(ModItems.SUSPENDING_SQUID)
 			.save(ModAdvancements.GET_SQUID)
 	}

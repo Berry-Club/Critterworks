@@ -31,6 +31,7 @@ object ModAdvancements {
 	val EVIL_SPROUTSNAIL = guide("evil_sproutsnail")
 	val SNAIL_SHIELD = guide("snail_shield")
 
+	val GET_CRITTER_CATCHER = guide("get_critter_catcher")
 	val CATCH_FILTERFEEDER = guide("catch_filterfeeder")
 	val APPLY_TARDIGRADE = guide("apply_tardigade")
 	val USE_CRITTER_CAGE = guide("use_critter_cage")

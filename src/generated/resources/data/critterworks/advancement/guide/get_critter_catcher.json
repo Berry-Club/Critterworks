@@ -1,0 +1,33 @@
+{
+  "parent": "critterworks:guide/root",
+  "criteria": {
+    "has_critter_catcher": {
+      "conditions": {
+        "items": [
+          {
+            "items": "critterworks:critter_catcher"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.critterworks.get_critter_catcher.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "critterworks:critter_catcher"
+    },
+    "title": {
+      "translate": "advancements.critterworks.get_critter_catcher.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_critter_catcher"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

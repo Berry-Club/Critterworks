@@ -1,5 +1,5 @@
 {
-  "parent": "critterworks:guide/root",
+  "parent": "critterworks:guide/get_critter_catcher",
   "criteria": {
     "has_suspending_squid": {
       "conditions": {

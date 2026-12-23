@@ -47,6 +47,9 @@ object ModAdvancementLang {
 	const val CATCH_FILTERFEEDER_DESC = "advancements.critterworks.catch_filterfeeder.desc"
 	const val APPLY_TARDIGRADE_TITLE = "advancements.critterworks.apply_tardigade.title"
 	const val APPLY_TARDIGRADE_DESC = "advancements.critterworks.apply_tardigade.desc"
+
+	const val GET_CRITTER_CATCHER_TITLE = "advancements.critterworks.get_critter_catcher.title"
+	const val GET_CRITTER_CATCHER_DESC = "advancements.critterworks.get_critter_catcher.desc"
 	const val USE_CRITTER_CAGE_TITLE = "advancements.critterworks.use_critter_cage.title"
 	const val USE_CRITTER_CAGE_DESC = "advancements.critterworks.use_critter_cage.desc"
 
@@ -84,6 +87,8 @@ object ModAdvancementLang {
 			add(WEB_MAKING_DESC, "Make Artificial Spinnerets, which can connect two points with a Web Line")
 			add(WEB_PORT_TITLE, "25565")
 			add(WEB_PORT_DESC, "Make a Web Port, which lets Spiders interact with the connected inventory")
+			add(GET_CRITTER_CATCHER_TITLE, "Catch of the Day")
+			add(GET_CRITTER_CATCHER_DESC, "Get a Critter Catcher")
 			add(CATCH_FILTERFEEDER_TITLE, "It's OK They Like It")
 			add(CATCH_FILTERFEEDER_DESC, "Catch a Filterfeeder")
 			add(APPLY_TARDIGRADE_TITLE, "Water Bear!")

@@ -1,8 +1,8 @@
-// 1.21.1	2026-12-23T03:48:21.2806822	Advancements
+// 1.21.1	2026-12-23T03:53:25.7431001	Advancements
 c6b6d4f96894c2796632fd1239417b8e4cfea3eb data/critterworks/advancement/guide/apply_tardigade.json
 a4d2769ff6331f4d768edab3ddfad34b2f4658ce data/critterworks/advancement/guide/attach_to_scoochworm.json
 ca8657d16512d0326391a2f5a8995eeb0fb72884 data/critterworks/advancement/guide/break_apple_slice.json
-69216f139a294b09b26c22d22f0fb6d07ac1e273 data/critterworks/advancement/guide/catch_filterfeeder.json
+cc4047b0df2786f74ca75d98db6c0636df1a1238 data/critterworks/advancement/guide/catch_filterfeeder.json
 8800903852c2a29f2336a757f97ac44d7818bc7a data/critterworks/advancement/guide/dye_scoochworm.json
 0ef803c7b4f43f4afe0a8d2423c818b2e93101b1 data/critterworks/advancement/guide/eat_aaronberry.json
 918d85bf057c1bba6f93e919d9221f1aa18d71e7 data/critterworks/advancement/guide/eat_dyeberry.json
@@ -10,7 +10,8 @@ ca8657d16512d0326391a2f5a8995eeb0fb72884 data/critterworks/advancement/guide/bre
 6efba94cd186497a42ae17d7c02aa94e7846a5a9 data/critterworks/advancement/guide/find_spider.json
 1481c2f8c10bb11f9a51d5d6b195420f4f8a2ed5 data/critterworks/advancement/guide/find_sproutsnail.json
 96f582010617b52af0c3db28c47df71ad8f40725 data/critterworks/advancement/guide/get_arachnode.json
-3c6fc2113881d15749ac632c838ba1e19bf96544 data/critterworks/advancement/guide/get_squid.json
+b39f993c9200e328203e673e3e16da70c8be1296 data/critterworks/advancement/guide/get_critter_catcher.json
+972f9b09d99971dfaf39344b7c1404bbf5f7fd55 data/critterworks/advancement/guide/get_squid.json
 3c7b274f94ac2cb81157331cc83beb20e182b99e data/critterworks/advancement/guide/get_web_weaver.json
 97f0b3459838761656a60f9594fb4ff94b1a83a6 data/critterworks/advancement/guide/interact_with_scoochworm.json
 f6f951c57ffce3251ca784d53018b4d8e516f7c3 data/critterworks/advancement/guide/root.json
