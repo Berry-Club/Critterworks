@@ -3,7 +3,19 @@
 ### Added
 
 - Suspending Squid
-	- Wear it on your back and press a keybind
+	- Found in water, obviously
+	- Can be worn in a Curio slot, which allows you to use a keybind to have it latch on to the block you're looking at
+	- While in the 3d shape made by the Tentacle Tethers, you are given creative mode flight
+		- Yes this is basically the Redstone Hook from Hooked. Consider, however, that it would be cooler if it were a squid.
+	- Squids have 6 stats, which can be modified via breeding:
+		- Color
+		- Arm count
+		- Arm length
+		- Flight speed
+		- Max grip stamina
+			- How long it can support you
+		- Grip stamina drain
+- Some advancements
 
 ### Changed
 
