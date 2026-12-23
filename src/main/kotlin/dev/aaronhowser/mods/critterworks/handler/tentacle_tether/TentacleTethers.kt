@@ -1,7 +1,6 @@
 package dev.aaronhowser.mods.critterworks.handler.tentacle_tether
 
 import com.mojang.serialization.Codec
-import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isClientSide
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.status
 import dev.aaronhowser.mods.aaron.serialization.AaronExtraStreamCodecs
 import dev.aaronhowser.mods.critterworks.Critterworks
@@ -15,6 +14,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.common.NeoForgeMod
+import net.neoforged.neoforge.event.tick.PlayerTickEvent
 import kotlin.math.abs
 
 class TentacleTethers(
@@ -240,6 +240,17 @@ class TentacleTethers(
 					setData(ModAttachmentTypes.TETHER_TENTACLES, value)
 				}
 			}
+
+		fun handlePlayerTick(event: PlayerTickEvent.Pre) {
+			val player = event.entity
+			val tethers = player.tetherTentacles
+
+			if (tethers == null) {
+				player.getAttribute(NeoForgeMod.CREATIVE_FLIGHT)?.removeModifier(TETHER_FLIGHT_MOD)
+			} else {
+				tethers.tick(player)
+			}
+		}
 	}
 
 }
