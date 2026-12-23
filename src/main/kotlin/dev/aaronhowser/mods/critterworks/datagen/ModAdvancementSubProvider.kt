@@ -329,6 +329,16 @@ class ModAdvancementSubProvider(
 			.parent(weaver)
 			.hasAny(ModItems.INVERTING_ARACHNODE, ModItems.DIRECTIONAL_ARACHNODE)
 			.save(ModAdvancements.GET_ARACHNODE)
+
+		advancement()
+			.display(
+				ModItems.GRAPPLING_OCTOPUS,
+				ModAdvancementLang.GET_OCTOPUS_TITLE.toComponent(),
+				ModAdvancementLang.GET_OCTOPUS_DESC.toComponent(),
+			)
+			.parent(root)
+			.has(ModItems.GRAPPLING_OCTOPUS)
+			.save(ModAdvancements.GET_OCTOPUS)
 	}
 
 	private fun interactedWith(entityType: EntityType<*>): Criterion<PlayerInteractTrigger.TriggerInstance> {

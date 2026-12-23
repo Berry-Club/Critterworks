@@ -38,6 +38,8 @@ object ModAdvancements {
 	val GET_WEB_WEAVER = guide("get_web_weaver")
 	val GET_ARACHNODE = guide("get_arachnode")
 
+	val GET_OCTOPUS = guide("get_octopus")
+
 	fun trigger(player: Player, action: ResourceLocation) {
 		if (player !is ServerPlayer) return
 
