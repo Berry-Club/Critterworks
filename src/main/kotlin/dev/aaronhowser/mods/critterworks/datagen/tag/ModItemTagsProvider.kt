@@ -2,11 +2,13 @@ package dev.aaronhowser.mods.critterworks.datagen.tag
 
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.add
 import dev.aaronhowser.mods.critterworks.Critterworks
+import dev.aaronhowser.mods.critterworks.datagen.ModCurioProvider
 import dev.aaronhowser.mods.critterworks.registry.ModBlocks
 import dev.aaronhowser.mods.critterworks.registry.ModItems
 import net.minecraft.core.HolderLookup
 import net.minecraft.data.PackOutput
 import net.minecraft.data.tags.ItemTagsProvider
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.tags.ItemTags
 import net.minecraft.tags.TagKey
 import net.minecraft.world.item.Item
@@ -213,6 +215,9 @@ class ModItemTagsProvider(
 			)
 
 		copy(ModBlockTagsProvider.SCOOCHSTEM_LOGS, SCOOCHSTEM_LOGS)
+
+		tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("curios", ModCurioProvider.GRAPPLING_OCTOPUS_SLOT)))
+			.add(ModItems.GRAPPLING_OCTOPUS)
 
 		tag(TARDIGRADE_BLACKLIST)
 			.add(ModItems.TARDIGRADE)

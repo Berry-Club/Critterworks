@@ -28,6 +28,7 @@ object ModItemLang {
 			addItem(ModItems.CYAN_DYEBERRY, "Cyan Dyeberry")
 			addItem(ModItems.AARONBERRY, "Aaronberry")
 			addItem(ModItems.SPARKPOLLEN_POUCH, "Sparkpollen Pouch")
+			add("curios.identifier.grappling_octopus", "Grappling Octopus")
 			addItem(ModItems.GRAPPLING_OCTOPUS, "Grappling Octopus")
 			addItem(ModItems.TARDIGRADE, "Tardigrade")
 			addItem(ModItems.SNAIL_SHIELD, "Snail Shield")

@@ -97,6 +97,11 @@ object ModDataGen {
 			)
 		)
 
+		generator.addProvider(
+			event.includeServer(),
+			ModCurioProvider(output, existingFileHelper, lookupProvider)
+		)
+
 		val blockTagProvider = generator.addProvider(
 			event.includeServer(),
 			ModBlockTagsProvider(output, lookupProvider, existingFileHelper)
