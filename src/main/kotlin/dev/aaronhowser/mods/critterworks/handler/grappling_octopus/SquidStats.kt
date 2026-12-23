@@ -20,7 +20,7 @@ data class SquidStats(
 			maxArms = 8,
 			maxArmLength = 16.0,
 			flightSpeedMod = 1.0,
-			maxStamina = 100.0,
+			maxStamina = 600.0,
 			staminaDrain = 1.0
 		)
 
