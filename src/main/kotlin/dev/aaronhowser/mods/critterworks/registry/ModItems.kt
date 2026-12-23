@@ -55,8 +55,11 @@ object ModItems : AaronItemRegistry() {
 		register("item_filterfeeder", ::ItemFilterItem, PROPERTIES_SINGLE_STACK)
 	val FLUID_FILTERFEEDER: DeferredItem<FluidFilterItem> =
 		register("fluid_filterfeeder", ::FluidFilterItem, PROPERTIES_SINGLE_STACK)
+
 	val PARRY_PLATYPUS: DeferredItem<ParryPlatypusItem> =
 		register("parry_platypus", ::ParryPlatypusItem, ParryPlatypusItem.DEFAULT_PROPERTIES)
+	val GRAPPLING_OCTOPUS: DeferredItem<GrapplingOctopusItem> =
+		register("grappling_octopus", ::GrapplingOctopusItem, GrapplingOctopusItem.DEFAULT_PROPERTIES)
 
 	val TARDIGRADE: DeferredItem<TardigradeItem> =
 		register("tardigrade", ::TardigradeItem)
