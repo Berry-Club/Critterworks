@@ -2,16 +2,27 @@ package dev.aaronhowser.mods.critterworks.item
 
 import dev.aaronhowser.mods.critterworks.handler.grappling_octopus.OctopusStats
 import dev.aaronhowser.mods.critterworks.handler.grappling_octopus.TentacleTethers
+import dev.aaronhowser.mods.critterworks.handler.grappling_octopus.TentacleTethers.Companion.tetherTentacles
 import dev.aaronhowser.mods.critterworks.registry.ModDataComponents
 import dev.aaronhowser.mods.critterworks.registry.ModItems
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import top.theillusivec4.curios.api.CuriosApi
+import top.theillusivec4.curios.api.SlotContext
 import top.theillusivec4.curios.api.type.capability.ICurioItem
 import kotlin.jvm.optionals.getOrNull
 
 class GrapplingOctopusItem(properties: Properties) : Item(properties), ICurioItem {
+
+	override fun canUnequip(slotContext: SlotContext, stack: ItemStack): Boolean {
+		val player = slotContext.entity
+		if (player is Player) {
+			player.tetherTentacles = null
+		}
+
+		return super.canUnequip(slotContext, stack)
+	}
 
 	companion object {
 		private val DEFAULT_STATS = OctopusStats(
