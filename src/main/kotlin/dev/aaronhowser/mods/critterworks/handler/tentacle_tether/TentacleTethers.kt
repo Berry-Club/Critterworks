@@ -26,11 +26,11 @@ class TentacleTethers(
 	val hullPlanes: List<HullPlane> by lazy(::createPlanes)
 	val hullEdges: List<Pair<Vec3, Vec3>> by lazy(::createEdges)
 
-	fun contains(point: Vec3, tolerance: Double = Mth.EPSILON.toDouble()): Boolean {
+	fun contains(point: Vec3): Boolean {
 		if (points.size < 4 || hullPlanes.size < 4) return false
 
 		for (plane in hullPlanes) {
-			if (plane.distance(point) > tolerance) return false
+			if (plane.distance(point) > Mth.EPSILON) return false
 		}
 
 		return true
@@ -42,14 +42,9 @@ class TentacleTethers(
 			keepInsideHull(player)
 		}
 
-		val tolerance = if (player.abilities.flying) 0.1 else Mth.EPSILON.toDouble()
-		if (contains(player.position(), tolerance)) {
+		if (contains(player.position())) {
 			player.status("Inside!")
 			setFlight(player, true)
-
-			if (!player.onGround()) {
-				player.abilities.flying = true
-			}
 		} else {
 			player.status("Outside!")
 			setFlight(player, false)
