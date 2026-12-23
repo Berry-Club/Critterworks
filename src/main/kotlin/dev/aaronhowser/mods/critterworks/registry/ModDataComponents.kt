@@ -3,6 +3,7 @@ package dev.aaronhowser.mods.critterworks.registry
 import dev.aaronhowser.mods.aaron.registry.AaronDataComponentRegistry
 import dev.aaronhowser.mods.critterworks.Critterworks
 import dev.aaronhowser.mods.critterworks.entity.scoochworm.data.WormColor
+import dev.aaronhowser.mods.critterworks.handler.grappling_octopus.OctopusStats
 import dev.aaronhowser.mods.critterworks.item.component.*
 import net.minecraft.core.component.DataComponentType
 import net.minecraft.core.registries.Registries
@@ -48,5 +49,7 @@ object ModDataComponents : AaronDataComponentRegistry() {
 		boolean("is_input")
 	val HAS_TARDIGRADE: DeferredHolder<DataComponentType<*>, DataComponentType<Unit>> =
 		unit("has_tardigrade")
+	val OCTOPUS_STATS: DeferredHolder<DataComponentType<*>, DataComponentType<OctopusStats>> =
+		register("octopus_stats", OctopusStats.CODEC, OctopusStats.STREAM_CODEC)
 
 }
