@@ -5,7 +5,6 @@ import com.mojang.blaze3d.vertex.VertexConsumer
 import dev.aaronhowser.mods.critterworks.config.ClientConfig
 import dev.aaronhowser.mods.critterworks.handler.tentacle_tether.HullPlane
 import dev.aaronhowser.mods.critterworks.handler.tentacle_tether.TentacleTethers.Companion.tetherTentacles
-import dev.aaronhowser.mods.critterworks.registry.ModAttachmentTypes
 import net.minecraft.client.renderer.MultiBufferSource
 import net.minecraft.client.renderer.RenderType
 import net.minecraft.util.Mth
