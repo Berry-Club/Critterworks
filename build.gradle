@@ -112,6 +112,13 @@ repositories {
 	mavenLocal()
 
 	maven {
+		url = 'https://maven.theillusivec4.top/'
+		content {
+			includeGroup 'top.theillusivec4.curios'
+		}
+	}
+
+	maven {
 		name = 'Kotlin for Forge'
 		url = 'https://thedarkcolour.github.io/KotlinForForge/'
 	}
@@ -146,6 +153,9 @@ dependencies {
 	implementation "dev.aaronhowser.mods:aaron-1.21.1:${aaron_lib_version}"
 	implementation "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
 
+	compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
+	runtimeOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}"
+
 	compileOnly "mezz.jei:jei-1.21.1-neoforge-api:${jei_version}"
 	runtimeOnly "mezz.jei:jei-1.21.1-neoforge:${jei_version}"
 
@@ -166,6 +176,7 @@ tasks.withType(ProcessResources).configureEach {
 		mod_authors             : mod_authors,
 		mod_credits             : mod_credits,
 		mod_description         : mod_description,
+		curios_version_range    : curios_version_range,
 		geckolib_version_range  : geckolib_version_range,
 		kff_version_range       : kff_version_range,
 		aaron_lib_version_range : aaron_lib_version_range
@@ -233,6 +244,7 @@ publishMods {
 			server = true
 			requires('kotlin-for-forge')
 			requires('geckolib')
+			requires('curios')
 			requires('aaron')
 		}
 	}
@@ -244,6 +256,7 @@ publishMods {
 			minecraftVersions.add(project.minecraft_version)
 			requires('kotlin-for-forge')
 			requires('geckolib')
+			requires('curios')
 			requires('aaron')
 		}
 	}
