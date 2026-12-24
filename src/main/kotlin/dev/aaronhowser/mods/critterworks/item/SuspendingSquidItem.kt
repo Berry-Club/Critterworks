@@ -12,10 +12,12 @@ import dev.aaronhowser.mods.critterworks.registry.ModItems
 import net.minecraft.ChatFormatting
 import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.TooltipFlag
+import net.minecraft.world.level.Level
 import top.theillusivec4.curios.api.CuriosApi
 import top.theillusivec4.curios.api.SlotContext
 import top.theillusivec4.curios.api.type.capability.ICurioItem
@@ -56,6 +58,21 @@ class SuspendingSquidItem(properties: Properties) : Item(properties), ICurioItem
 		if (shouldDrain) {
 			discharge(stack, stats)
 		}
+	}
+
+	override fun inventoryTick(
+		stack: ItemStack,
+		level: Level,
+		entity: Entity,
+		slotId: Int,
+		isSelected: Boolean
+	) {
+		val stats = stack.get(ModDataComponents.SQUID_STATS)
+		if (stats != null) {
+			charge(stack, stats)
+		}
+
+		super.inventoryTick(stack, level, entity, slotId, isSelected)
 	}
 
 	override fun appendHoverText(
