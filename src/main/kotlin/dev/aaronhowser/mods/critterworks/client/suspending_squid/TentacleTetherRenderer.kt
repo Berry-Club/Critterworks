@@ -1,4 +1,4 @@
-package dev.aaronhowser.mods.critterworks.client.tentacle_tether
+package dev.aaronhowser.mods.critterworks.client.suspending_squid
 
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.blaze3d.vertex.VertexConsumer
