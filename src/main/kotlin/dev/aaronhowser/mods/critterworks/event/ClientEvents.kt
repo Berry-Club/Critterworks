@@ -18,6 +18,7 @@ import dev.aaronhowser.mods.critterworks.client.entity.snail_shield.SnailShieldR
 import dev.aaronhowser.mods.critterworks.client.entity.sproutsnail.SproutsnailRenderer
 import dev.aaronhowser.mods.critterworks.client.item.critter_cage.CritterCageItemRenderer
 import dev.aaronhowser.mods.critterworks.client.item.tardigrade.TardigradeItemDecorator
+import dev.aaronhowser.mods.critterworks.client.suspending_squid.ScaffoldingSquidGuiRenderer
 import dev.aaronhowser.mods.critterworks.client.web.ClientWebLineInteractionHandler
 import dev.aaronhowser.mods.critterworks.client.web.ClientWebState
 import dev.aaronhowser.mods.critterworks.control.ModKeyMappings
@@ -42,6 +43,7 @@ import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.fml.common.EventBusSubscriber
 import net.neoforged.neoforge.client.event.*
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers
 
 @EventBusSubscriber(
 	modid = Critterworks.MOD_ID,
@@ -184,6 +186,15 @@ object ClientEvents {
 		if (ModKeyMappings.TENTACLE_TETHER.consumeClick()) {
 			ClientTentacleTetherHandler.handleKeyPressed()
 		}
+	}
+
+	@SubscribeEvent
+	fun registerGuiLayers(event: RegisterGuiLayersEvent) {
+		event.registerAbove(
+			VanillaGuiLayers.CROSSHAIR,
+			ScaffoldingSquidGuiRenderer.LAYER_NAME,
+			ScaffoldingSquidGuiRenderer::render
+		)
 	}
 
 }
