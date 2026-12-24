@@ -48,13 +48,13 @@ class SuspendingSquidItem(properties: Properties) : Item(properties), ICurioItem
 			&& (!player.abilities.flying || tethers == null || !tethers.contains(player))
 
 		if (shouldRecharge) {
-			stack.squidStamina = (stack.squidStamina + 1).coerceAtMost(maxStamina)
+			charge(stack, stats)
 			return
 		}
 
 		val shouldDrain = player.abilities.flying && tethers?.contains(player).isTrue()
 		if (shouldDrain) {
-			stack.squidStamina = (stack.squidStamina - stats.staminaDrain).coerceAtLeast(0.0)
+			discharge(stack, stats)
 		}
 	}
 
@@ -101,7 +101,6 @@ class SuspendingSquidItem(properties: Properties) : Item(properties), ICurioItem
 				set(ModDataComponents.SQUID_STAMINA, value)
 			}
 
-		@JvmStatic
 		fun getWornSquid(player: Player): ItemStack {
 			val inventory = CuriosApi.getCuriosInventory(player)
 				.getOrNull() ?: return ItemStack.EMPTY
@@ -112,9 +111,16 @@ class SuspendingSquidItem(properties: Properties) : Item(properties), ICurioItem
 				?: ItemStack.EMPTY
 		}
 
-		@JvmStatic
 		fun getSquidStats(player: Player): SquidStats? {
 			return getWornSquid(player).get(ModDataComponents.SQUID_STATS)
+		}
+
+		private fun charge(stack: ItemStack, stats: SquidStats) {
+			stack.squidStamina = (stack.squidStamina + 1).coerceAtMost(stats.maxStamina)
+		}
+
+		private fun discharge(stack: ItemStack, stats: SquidStats) {
+			stack.squidStamina = (stack.squidStamina - stats.staminaDrain).coerceAtLeast(0.0)
 		}
 	}
 
