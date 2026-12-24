@@ -133,11 +133,13 @@ class SuspendingSquidItem(properties: Properties) : Item(properties), ICurioItem
 		}
 
 		private fun charge(stack: ItemStack, stats: SquidStats) {
-			stack.squidStamina = (stack.squidStamina + 1).coerceAtMost(stats.maxStamina)
+			val new = stack.squidStamina + 1
+			stack.squidStamina = new.coerceAtMost(stats.maxStamina)
 		}
 
 		private fun discharge(stack: ItemStack, stats: SquidStats) {
-			stack.squidStamina = (stack.squidStamina - stats.staminaDrain).coerceAtLeast(0.0)
+			val new = stack.squidStamina - stats.staminaDrain
+			stack.squidStamina = new.coerceAtLeast(0.0)
 		}
 	}
 
