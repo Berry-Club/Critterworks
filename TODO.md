@@ -129,6 +129,7 @@
 	- Like x-ray that shows caves
 - Grasshopper mount
 	- Only move from charged jumps like Jump King
+- Pets that don't help in combat should be immune to damage ngl
 
 # Tool/Weapon critters
 
