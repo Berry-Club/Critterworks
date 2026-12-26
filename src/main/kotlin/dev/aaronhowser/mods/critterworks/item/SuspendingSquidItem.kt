@@ -1,11 +1,11 @@
 package dev.aaronhowser.mods.critterworks.item
 
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isItem
-import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isTrue
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.toComponent
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.toGrayComponent
 import dev.aaronhowser.mods.critterworks.datagen.language.ModMenuLang
 import dev.aaronhowser.mods.critterworks.handler.grappling_octopus.SquidStats
+import dev.aaronhowser.mods.critterworks.handler.grappling_octopus.TentacleTethers.Companion.TETHER_FLIGHT_MOD
 import dev.aaronhowser.mods.critterworks.handler.grappling_octopus.TentacleTethers.Companion.tetherTentacles
 import dev.aaronhowser.mods.critterworks.registry.ModDataComponents
 import dev.aaronhowser.mods.critterworks.registry.ModItems
@@ -18,6 +18,7 @@ import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.TooltipFlag
 import net.minecraft.world.level.Level
+import net.neoforged.neoforge.common.NeoForgeMod
 import top.theillusivec4.curios.api.CuriosApi
 import top.theillusivec4.curios.api.SlotContext
 import top.theillusivec4.curios.api.type.capability.ICurioItem
@@ -43,20 +44,14 @@ class SuspendingSquidItem(properties: Properties) : Item(properties), ICurioItem
 	override fun curioTick(slotContext: SlotContext, stack: ItemStack) {
 		val player = slotContext.entity as? ServerPlayer ?: return
 		val stats = stack.get(ModDataComponents.SQUID_STATS) ?: return
-		val maxStamina = stats.maxStamina
 
-		val tethers = player.tetherTentacles
-		val shouldRecharge = stack.squidStamina < maxStamina
-			&& (!player.abilities.flying || tethers == null || !tethers.contains(player))
-
-		if (shouldRecharge) {
+		if (player.abilities.flying) {
+			val flightAttribute = player.getAttribute(NeoForgeMod.CREATIVE_FLIGHT) ?: return
+			if (flightAttribute.hasModifier(TETHER_FLIGHT_MOD)) {
+				discharge(stack, stats)
+			}
+		} else if (stack.squidStamina < stats.maxStamina) {
 			charge(stack, stats)
-			return
-		}
-
-		val shouldDrain = player.abilities.flying && tethers?.contains(player).isTrue()
-		if (shouldDrain) {
-			discharge(stack, stats)
 		}
 	}
 
@@ -68,7 +63,8 @@ class SuspendingSquidItem(properties: Properties) : Item(properties), ICurioItem
 		isSelected: Boolean
 	) {
 		val stats = stack.get(ModDataComponents.SQUID_STATS)
-		if (stats != null) {
+		val isWorn = entity is Player && getWornSquid(entity) === stack
+		if (!level.isClientSide && stats != null && !isWorn) {
 			charge(stack, stats)
 		}
 
