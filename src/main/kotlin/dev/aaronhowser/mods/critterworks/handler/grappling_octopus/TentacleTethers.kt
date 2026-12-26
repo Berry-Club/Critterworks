@@ -320,7 +320,7 @@ data class TentacleTethers(
 			val tethers = player.tetherTentacles
 
 			if (tethers == null) {
-				player.getAttribute(NeoForgeMod.CREATIVE_FLIGHT)?.removeModifier(TETHER_FLIGHT_MOD)
+				setFlight(player, mayFly = false)
 			} else {
 				tethers.tick(player)
 			}
@@ -337,7 +337,24 @@ data class TentacleTethers(
 				.subtract(forward.scale(backOffset * player.scale))
 		}
 
-		private fun setFlight(player: Player, mayFly: Boolean) {
+		// WHY DOESN'T IT USE THE ATTRIBUTE FOR PLAYERS
+		@JvmStatic
+		fun getTetherFlightSpeed(
+			player: Player,
+			original: Float
+		): Float {
+			val flightAttribute = player.getAttribute(NeoForgeMod.CREATIVE_FLIGHT) ?: return original
+			if (!flightAttribute.hasModifier(TETHER_FLIGHT_MOD)) return original
+
+			val stats = SuspendingSquidItem.getSquidStats(player) ?: return original
+			val multiplier = 1f + stats.flightSpeedMod.toFloat()
+			return original * multiplier
+		}
+
+		private fun setFlight(
+			player: Player,
+			mayFly: Boolean
+		) {
 			val flightAttribute = player.getAttribute(NeoForgeMod.CREATIVE_FLIGHT) ?: return
 
 			if (!mayFly) {

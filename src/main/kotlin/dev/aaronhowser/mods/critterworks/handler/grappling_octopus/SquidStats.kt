@@ -19,7 +19,7 @@ data class SquidStats(
 		val DEFAULT = SquidStats(
 			maxArms = 8,
 			maxArmLength = 16.0,
-			flightSpeedMod = 1.0,
+			flightSpeedMod = -0.6,
 			maxStamina = 600.0,
 			staminaDrain = 1.0
 		)
