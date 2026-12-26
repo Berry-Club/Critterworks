@@ -71,6 +71,19 @@ class SuspendingSquidItem(properties: Properties) : Item(properties), ICurioItem
 		super.inventoryTick(stack, level, entity, slotId, isSelected)
 	}
 
+	override fun shouldCauseReequipAnimation(
+		oldStack: ItemStack,
+		newStack: ItemStack,
+		slotChanged: Boolean
+	): Boolean {
+		if (slotChanged || oldStack.item != newStack.item) return true
+		if (ItemStack.matches(oldStack, newStack)) return false
+
+		val previousStack = oldStack.copy()
+		previousStack.set(ModDataComponents.SQUID_STAMINA, newStack.get(ModDataComponents.SQUID_STAMINA))
+		return !ItemStack.matches(previousStack, newStack)
+	}
+
 	override fun appendHoverText(
 		stack: ItemStack,
 		context: TooltipContext,
