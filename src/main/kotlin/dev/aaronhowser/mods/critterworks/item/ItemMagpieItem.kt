@@ -20,11 +20,11 @@ class ItemMagpieItem(properties: Properties) : Item(properties), ICurioItem {
 		val existingEntityUuid = stack.get(ModDataComponents.MOB_UUID)
 		if (existingEntityUuid != null) {
 			val entity = level.getEntity(existingEntityUuid)
-			if (entity !is ItemMagpieFakeEntity) {
+			if (entity is ItemMagpieFakeEntity) {
+				return
+			} else {
 				stack.remove(ModDataComponents.MOB_UUID)
 			}
-
-			return
 		}
 
 		val filter = stack.getOrDefault(ModDataComponents.ITEM_FILTER, ItemFilterComponent.ALWAYS_PASS)
