@@ -102,7 +102,6 @@ class SuspendingSquidItem(properties: Properties) : Item(properties), ICurioItem
 		tooltipComponents += ModMenuLang.SQUID_MAX_DURATION.toGrayComponent(duration)
 
 		if (tooltipFlag.hasShiftDown()) {
-
 			val length = "%.2f".format(stats.maxArmLength)
 			val speed = "%.2f".format(stats.flightSpeedMod)
 			val maxStamina = "%.2f".format(stats.maxStamina)
