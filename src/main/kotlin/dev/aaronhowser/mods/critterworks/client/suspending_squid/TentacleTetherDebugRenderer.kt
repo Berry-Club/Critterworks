@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.blaze3d.vertex.VertexConsumer
 import dev.aaronhowser.mods.critterworks.config.ClientConfig
 import dev.aaronhowser.mods.critterworks.handler.grappling_octopus.HullPlane
+import dev.aaronhowser.mods.critterworks.handler.grappling_octopus.TentacleTethers
 import dev.aaronhowser.mods.critterworks.handler.grappling_octopus.TentacleTethers.Companion.tetherTentacles
 import net.minecraft.client.renderer.MultiBufferSource
 import net.minecraft.client.renderer.RenderType
@@ -12,10 +13,23 @@ import net.minecraft.world.entity.player.Player
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent
 import java.awt.Color
+import java.util.WeakHashMap
 import kotlin.math.abs
 import kotlin.random.Random
 
 object TentacleTetherDebugRenderer {
+
+	private val meshes = WeakHashMap<TentacleTethers, TetherDebugMesh>()
+
+	private fun getMesh(tethers: TentacleTethers): TetherDebugMesh {
+		val prism = tethers.getFlightPrism()
+		val cachedMesh = meshes[tethers]
+		if (cachedMesh != null && cachedMesh.prism === prism) return cachedMesh
+
+		val mesh = TetherDebugMesh(prism)
+		meshes[tethers] = mesh
+		return mesh
+	}
 
 	fun render(
 		event: RenderLevelStageEvent,
@@ -42,8 +56,14 @@ object TentacleTetherDebugRenderer {
 		val lineBuffer = bufferSource.getBuffer(lines)
 
 		for (player in players) {
-			val tethers = player.tetherTentacles ?: return
-			for ((start, end) in tethers.hullEdges) {
+			val tethers = player.tetherTentacles ?: continue
+			val edges = if (tethers.usesFlightPrism) {
+				getMesh(tethers).edges
+			} else {
+				tethers.hullEdges
+			}
+
+			for ((start, end) in edges) {
 				renderLine(lineBuffer, pose, cameraPosition, start, end, 0xFF00FFFF.toInt())
 			}
 		}
@@ -76,6 +96,17 @@ object TentacleTetherDebugRenderer {
 	) {
 		val tethers = player.tetherTentacles ?: return
 		val playerHash = player.uuid.hashCode()
+
+		if (tethers.usesFlightPrism) {
+			val mesh = getMesh(tethers)
+			val color = getPlaneColor(playerHash, tethers.hashCode())
+			for (face in mesh.faces) {
+				for (vertex in face) {
+					addPlaneVertex(buffer, pose, cameraPosition.vectorTo(vertex), color)
+				}
+			}
+			return
+		}
 
 		for (plane in tethers.hullPlanes) {
 			val color = getPlaneColor(playerHash, plane.hashCode())

@@ -86,11 +86,11 @@ class ClientConfig(
 			.define("renderWebLineDebugColors", false)
 
 		renderTentacleTetherPlanes = builder
-			.comment("Render translucent triangles between each group of three tentacle tethers per player.")
+			.comment("Render the translucent boundary of each player's tethered flight area.")
 			.define("renderTentacleTetherPlanes", false)
 
 		renderTentacleTetherHullOutline = builder
-			.comment("Render the outer edges of each player's tentacle tether convex hull.")
+			.comment("Render the outline of each player's tethered flight area.")
 			.define("renderTentacleTetherHullOutline", false)
 	}
 

@@ -5,6 +5,7 @@ import dev.aaronhowser.mods.aaron.misc.AaronExtensions.furtherThan
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isClientSide
 import dev.aaronhowser.mods.aaron.serialization.AaronExtraStreamCodecs
 import dev.aaronhowser.mods.critterworks.Critterworks
+import dev.aaronhowser.mods.critterworks.config.ServerConfig
 import dev.aaronhowser.mods.critterworks.item.SuspendingSquidItem
 import dev.aaronhowser.mods.critterworks.item.SuspendingSquidItem.Companion.squidStamina
 import dev.aaronhowser.mods.critterworks.registry.ModAttachmentTypes
@@ -25,12 +26,20 @@ data class TentacleTethers(
 	val points: List<Vec3>
 ) {
 
+	val usesFlightPrism: Boolean = points.size in 2..3
 	val hullPlanes: List<HullPlane> by lazy(::createPlanes)
 	val hullEdges: List<Pair<Vec3, Vec3>> by lazy(::createEdges)
+
+	private var flightPrism: TetherPrism? = null
 
 	fun contains(player: Player): Boolean = contains(getWaistPos(player, 1f))
 
 	fun contains(point: Vec3): Boolean {
+		if (usesFlightPrism) {
+			val closestPoint = getFlightPrism().closestPoint(point)
+			return closestPoint.closerThan(point, Mth.EPSILON.toDouble())
+		}
+
 		if (points.size < 4 || hullPlanes.size < 4) return false
 
 		for (plane in hullPlanes) {
@@ -38,6 +47,23 @@ data class TentacleTethers(
 		}
 
 		return true
+	}
+
+	fun getFlightPrism(): TetherPrism {
+		val radius = ServerConfig.CONFIG.tetherFlightRadius.get()
+		val cachedPrism = flightPrism
+		if (cachedPrism != null && cachedPrism.radius == radius) return cachedPrism
+
+		val plane = hullPlanes.firstOrNull()
+		val prism = if (plane != null) {
+			TetherPrism.triangular(points, plane, radius)
+		} else {
+			val (start, end) = findPrismEndpoints()
+			TetherPrism.square(start, end, radius)
+		}
+
+		flightPrism = prism
+		return prism
 	}
 
 	fun tick(player: Player) {
@@ -51,18 +77,24 @@ data class TentacleTethers(
 		}
 
 		if (SuspendingSquidItem.getWornSquid(player).squidStamina <= 0.0) {
-			setFlight(player, mayFly = false)
+			setTetherFlightEnabled(player, enabled = false)
 			return
 		}
 
 		val waistPosition = getWaistPos(player, 1f)
+
 		val activeTethers = getActiveTethers(player, waistPosition, stats)
 		if (activeTethers !== this) {
 			player.tetherTentacles = activeTethers
 		}
 
-		if (activeTethers == null) {
-			setFlight(player, mayFly = false)
+		if (activeTethers == null || hasIndependentFlight(player)) {
+			setTetherFlightEnabled(player, enabled = false)
+			return
+		}
+
+		if (activeTethers.usesFlightPrism) {
+			activeTethers.constrainFlightToTethers(player, waistPosition)
 			return
 		}
 
@@ -73,7 +105,24 @@ data class TentacleTethers(
 			isInBounds = activeTethers.contains(getWaistPos(player, 1f))
 		}
 
-		setFlight(player, isInBounds)
+		setTetherFlightEnabled(player, isInBounds)
+	}
+
+	private fun findPrismEndpoints(): Pair<Vec3, Vec3> {
+		if (points.size == 2) return Pair(points[0], points[1])
+
+		var start = points.first()
+		var end = points.last()
+		for (index in points.indices) {
+			val first = points[index]
+			val second = points[(index + 1) % points.size]
+			if (first.distanceToSqr(second) > start.distanceToSqr(end)) {
+				start = first
+				end = second
+			}
+		}
+
+		return Pair(start, end)
 	}
 
 	//TODO: What if it also slightly pulled you towards far ones? Not enough to actually stop you from moving or anything,
@@ -92,6 +141,39 @@ data class TentacleTethers(
 		if (activePoints.size == points.size) return this
 
 		return copy(points = activePoints)
+	}
+
+	private fun constrainFlightToTethers(player: Player, waistPosition: Vec3) {
+		val closestPoint = getFlightPrism().closestPoint(waistPosition)
+		val offset = closestPoint.vectorTo(waistPosition)
+		val distance = offset.length()
+
+		if (!player.abilities.flying) {
+			val withinSnappingDistance = distance <= ServerConfig.CONFIG.tetherFlightSnapDistance.get() + Mth.EPSILON
+			setTetherFlightEnabled(player, withinSnappingDistance)
+			return
+		}
+
+		if (distance <= Mth.EPSILON) {
+			setTetherFlightEnabled(player, enabled = true)
+			return
+		}
+
+		if (distance > MAX_CORRECTION_DISTANCE) {
+			setTetherFlightEnabled(player, enabled = false)
+			return
+		}
+
+		val outward = offset.scale(1.0 / distance)
+		val movement = player.deltaMovement
+		val outwardSpeed = movement.dot(outward)
+		player.move(MoverType.SELF, offset.reverse())
+
+		if (outwardSpeed > 0) {
+			player.deltaMovement = movement.subtract(outward.scale(outwardSpeed))
+		}
+
+		setTetherFlightEnabled(player, contains(player))
 	}
 
 	private fun keepInsideHull(player: Player, waistPosition: Vec3) {
@@ -122,7 +204,7 @@ data class TentacleTethers(
 		}
 
 		if (correctedWaistPosition == waistPosition
-			|| waistPosition.furtherThan(correctedWaistPosition, 2.0)
+			|| waistPosition.furtherThan(correctedWaistPosition, MAX_CORRECTION_DISTANCE)
 		) return
 
 		player.move(MoverType.SELF, waistPosition.vectorTo(correctedWaistPosition))
@@ -289,6 +371,8 @@ data class TentacleTethers(
 	}
 
 	companion object {
+		private const val MAX_CORRECTION_DISTANCE = 2.0
+
 		val CODEC: Codec<TentacleTethers> =
 			Vec3.CODEC
 				.listOf()
@@ -309,7 +393,7 @@ data class TentacleTethers(
 
 				if (value == null) {
 					removeData(ModAttachmentTypes.TETHER_TENTACLES)
-					setFlight(this, mayFly = false)
+					setTetherFlightEnabled(this, enabled = false)
 				} else {
 					setData(ModAttachmentTypes.TETHER_TENTACLES, value)
 				}
@@ -320,7 +404,7 @@ data class TentacleTethers(
 			val tethers = player.tetherTentacles
 
 			if (tethers == null) {
-				setFlight(player, mayFly = false)
+				setTetherFlightEnabled(player, enabled = false)
 			} else {
 				tethers.tick(player)
 			}
@@ -351,13 +435,27 @@ data class TentacleTethers(
 			return original * multiplier
 		}
 
-		private fun setFlight(
+		private fun hasIndependentFlight(player: Player): Boolean {
+			if (player.isCreative || player.isSpectator) return true
+
+			val flightAttribute = player.getAttribute(NeoForgeMod.CREATIVE_FLIGHT) ?: return false
+			if (flightAttribute.baseValue > 0.0) return true
+
+			for (modifier in flightAttribute.modifiers) {
+				if (modifier.id() == TETHER_FLIGHT_MOD) continue
+				if (modifier.operation() == AttributeModifier.Operation.ADD_VALUE && modifier.amount() > 0.0) return true
+			}
+
+			return false
+		}
+
+		private fun setTetherFlightEnabled(
 			player: Player,
-			mayFly: Boolean
+			enabled: Boolean
 		) {
 			val flightAttribute = player.getAttribute(NeoForgeMod.CREATIVE_FLIGHT) ?: return
 
-			if (!mayFly) {
+			if (!enabled) {
 				flightAttribute.removeModifier(TETHER_FLIGHT_MOD)
 				return
 			}

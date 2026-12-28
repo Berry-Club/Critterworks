@@ -41,6 +41,9 @@ class ServerConfig(
 	lateinit var sendHoppingSpiderNestTeleportMessage: ModConfigSpec.BooleanValue
 	lateinit var sendScoochstemVineTeleportMessage: ModConfigSpec.BooleanValue
 
+	lateinit var tetherFlightRadius: ModConfigSpec.DoubleValue
+	lateinit var tetherFlightSnapDistance: ModConfigSpec.DoubleValue
+
 	init {
 		general()
 
@@ -64,6 +67,10 @@ class ServerConfig(
 			platypusConfigs()
 		}
 
+		builder.section("suspending_squid") {
+			suspendingSquidConfigs()
+		}
+
 		builder.section("world_gen") {
 			worldGenConfigs()
 		}
@@ -71,6 +78,16 @@ class ServerConfig(
 		builder.section("debug") {
 			debugConfigs()
 		}
+	}
+
+	private fun suspendingSquidConfigs() {
+		tetherFlightRadius = builder
+			.comment("Half the width of a square tether corridor or half the thickness of a triangular flight area, in blocks.")
+			.defineInRange("tetherFlightRadius", 0.25, 0.01, 64.0)
+
+		tetherFlightSnapDistance = builder
+			.comment("How far outside the flight area in blocks you can start flying and be pulled into range.")
+			.defineInRange("tetherFlightSnapDistance", 0.5, 0.0, 2.0)
 	}
 
 	private fun platypusConfigs() {
