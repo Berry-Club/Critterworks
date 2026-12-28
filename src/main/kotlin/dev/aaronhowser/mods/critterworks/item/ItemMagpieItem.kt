@@ -36,6 +36,8 @@ class ItemMagpieItem(properties: Properties) : Item(properties), ICurioItem {
 			.minByOrNull { it.distanceToSqr(player.position()) }
 			?: return
 
+		val entity = ItemMagpieFakeEntity.spawn(player, filter, targetItem) ?: return
+		stack.set(ModDataComponents.MOB_UUID, entity.uuid)
 	}
 
 }

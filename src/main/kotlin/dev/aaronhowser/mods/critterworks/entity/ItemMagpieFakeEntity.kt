@@ -1,8 +1,10 @@
 package dev.aaronhowser.mods.critterworks.entity
 
 import dev.aaronhowser.mods.critterworks.item.component.ItemFilterComponent
+import dev.aaronhowser.mods.critterworks.registry.ModEntityTypes
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.syncher.SynchedEntityData
+import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.OwnableEntity
@@ -28,6 +30,25 @@ class ItemMagpieFakeEntity(
 	}
 
 	override fun addAdditionalSaveData(compound: CompoundTag) {
+	}
+
+	companion object {
+		fun spawn(
+			owner: ServerPlayer,
+			filter: ItemFilterComponent,
+			currentTarget: ItemEntity?,
+		): ItemMagpieFakeEntity? {
+			val level = owner.serverLevel()
+			val entity = ModEntityTypes.FAKE_ITEM_MAGPIE.get()
+				.create(level)
+				?: return null
+
+			entity.filter = filter
+			entity.ownerUuid = owner.uuid
+			entity.currentTarget = currentTarget
+
+			return entity
+		}
 	}
 
 }
