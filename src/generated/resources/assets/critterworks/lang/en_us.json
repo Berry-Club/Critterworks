@@ -124,6 +124,7 @@
   "effect.critterworks.dyed_yellow": "Dyed Yellow",
   "entity.critterworks.directional_arachnode": "Directional Arachnode",
   "entity.critterworks.evilsnail": "The Snail That Kills %s",
+  "entity.critterworks.fake_item_magpie": "\"Item Magpie\"",
   "entity.critterworks.filterfeeder": "Filterfeeder",
   "entity.critterworks.filterfeeder.fluid": "Fluid Filterfeeder",
   "entity.critterworks.filterfeeder.item": "Item Filterfeeder",

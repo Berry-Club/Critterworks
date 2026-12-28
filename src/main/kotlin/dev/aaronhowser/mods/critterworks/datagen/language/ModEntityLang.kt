@@ -11,20 +11,23 @@ object ModEntityLang {
 	const val PARRY_PLATYPUS_DEATH = "death.attack.parryPlatypus"
 
 	fun add(provider: ModLanguageProvider) {
-		provider.addEntityType(ModEntityTypes.DIRECTIONAL_ARACHNODE, "Directional Arachnode")
-		provider.addEntityType(ModEntityTypes.SCOOCHWORM, "Scoochworm")
-		provider.addEntityType(ModEntityTypes.SCOOCHWORM_PART, "Scoochworm Segment")
-		provider.addEntityType(ModEntityTypes.FILTERFEEDER, "Filterfeeder")
-		provider.addEntityType(ModEntityTypes.HOPPING_SPIDER, "Hopping Spider")
-		provider.addEntityType(ModEntityTypes.INVERTING_ARACHNODE, "Inverting Arachnode")
-		provider.addEntityType(ModEntityTypes.PUNCHPRAWN, "Punchprawn")
-		provider.addEntityType(ModEntityTypes.PARRY_PLATYPUS, "Parry Platypus")
-		provider.addEntityType(ModEntityTypes.SPROUTSNAIL, "Sproutsnail")
+		provider.apply {
+			addEntityType(ModEntityTypes.DIRECTIONAL_ARACHNODE, "Directional Arachnode")
+			addEntityType(ModEntityTypes.SCOOCHWORM, "Scoochworm")
+			addEntityType(ModEntityTypes.SCOOCHWORM_PART, "Scoochworm Segment")
+			addEntityType(ModEntityTypes.FILTERFEEDER, "Filterfeeder")
+			addEntityType(ModEntityTypes.HOPPING_SPIDER, "Hopping Spider")
+			addEntityType(ModEntityTypes.INVERTING_ARACHNODE, "Inverting Arachnode")
+			addEntityType(ModEntityTypes.PUNCHPRAWN, "Punchprawn")
+			addEntityType(ModEntityTypes.PARRY_PLATYPUS, "Parry Platypus")
+			addEntityType(ModEntityTypes.SPROUTSNAIL, "Sproutsnail")
+			addEntityType(ModEntityTypes.FAKE_ITEM_MAGPIE, "\"Item Magpie\"")
 
-		provider.add(ITEM_FILTERFEEDER, "Item Filterfeeder")
-		provider.add(FLUID_FILTERFEEDER, "Fluid Filterfeeder")
-		provider.add(EVIL_SNAIL, "The Snail That Kills %s")
-		provider.add(EVIL_SNAIL_DEATH, $$"%1$s was killed by the Snail That Kills %1$s")
-		provider.add(PARRY_PLATYPUS_DEATH, $$"%1$s had their attack reflected by %2$s")
+			add(ITEM_FILTERFEEDER, "Item Filterfeeder")
+			add(FLUID_FILTERFEEDER, "Fluid Filterfeeder")
+			add(EVIL_SNAIL, "The Snail That Kills %s")
+			add(EVIL_SNAIL_DEATH, $$"%1$s was killed by the Snail That Kills %1$s")
+			add(PARRY_PLATYPUS_DEATH, $$"%1$s had their attack reflected by %2$s")
+		}
 	}
 }

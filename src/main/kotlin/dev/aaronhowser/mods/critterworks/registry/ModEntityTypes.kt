@@ -80,6 +80,13 @@ object ModEntityTypes {
 				.sized(SproutsnailEntity.WIDTH, SproutsnailEntity.HEIGHT)
 		)
 
+	val FAKE_ITEM_MAGPIE =
+		register(
+			"fake_item_magpie",
+			EntityType.Builder.of(::ItemMagpieFakeEntity, MobCategory.MISC)
+				.noSummon()
+		)
+
 	private fun <T : Entity> register(
 		name: String,
 		builder: EntityType.Builder<T>
