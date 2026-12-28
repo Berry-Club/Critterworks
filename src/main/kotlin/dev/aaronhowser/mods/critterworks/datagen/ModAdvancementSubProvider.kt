@@ -340,15 +340,25 @@ class ModAdvancementSubProvider(
 			.hasAny(ModItems.INVERTING_ARACHNODE, ModItems.DIRECTIONAL_ARACHNODE)
 			.save(ModAdvancements.GET_ARACHNODE)
 
-		advancement()
+		val catchSquid = advancement()
 			.display(
 				ModItems.SUSPENDING_SQUID,
-				ModAdvancementLang.GET_SQUID_TITLE.toComponent(),
-				ModAdvancementLang.GET_SQUID_DESC.toComponent(),
+				ModAdvancementLang.CATCH_SQUID_TITLE.toComponent(),
+				ModAdvancementLang.CATCH_SQUID_DESC.toComponent(),
 			)
 			.parent(critterCatcher)
 			.has(ModItems.SUSPENDING_SQUID)
-			.save(ModAdvancements.GET_SQUID)
+			.save(ModAdvancements.CATCH_SQUID)
+
+		advancement()
+			.display(
+				ModItems.SUSPENDING_SQUID,
+				ModAdvancementLang.CATCH_SQUID_TITLE.toComponent(),
+				ModAdvancementLang.CATCH_SQUID_DESC.toComponent(),
+			)
+			.addCriterion("catch_squid", playerAction(ModAdvancements.BREED_SQUID))
+			.parent(catchSquid)
+			.save(ModAdvancements.BREED_SQUID)
 	}
 
 	private fun interactedWith(entityType: EntityType<*>): Criterion<PlayerInteractTrigger.TriggerInstance> {

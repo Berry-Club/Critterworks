@@ -14,14 +14,14 @@
   },
   "display": {
     "description": {
-      "translate": "advancement.critterworks.get_octopus.desc"
+      "translate": "advancement.critterworks.catch_squid.desc"
     },
     "icon": {
       "count": 1,
       "id": "critterworks:suspending_squid"
     },
     "title": {
-      "translate": "advancement.critterworks.get_octopus.title"
+      "translate": "advancement.critterworks.catch_squid.title"
     }
   },
   "requirements": [

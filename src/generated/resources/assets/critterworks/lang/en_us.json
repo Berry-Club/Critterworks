@@ -1,9 +1,11 @@
 {
+  "advancement.critterworks.breed_squid.desc": "Breed Suspending Squid to get one with better stats.",
+  "advancement.critterworks.breed_squid.title": "Stick Swinger",
+  "advancement.critterworks.catch_squid.desc": "Get a Suspending Squid. This name was funnier when it was an octopus.",
+  "advancement.critterworks.catch_squid.title": "Octopus Traveler",
   "advancement.critterworks.find_spider.desc": "Find a Hopping Spider Nest underground",
   "advancement.critterworks.get_arachnode.desc": "Arachnodes perform logic on Webstone Lines",
   "advancement.critterworks.get_arachnode.title": "Turing Tarantula",
-  "advancement.critterworks.get_octopus.desc": "Get a Suspending Squid. This name made more sense in development.",
-  "advancement.critterworks.get_octopus.title": "Octopus Traveler",
   "advancement.critterworks.get_web_weaver.desc": "The Web Weaver makes Webstone Lines",
   "advancement.critterworks.get_web_weaver.title": "Web Developer",
   "advancements.critterworks.apply_tardigade.desc": "Find a Tardigrade and craft it with an item",

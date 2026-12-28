@@ -1,0 +1,29 @@
+{
+  "parent": "critterworks:guide/catch_squid",
+  "criteria": {
+    "catch_squid": {
+      "conditions": {
+        "action": "critterworks:guide/breed_squid"
+      },
+      "trigger": "aaron:player_action"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.critterworks.catch_squid.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "critterworks:suspending_squid"
+    },
+    "title": {
+      "translate": "advancement.critterworks.catch_squid.title"
+    }
+  },
+  "requirements": [
+    [
+      "catch_squid"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

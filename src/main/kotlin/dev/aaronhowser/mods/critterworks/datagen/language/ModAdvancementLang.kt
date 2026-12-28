@@ -58,8 +58,10 @@ object ModAdvancementLang {
 	const val GET_ARACHNODE_TITLE = "advancement.critterworks.get_arachnode.title"
 	const val GET_ARACHNODE_DESC = "advancement.critterworks.get_arachnode.desc"
 
-	const val GET_SQUID_TITLE = "advancement.critterworks.get_octopus.title"
-	const val GET_SQUID_DESC = "advancement.critterworks.get_octopus.desc"
+	const val CATCH_SQUID_TITLE = "advancement.critterworks.catch_squid.title"
+	const val CATCH_SQUID_DESC = "advancement.critterworks.catch_squid.desc"
+	const val BREED_SQUID_TITLE = "advancement.critterworks.breed_squid.title"
+	const val BREED_SQUID_DESC = "advancement.critterworks.breed_squid.desc"
 
 	fun add(provider: ModLanguageProvider) {
 		provider.apply {
@@ -111,8 +113,10 @@ object ModAdvancementLang {
 			add(GET_WEB_WEAVER_DESC, "The Web Weaver makes Webstone Lines")
 			add(GET_ARACHNODE_TITLE, "Turing Tarantula")
 			add(GET_ARACHNODE_DESC, "Arachnodes perform logic on Webstone Lines")
-			add(GET_SQUID_TITLE, "Octopus Traveler")
-			add(GET_SQUID_DESC, "Get a Suspending Squid. This name made more sense in development.")
+			add(CATCH_SQUID_TITLE, "Octopus Traveler")
+			add(CATCH_SQUID_DESC, "Get a Suspending Squid. This name was funnier when it was an octopus.")
+			add(BREED_SQUID_TITLE, "Stick Swinger")
+			add(BREED_SQUID_DESC, "Breed Suspending Squid to get one with better stats.")
 		}
 	}
 }

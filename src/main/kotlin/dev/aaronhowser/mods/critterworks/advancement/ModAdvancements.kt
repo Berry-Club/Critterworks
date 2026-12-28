@@ -39,7 +39,8 @@ object ModAdvancements {
 	val GET_WEB_WEAVER = guide("get_web_weaver")
 	val GET_ARACHNODE = guide("get_arachnode")
 
-	val GET_SQUID = guide("get_squid")
+	val CATCH_SQUID = guide("catch_squid")
+	val BREED_SQUID = guide("breed_squid")
 
 	fun trigger(player: Player, action: ResourceLocation) {
 		if (player !is ServerPlayer) return
