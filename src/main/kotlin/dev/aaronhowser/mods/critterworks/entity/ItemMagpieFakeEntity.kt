@@ -30,14 +30,9 @@ class ItemMagpieFakeEntity(
 		return source.isDamageSource(DamageTypeTags.BYPASSES_INVULNERABILITY)
 	}
 
-	override fun defineSynchedData(builder: SynchedEntityData.Builder) {
-	}
-
-	override fun readAdditionalSaveData(compound: CompoundTag) {
-	}
-
-	override fun addAdditionalSaveData(compound: CompoundTag) {
-	}
+	override fun defineSynchedData(builder: SynchedEntityData.Builder) {}
+	override fun readAdditionalSaveData(compound: CompoundTag) {}
+	override fun addAdditionalSaveData(compound: CompoundTag) {}
 
 	companion object {
 		fun spawn(
