@@ -3,7 +3,6 @@ package dev.aaronhowser.mods.critterworks.entity
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.getDefaultInstance
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.oneIn
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.random
-import dev.aaronhowser.mods.aaron.registry.actual.AaronAttributes
 import dev.aaronhowser.mods.critterworks.entity.control.HoppingSpiderMoveControl
 import dev.aaronhowser.mods.critterworks.entity.goal.HoppingSpiderInspectItemGoal
 import dev.aaronhowser.mods.critterworks.entity.goal.HoppingSpiderWanderGoal
@@ -181,7 +180,6 @@ class HoppingSpiderEntity(
 			return createMobAttributes()
 				.add(Attributes.MAX_HEALTH, MAX_HEALTH.toDouble())
 				.add(Attributes.MOVEMENT_SPEED, 0.25)
-				.add(AaronAttributes.HORIZONTAL_AIR_DRAG, 1.0)
 				.build()
 		}
 	}
