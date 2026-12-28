@@ -140,6 +140,7 @@ object ModMenuLang {
 		add(GPS_TOOLTIP, "Makes a Scoochworm load its chunks")
 		add(GPS_INSTALLED_TOOLTIP, "%s/%s installed")
 		addCurioSlot(ModCurioProvider.BACK_CRITTER, "Back Critter", "When carried on back:")
+		addCurioSlot(ModCurioProvider.SHOULDER_CRITTER, "Shoulder Critter", "When carried on shoulder:")
 		add(SQUID_ARMS, "Arms: %d")
 		add(SQUID_ARM_LENGTH, "Length: %s")
 		add(SQUID_SPEED, "Speed: %s")

@@ -1,3 +1,4 @@
-// 1.21.1	2026-12-28T03:32:24.0667459	Curios for critterworks
-c5e643ab544c32f2d4ce3056e28153c21500e3e4 data/critterworks/curios/entities/player.json
+// 1.21.1	2026-12-28T04:07:20.4260673	Curios for critterworks
+985557b4d912115c64c1f160db601e7f780abe5e data/critterworks/curios/entities/player.json
 4987097d38cd59538e0a243280b1668c5f4ff3b3 data/critterworks/curios/slots/back_critter.json
+abbe199f679f2c2b006965e8405241cba28e794f data/critterworks/curios/slots/shooter_critter.json

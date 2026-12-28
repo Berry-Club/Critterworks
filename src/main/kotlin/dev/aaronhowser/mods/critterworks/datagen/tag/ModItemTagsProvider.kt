@@ -219,6 +219,9 @@ class ModItemTagsProvider(
 		curioSlotTag(ModCurioProvider.BACK_CRITTER)
 			.add(ModItems.SUSPENDING_SQUID)
 
+		curioSlotTag(ModCurioProvider.SHOULDER_CRITTER)
+			.add(ModItems.ITEM_MAGPIE)
+
 		tag(TARDIGRADE_BLACKLIST)
 			.add(ModItems.TARDIGRADE)
 

@@ -17,14 +17,21 @@ class ModCurioProvider(
 	override fun generate(registries: HolderLookup.Provider, fileHelper: ExistingFileHelper) {
 		createSlot(BACK_CRITTER)
 			.size(1)
-			.icon(ResourceLocation.fromNamespaceAndPath("curios", "slot/empty_back_slot"))
+			.icon(curioRl("slot/empty_back_slot"))
+
+		createSlot(SHOULDER_CRITTER)
+			.size(2)
+			.icon(curioRl("slot/empty_head_slot"))
 
 		createEntities("player")
 			.addPlayer()
-			.addSlots(BACK_CRITTER)
+			.addSlots(BACK_CRITTER, SHOULDER_CRITTER)
 	}
 
 	companion object {
 		const val BACK_CRITTER = "back_critter"
+		const val SHOULDER_CRITTER = "shooter_critter"
+
+		private fun curioRl(path: String) = ResourceLocation.fromNamespaceAndPath("curios", path)
 	}
 }
