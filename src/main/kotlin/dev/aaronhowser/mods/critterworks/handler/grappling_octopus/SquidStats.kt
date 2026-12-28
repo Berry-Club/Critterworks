@@ -17,10 +17,10 @@ data class SquidStats(
 
 	companion object {
 		val DEFAULT = SquidStats(
-			maxArms = 8,
+			maxArms = 2,
 			maxArmLength = 16.0,
 			flightSpeedMod = -0.6,
-			maxStamina = 600.0,
+			maxStamina = 300.0,
 			staminaDrain = 1.0
 		)
 
