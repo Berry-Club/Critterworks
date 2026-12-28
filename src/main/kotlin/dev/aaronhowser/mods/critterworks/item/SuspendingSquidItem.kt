@@ -90,16 +90,23 @@ class SuspendingSquidItem(properties: Properties) : Item(properties), ICurioItem
 		tooltipComponents: MutableList<Component>,
 		tooltipFlag: TooltipFlag
 	) {
-		val currentStamina = "%.2f".format(stack.squidStamina)
-		tooltipComponents += ModMenuLang.SQUID_CURRENT_STAMINA.toGrayComponent(currentStamina)
+		val stats = stack.getOrDefault(ModDataComponents.SQUID_STATS, SquidStats.DEFAULT)
+		val drainPerSecond = stats.staminaDrain * 20
+
+		val duration = if (drainPerSecond > 0) {
+			"%.2f".format(stats.maxStamina / drainPerSecond)
+		} else {
+			"∞"
+		}
+
+		tooltipComponents += ModMenuLang.SQUID_MAX_DURATION.toGrayComponent(duration)
 
 		if (tooltipFlag.hasShiftDown()) {
-			val stats = stack.getOrDefault(ModDataComponents.SQUID_STATS, SquidStats.DEFAULT)
 
 			val length = "%.2f".format(stats.maxArmLength)
 			val speed = "%.2f".format(stats.flightSpeedMod)
 			val maxStamina = "%.2f".format(stats.maxStamina)
-			val drain = "%.2f".format(stats.staminaDrain * 20) // Drain is per tick, tooltip is per second
+			val drain = "%.2f".format(drainPerSecond)
 
 			tooltipComponents += ModMenuLang.SQUID_ARMS.toGrayComponent(stats.maxArms)
 			tooltipComponents += ModMenuLang.SQUID_ARM_LENGTH.toGrayComponent(length)
