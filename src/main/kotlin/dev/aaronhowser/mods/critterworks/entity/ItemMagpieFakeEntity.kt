@@ -15,14 +15,18 @@ import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.OwnableEntity
 import net.minecraft.world.entity.item.ItemEntity
-import net.minecraft.world.entity.player.Player
+import net.minecraft.world.entity.projectile.ItemSupplier
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.Items
 import net.minecraft.world.level.Level
+import net.minecraft.world.phys.AABB
+import net.minecraft.world.phys.Vec3
 import java.util.*
 
 class ItemMagpieFakeEntity(
 	entityType: EntityType<*>,
 	level: Level
-) : Entity(entityType, level), OwnableEntity {
+) : Entity(entityType, level), OwnableEntity, ItemSupplier {
 
 	val inventory = SimpleContainer(2)
 
@@ -33,12 +37,49 @@ class ItemMagpieFakeEntity(
 	override fun tick() {
 		super.tick()
 
-		val owner = owner
-		if (owner !is Player) {
+		if (level().isClientSide) return
+
+		val player = owner as? ServerPlayer
+		if (player == null || !player.isAlive) {
 			discard()
 			return
 		}
+
+		val target = currentTarget
+		if (target == null) {
+			if (flyTowards(player.position())) discard()
+			return
+		}
+
+		if (canCollect(player, target, filter, inventory)) {
+			if (!flyTowards(target.position())) return
+
+			val remainder = inventory.addItem(target.item)
+			if (remainder.isEmpty) {
+				target.discard()
+			} else {
+				target.item = remainder
+			}
+		}
+
+		currentTarget = findTarget(player, filter, inventory, position())
+		if (currentTarget == null && inventory.isEmpty) discard()
 	}
+
+	private fun flyTowards(destination: Vec3): Boolean {
+		val offset = destination.subtract(position())
+		if (offset.lengthSqr() <= FLIGHT_SPEED * FLIGHT_SPEED) {
+			setPos(destination)
+			return true
+		}
+
+		val movement = offset.normalize()
+			.scale(FLIGHT_SPEED)
+		setPos(position().add(movement))
+		return false
+	}
+
+	override fun getItem(): ItemStack = Items.FEATHER.defaultInstance
 
 	override fun getOwnerUUID(): UUID? = ownerUuid
 
@@ -49,10 +90,13 @@ class ItemMagpieFakeEntity(
 	override fun defineSynchedData(builder: SynchedEntityData.Builder) {}
 
 	override fun readAdditionalSaveData(compound: CompoundTag) {
+		if (compound.hasUUID("Owner")) ownerUuid = compound.getUUID("Owner")
 		ContainerHelper.loadAllItems(compound, inventory.items, registryAccess())
 	}
 
 	override fun addAdditionalSaveData(compound: CompoundTag) {
+		val ownerId = ownerUuid
+		if (ownerId != null) compound.putUUID("Owner", ownerId)
 		ContainerHelper.saveAllItems(compound, inventory.items, registryAccess())
 	}
 
@@ -66,11 +110,20 @@ class ItemMagpieFakeEntity(
 	}
 
 	companion object {
+		private const val FLIGHT_SPEED = 0.6
+		private const val SEARCH_DIAMETER = 20.0
+
 		fun spawn(
 			owner: ServerPlayer,
 			filter: ItemFilterComponent,
-			currentTarget: ItemEntity?,
 		): ItemMagpieFakeEntity? {
+			val firstTarget = findTarget(
+				owner,
+				filter,
+				null,
+				owner.position()
+			) ?: return null
+
 			val level = owner.serverLevel()
 			val entity = ModEntityTypes.FAKE_ITEM_MAGPIE.get()
 				.create(level)
@@ -78,9 +131,51 @@ class ItemMagpieFakeEntity(
 
 			entity.filter = filter
 			entity.ownerUuid = owner.uuid
-			entity.currentTarget = currentTarget
+			entity.currentTarget = firstTarget
+
+			entity.setPos(owner.eyePosition)
+			if (!level.addFreshEntity(entity)) return null
 
 			return entity
+		}
+
+		private fun findTarget(
+			player: ServerPlayer,
+			filter: ItemFilterComponent,
+			magpieInventory: SimpleContainer?,
+			origin: Vec3
+		): ItemEntity? {
+			val aabb = AABB.ofSize(
+				player.position(),
+				SEARCH_DIAMETER, SEARCH_DIAMETER, SEARCH_DIAMETER
+			)
+
+			return player.serverLevel()
+				.getEntitiesOfClass(ItemEntity::class.java, aabb) {
+					canCollect(player, it, filter, magpieInventory)
+				}
+				.minByOrNull { it.distanceToSqr(origin) }
+		}
+
+		private fun canCollect(
+			player: ServerPlayer,
+			itemEntity: ItemEntity,
+			filter: ItemFilterComponent,
+			magpieInventory: SimpleContainer?
+		): Boolean {
+			if (!itemEntity.isAlive || itemEntity.hasPickUpDelay()) return false
+
+			val target = itemEntity.target
+			if (target != null && target != player.uuid) return false
+
+			val isTouchingAlready = player.boundingBox
+				.inflate(1.0, 0.5, 1.0)
+				.intersects(itemEntity.boundingBox)
+			if (isTouchingAlready) return false
+
+			if (magpieInventory != null && !magpieInventory.canAddItem(itemEntity.item)) return false
+
+			return filter.test(itemEntity.item)
 		}
 	}
 

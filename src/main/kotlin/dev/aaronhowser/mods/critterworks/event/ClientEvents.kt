@@ -34,6 +34,7 @@ import dev.aaronhowser.mods.critterworks.registry.ModEntityTypes
 import dev.aaronhowser.mods.critterworks.registry.ModItems
 import dev.aaronhowser.mods.critterworks.registry.ModParticleTypes
 import net.minecraft.client.Minecraft
+import net.minecraft.client.renderer.entity.ThrownItemRenderer
 import net.minecraft.client.renderer.entity.player.PlayerRenderer
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.util.Mth
@@ -136,6 +137,7 @@ object ClientEvents {
 		event.registerBlockEntityRenderer(ModBlockEntityTypes.SPARKBUG_BUSH.get(), ::SparkbugBushBlockRenderer)
 
 		event.registerEntityRenderer(ModEntityTypes.DIRECTIONAL_ARACHNODE.get(), ::DirectionalArachnodeRenderer)
+		event.registerEntityRenderer(ModEntityTypes.FAKE_ITEM_MAGPIE.get(), ::ThrownItemRenderer)
 		event.registerEntityRenderer(ModEntityTypes.FILTERFEEDER.get(), ::FilterfeederRenderer)
 		event.registerEntityRenderer(ModEntityTypes.HOPPING_SPIDER.get(), ::HoppingSpiderRenderer)
 		event.registerEntityRenderer(ModEntityTypes.INVERTING_ARACHNODE.get(), ::InvertingArachnodeRenderer)
