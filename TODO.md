@@ -136,6 +136,7 @@
 - Pistol Shrimp?
 	- Could be a weapon or something
 	- Maybe it's much more powerful under water, or it adds range or something
+	- "Shrimple As That" advancement
 - Mantis blades??
 	- Basically a sword? Anything else?
 - Bombardier Beetle
