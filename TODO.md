@@ -111,6 +111,11 @@
 - Flee market???
 	- Trades Critterworks stuff
 	- Imagine they look like a Hollow Knight guy lmao
+- Tick Tick
+  - Make blocks/regions tick more often
+  - Place them on entities to make THEM tick faster, if you ever need that?
+    - Maybe use a library [like this](https://www.curseforge.com/minecraft/mc-mods/tickrate-api)?
+    - Or just add to Aaron or smth
 
 # Item Magnet Magpie
 
