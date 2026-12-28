@@ -64,23 +64,39 @@ class ItemMagpieFakeEntity(
 
 		val target = currentTarget
 		if (target == null) {
-			if (flyTowards(player.position())) discard()
+			if (!flyTowards(player.position())) return
+
+			for (stack in inventory.items) {
+				if (!stack.isEmpty) player.inventory.add(stack)
+			}
+
+			discard()
 			return
 		}
 
 		if (canCollect(player, target, filter, inventory)) {
 			if (!flyTowards(target.position())) return
 
-			val remainder = inventory.addItem(target.item)
-			if (remainder.isEmpty) {
-				target.discard()
-			} else {
-				target.item = remainder
+			collect(target)
+
+			val nearbyItems = level().getEntitiesOfClass(ItemEntity::class.java, boundingBox.inflate(1.0))
+			for (item in nearbyItems) {
+				if (item === target || !canCollect(player, item, filter, inventory)) continue
+				collect(item)
 			}
 		}
 
 		currentTarget = findTarget(player, filter, inventory, position())
 		if (currentTarget == null && inventory.isEmpty) discard()
+	}
+
+	private fun collect(item: ItemEntity) {
+		val remainder = inventory.addItem(item.item)
+		if (remainder.isEmpty) {
+			item.discard()
+		} else {
+			item.item = remainder
+		}
 	}
 
 	private fun flyTowards(destination: Vec3): Boolean {
