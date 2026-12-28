@@ -15,6 +15,15 @@
 		- Max grip stamina
 			- How long it can support you
 		- Grip stamina drain
+- Item Magpie
+	- When caught, can be worn on your shoulder
+    - Flies around and picks up items for you
+    - Has stats:
+      - Carry capacity
+      - Speed
+      - Search radius
+      - Ability to pass through blocks
+      - Ability to teleport items to you
 - Some advancements
 
 ### Changed

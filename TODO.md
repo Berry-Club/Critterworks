@@ -122,6 +122,8 @@
 	- Flight speed
 	- Radius
 	- Ability to pass through blocks
+	- Ability to teleport items directly to you instead of having to fly back?
+- Synergy with item-storage pets, prioritize putting items in them instead?
 
 # "Pet" critters
 
