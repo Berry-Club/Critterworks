@@ -34,10 +34,27 @@ class ItemMagpieFakeEntity(
 	private var filter: ItemFilterComponent = ItemFilterComponent.ALWAYS_PASS
 	private var currentTarget: ItemEntity? = null
 
+	private var interpolationTarget = Vec3.ZERO
+	private var interpolationSteps = 0
+
+	override fun lerpTo(x: Double, y: Double, z: Double, yRot: Float, xRot: Float, steps: Int) {
+		interpolationSteps = steps
+		interpolationTarget = Vec3(x, y, z)
+		setRot(yRot, xRot)
+		if (steps <= 0) setPos(interpolationTarget)
+	}
+
 	override fun tick() {
 		super.tick()
 
-		if (level().isClientSide) return
+		if (level().isClientSide) {
+			if (interpolationSteps > 0) {
+				setPos(position().lerp(interpolationTarget, 1.0 / interpolationSteps))
+				interpolationSteps--
+			}
+
+			return
+		}
 
 		val player = owner as? ServerPlayer
 		if (player == null || !player.isAlive) {
