@@ -1,5 +1,6 @@
 package dev.aaronhowser.mods.critterworks.entity
 
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isClientSide
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isDamageSource
 import dev.aaronhowser.mods.critterworks.item.component.ItemFilterComponent
 import dev.aaronhowser.mods.critterworks.registry.ModEntityTypes
@@ -37,7 +38,14 @@ class ItemMagpieFakeEntity(
 	private var interpolationTarget = Vec3.ZERO
 	private var interpolationSteps = 0
 
-	override fun lerpTo(x: Double, y: Double, z: Double, yRot: Float, xRot: Float, steps: Int) {
+	override fun lerpTo(
+		x: Double,
+		y: Double,
+		z: Double,
+		yRot: Float,
+		xRot: Float,
+		steps: Int
+	) {
 		interpolationSteps = steps
 		interpolationTarget = Vec3(x, y, z)
 		setRot(yRot, xRot)
@@ -47,15 +55,21 @@ class ItemMagpieFakeEntity(
 	override fun tick() {
 		super.tick()
 
-		if (level().isClientSide) {
-			if (interpolationSteps > 0) {
-				setPos(position().lerp(interpolationTarget, 1.0 / interpolationSteps))
-				interpolationSteps--
-			}
-
-			return
+		if (isClientSide) {
+			clientTick()
+		} else {
+			serverTick()
 		}
+	}
 
+	private fun clientTick() {
+		if (interpolationSteps > 0) {
+			setPos(position().lerp(interpolationTarget, 1.0 / interpolationSteps))
+			interpolationSteps--
+		}
+	}
+
+	private fun serverTick() {
 		val player = owner as? ServerPlayer
 		if (player == null || !player.isAlive) {
 			discard()
