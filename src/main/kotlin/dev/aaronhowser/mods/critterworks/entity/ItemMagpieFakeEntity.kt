@@ -16,7 +16,7 @@ class ItemMagpieFakeEntity(
 ) : Entity(entityType, level), OwnableEntity {
 
 	private var ownerUuid: UUID? = null
-	private var filter: ItemFilterComponent? = null
+	private var filter: ItemFilterComponent = ItemFilterComponent.ALWAYS_PASS
 	private var currentTarget: ItemEntity? = null
 
 	override fun getOwnerUUID(): UUID? = ownerUuid

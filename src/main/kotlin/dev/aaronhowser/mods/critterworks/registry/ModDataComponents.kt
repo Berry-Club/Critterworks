@@ -11,6 +11,7 @@ import net.minecraft.util.Unit
 import net.minecraft.world.item.component.CustomData
 import net.neoforged.neoforge.registries.DeferredHolder
 import net.neoforged.neoforge.registries.DeferredRegister
+import java.util.UUID
 
 object ModDataComponents : AaronDataComponentRegistry() {
 
@@ -53,5 +54,7 @@ object ModDataComponents : AaronDataComponentRegistry() {
 		register("squid_stats", SquidStats.CODEC, SquidStats.STREAM_CODEC)
 	val SQUID_STAMINA: DeferredHolder<DataComponentType<*>, DataComponentType<Double>> =
 		double("squid_stamina")
+	val MOB_UUID: DeferredHolder<DataComponentType<*>, DataComponentType<UUID>> =
+		uuid("mob_uuid")
 
 }

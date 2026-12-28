@@ -53,6 +53,8 @@ data class ItemFilterComponent(
 	companion object {
 		const val CONTAINER_SIZE = 9
 
+		val ALWAYS_PASS = ItemFilterComponent(emptyList(), isBlacklist = true)
+
 		fun sanitizeEntries(entries: List<ItemFilterEntry>): NonNullList<ItemFilterEntry> {
 			val sanitizedEntries = NonNullList.withSize<ItemFilterEntry>(CONTAINER_SIZE, ItemFilterEntry.Empty)
 
