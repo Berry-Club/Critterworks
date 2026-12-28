@@ -216,7 +216,7 @@ class ModItemTagsProvider(
 
 		copy(ModBlockTagsProvider.SCOOCHSTEM_LOGS, SCOOCHSTEM_LOGS)
 
-		tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("curios", ModCurioProvider.SUSPENDING_SQUID_SLOT)))
+		curioSlotTag(ModCurioProvider.BACK_CRITTER)
 			.add(ModItems.SUSPENDING_SQUID)
 
 		tag(TARDIGRADE_BLACKLIST)
@@ -246,6 +246,9 @@ class ModItemTagsProvider(
 				ModItems.SNAIL_SHIELD
 			)
 	}
+
+	private fun curioSlotTag(slot: String) =
+		tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("curios", slot)))
 
 	companion object {
 		private fun tk(id: String): TagKey<Item> =

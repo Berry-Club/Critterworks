@@ -1,5 +1,7 @@
 package dev.aaronhowser.mods.critterworks.datagen.language
 
+import dev.aaronhowser.mods.critterworks.datagen.ModCurioProvider
+
 object ModMenuLang {
 
 	const val CONTAINER_EMPTY = "tooltip.critterworks.container.empty"
@@ -69,6 +71,11 @@ object ModMenuLang {
 	fun add(provider: ModLanguageProvider) {
 		fun add(key: String, value: String) = provider.add(key, value)
 
+		fun addCurioSlot(slot: String, name: String, modifierTooltip: String) {
+			add("curios.identifier.$slot", name)
+			add("curios.modifiers.$slot", modifierTooltip)
+		}
+
 		add(CONTAINER_EMPTY, "Empty")
 		add(CONTAINER_STACK, "Contains %s stack")
 		add(CONTAINER_STACKS, "Contains %s stacks")
@@ -132,7 +139,7 @@ object ModMenuLang {
 		add(CRITTER_CATCHER_TOOLTIP, "Catches certain mobs as items")
 		add(GPS_TOOLTIP, "Makes a Scoochworm load its chunks")
 		add(GPS_INSTALLED_TOOLTIP, "%s/%s installed")
-		add("curios.identifier.grappling_octopus", "Suspending Squid")
+		addCurioSlot(ModCurioProvider.BACK_CRITTER, "Back Critter", "When carried on back:")
 		add(SQUID_ARMS, "Arms: %d")
 		add(SQUID_ARM_LENGTH, "Length: %s")
 		add(SQUID_SPEED, "Speed: %s")

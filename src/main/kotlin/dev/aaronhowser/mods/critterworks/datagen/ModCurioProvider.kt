@@ -15,16 +15,16 @@ class ModCurioProvider(
 ) : CuriosDataProvider(Critterworks.MOD_ID, output, fileHelper, registries) {
 
 	override fun generate(registries: HolderLookup.Provider, fileHelper: ExistingFileHelper) {
-		createSlot(SUSPENDING_SQUID_SLOT)
+		createSlot(BACK_CRITTER)
 			.size(1)
 			.icon(ResourceLocation.fromNamespaceAndPath("curios", "slot/empty_back_slot"))
 
 		createEntities("player")
 			.addPlayer()
-			.addSlots(SUSPENDING_SQUID_SLOT)
+			.addSlots(BACK_CRITTER)
 	}
 
 	companion object {
-		const val SUSPENDING_SQUID_SLOT = "suspending_squid"
+		const val BACK_CRITTER = "back_critter"
 	}
 }
