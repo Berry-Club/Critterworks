@@ -26,44 +26,98 @@ data class TentacleTethers(
 	val points: List<Vec3>
 ) {
 
-	val usesFlightPrism: Boolean = points.size in 2..3
-	val hullPlanes: List<HullPlane> by lazy(::createPlanes)
-	val hullEdges: List<Pair<Vec3, Vec3>> by lazy(::createEdges)
+	private var cachedHull: TetherHull? = null
+	private var cachedRadius = 0.0
 
-	private var flightPrism: TetherPrism? = null
-
-	fun contains(player: Player): Boolean = contains(getWaistPos(player, 1f))
-
-	fun contains(point: Vec3): Boolean {
-		if (usesFlightPrism) {
-			val closestPoint = getFlightPrism().closestPoint(point)
-			return closestPoint.closerThan(point, Mth.EPSILON.toDouble())
+	fun getHull(): TetherHull {
+		val radius = if (points.size in 2..3) {
+			ServerConfig.CONFIG.tetherFlightRadius.get()
+		} else {
+			0.0
 		}
 
-		if (points.size < 4 || hullPlanes.size < 4) return false
+		val previousHull = cachedHull
+		if (previousHull != null && radius == cachedRadius) return previousHull
 
-		for (plane in hullPlanes) {
-			if (plane.distance(point) > 0.01) return false
-		}
-
-		return true
+		val newHull = TetherHull(createHullPoints(radius))
+		cachedHull = newHull
+		cachedRadius = radius
+		return newHull
 	}
 
-	fun getFlightPrism(): TetherPrism {
-		val radius = ServerConfig.CONFIG.tetherFlightRadius.get()
-		val cachedPrism = flightPrism
-		if (cachedPrism != null && cachedPrism.radius == radius) return cachedPrism
+	fun contains(player: Player): Boolean = contains(getWaistPos(player, 1f))
+	fun contains(point: Vec3): Boolean = getHull().contains(point)
 
-		val plane = hullPlanes.firstOrNull()
-		val prism = if (plane != null) {
-			TetherPrism.triangular(points, plane, radius)
+	private fun createHullPoints(radius: Double): List<Vec3> {
+		return when (points.size) {
+			2 -> createSquarePrism(points[0], points[1], radius)
+			3 -> createTriangularPrism(radius)
+			else -> points
+		}
+	}
+
+	private fun createSquarePrism(start: Vec3, end: Vec3, radius: Double): List<Vec3> {
+		val direction = start.vectorTo(end).normalize()
+		if (direction == Vec3.ZERO) return emptyList()
+
+		val reference = if (abs(direction.y) < 0.999) {
+			Vec3(0.0, 1.0, 0.0)
 		} else {
-			val (start, end) = findPrismEndpoints()
-			TetherPrism.square(start, end, radius)
+			Vec3(1.0, 0.0, 0.0)
 		}
 
-		flightPrism = prism
-		return prism
+		val horizontal = direction.cross(reference)
+			.normalize()
+			.scale(radius)
+		val vertical = direction.cross(horizontal)
+
+		val corners = mutableListOf<Vec3>()
+		for (center in listOf(start, end)) {
+			val right = center.add(horizontal)
+			val left = center.subtract(horizontal)
+			corners += right.add(vertical)
+			corners += left.add(vertical)
+			corners += left.subtract(vertical)
+			corners += right.subtract(vertical)
+		}
+
+		return corners
+	}
+
+	private fun createTriangularPrism(radius: Double): List<Vec3> {
+		val firstEdge = points[0].vectorTo(points[1])
+		val secondEdge = points[0].vectorTo(points[2])
+
+		val normal = firstEdge.cross(secondEdge)
+		val length = normal.length()
+		if (length <= Mth.EPSILON) {
+			val (start, end) = findPrismEndpoints()
+			return createSquarePrism(start, end, radius)
+		}
+
+		val offset = normal.scale(radius / length)
+		val corners = mutableListOf<Vec3>()
+		for (point in points) {
+			corners += point.add(offset)
+			corners += point.subtract(offset)
+		}
+
+		return corners
+	}
+
+	private fun findPrismEndpoints(): Pair<Vec3, Vec3> {
+		var start = points.first()
+		var end = points.last()
+		for (index in points.indices) {
+			val first = points[index]
+			val second = points[(index + 1) % points.size]
+			if (first.distanceToSqr(second) > start.distanceToSqr(end)) {
+				start = first
+				end = second
+			}
+		}
+
+		return Pair(start, end)
 	}
 
 	fun tick(player: Player) {
@@ -93,36 +147,7 @@ data class TentacleTethers(
 			return
 		}
 
-		if (activeTethers.usesFlightPrism) {
-			activeTethers.constrainFlightToTethers(player, waistPosition)
-			return
-		}
-
-		var isInBounds = activeTethers.contains(waistPosition)
-
-		if (!isInBounds && player.abilities.flying) {
-			activeTethers.keepInsideHull(player, waistPosition)
-			isInBounds = activeTethers.contains(getWaistPos(player, 1f))
-		}
-
-		setTetherFlightEnabled(player, isInBounds)
-	}
-
-	private fun findPrismEndpoints(): Pair<Vec3, Vec3> {
-		if (points.size == 2) return Pair(points[0], points[1])
-
-		var start = points.first()
-		var end = points.last()
-		for (index in points.indices) {
-			val first = points[index]
-			val second = points[(index + 1) % points.size]
-			if (first.distanceToSqr(second) > start.distanceToSqr(end)) {
-				start = first
-				end = second
-			}
-		}
-
-		return Pair(start, end)
+		activeTethers.constrainFlightToTethers(player, waistPosition)
 	}
 
 	//TODO: What if it also slightly pulled you towards far ones? Not enough to actually stop you from moving or anything,
@@ -144,230 +169,40 @@ data class TentacleTethers(
 	}
 
 	private fun constrainFlightToTethers(player: Player, waistPosition: Vec3) {
-		val closestPoint = getFlightPrism().closestPoint(waistPosition)
-		val offset = closestPoint.vectorTo(waistPosition)
-		val distance = offset.length()
-
-		if (!player.abilities.flying) {
-			val withinSnappingDistance = distance <= ServerConfig.CONFIG.tetherFlightSnapDistance.get() + Mth.EPSILON
-			setTetherFlightEnabled(player, withinSnappingDistance)
-			return
-		}
-
-		if (distance <= Mth.EPSILON) {
-			setTetherFlightEnabled(player, enabled = true)
-			return
-		}
-
-		if (distance > MAX_CORRECTION_DISTANCE) {
+		val closestPoint = getHull().closestPoint(waistPosition)
+		if (closestPoint == null) {
 			setTetherFlightEnabled(player, enabled = false)
 			return
 		}
 
-		val outward = offset.scale(1.0 / distance)
-		val movement = player.deltaMovement
-		val outwardSpeed = movement.dot(outward)
-		player.move(MoverType.SELF, offset.reverse())
+		if (closestPoint == waistPosition) {
+			setTetherFlightEnabled(player, enabled = true)
+			return
+		}
 
-		if (outwardSpeed > 0) {
-			player.deltaMovement = movement.subtract(outward.scale(outwardSpeed))
+		if (!player.abilities.flying) {
+			val snapDistance = ServerConfig.CONFIG.tetherFlightSnapDistance.get()
+			val canSnap = points.size in 2..3 && waistPosition.closerThan(closestPoint, snapDistance + Mth.EPSILON)
+			setTetherFlightEnabled(player, canSnap)
+			return
+		}
+
+		if (waistPosition.furtherThan(closestPoint, MAX_CORRECTION_DISTANCE)) {
+			setTetherFlightEnabled(player, enabled = false)
+			return
+		}
+
+		val correction = waistPosition.vectorTo(closestPoint)
+		val inward = correction.scale(1.0 / correction.length())
+		val movement = player.deltaMovement
+		val inwardSpeed = movement.dot(inward)
+		player.move(MoverType.SELF, correction)
+
+		if (inwardSpeed < 0.0) {
+			player.deltaMovement = movement.subtract(inward.scale(inwardSpeed))
 		}
 
 		setTetherFlightEnabled(player, contains(player))
-	}
-
-	private fun keepInsideHull(player: Player, waistPosition: Vec3) {
-		if (hullPlanes.size < 4) return
-
-		var correctedWaistPosition = waistPosition
-		var movement = player.deltaMovement
-
-		for (pass in 1..16) {
-			var corrected = false
-
-			for (plane in hullPlanes) {
-				val distance = plane.distance(correctedWaistPosition)
-				if (distance <= Mth.EPSILON) continue
-
-				val vecFromPlane = plane.normal.scale(distance)
-				correctedWaistPosition = correctedWaistPosition.subtract(vecFromPlane)
-				corrected = true
-
-				val outwardSpeed = movement.dot(plane.normal)
-				if (outwardSpeed > 0) {
-					val outwardMovement = plane.normal.scale(outwardSpeed)
-					movement = movement.subtract(outwardMovement)
-				}
-			}
-
-			if (!corrected) break
-		}
-
-		if (correctedWaistPosition == waistPosition
-			|| waistPosition.furtherThan(correctedWaistPosition, MAX_CORRECTION_DISTANCE)
-		) return
-
-		player.move(MoverType.SELF, waistPosition.vectorTo(correctedWaistPosition))
-		player.deltaMovement = movement
-	}
-
-	private fun createPlanes(): List<HullPlane> {
-		val planes = mutableListOf<HullPlane>()
-
-		for (firstIndex in 0 until points.size - 2) {
-			val origin = points[firstIndex]
-
-			for (secondIndex in firstIndex + 1 until points.size - 1) {
-				val firstEdge = origin.vectorTo(points[secondIndex])
-
-				for (thirdIndex in secondIndex + 1 until points.size) {
-					val secondEdge = origin.vectorTo(points[thirdIndex])
-					val normal = firstEdge.cross(secondEdge)
-					val length = normal.length()
-					if (length <= Mth.EPSILON) continue
-
-					addHullPlane(
-						HullPlane(
-							origin,
-							normal = normal.scale(1.0 / length)
-						),
-						planes
-					)
-				}
-			}
-		}
-
-		return planes
-	}
-
-	private fun addHullPlane(
-		plane: HullPlane,
-		planes: MutableList<HullPlane>
-	) {
-		if (isInteriorPlane(plane)) return
-
-		val outwardPlane = if (isFacingOutside(plane)) {
-			plane
-		} else {
-			val outwardNormal = plane.normal.scale(-1.0)
-			plane.copy(normal = outwardNormal)
-		}
-
-		for (existingPlane in planes) {
-			if (planesMatch(existingPlane, outwardPlane)) return
-		}
-
-		planes += outwardPlane
-	}
-
-	private fun isInteriorPlane(plane: HullPlane): Boolean {
-		var hasPointsAbove = false
-		var hasPointsBelow = false
-
-		for (point in points) {
-			val distance = plane.distance(point)
-			if (distance > Mth.EPSILON) hasPointsAbove = true
-			if (distance < -Mth.EPSILON) hasPointsBelow = true
-			if (hasPointsAbove && hasPointsBelow) return true
-		}
-
-		return false
-	}
-
-	private fun isFacingOutside(plane: HullPlane): Boolean {
-		for (point in points) {
-			val distance = plane.distance(point)
-			if (abs(distance) > Mth.EPSILON) return distance < 0
-		}
-
-		return true
-	}
-
-	private fun planesMatch(
-		thisPlane: HullPlane,
-		thatPlane: HullPlane
-	): Boolean {
-		val alignment = thisPlane.normal.dot(thatPlane.normal)
-
-		if (abs(alignment) <= 1.0 - Mth.EPSILON) return false
-		if (abs(thisPlane.distance(thatPlane.origin)) >= Mth.EPSILON) return false
-		if (alignment > 0) return true
-
-		for (point in points) {
-			if (abs(thatPlane.distance(point)) > Mth.EPSILON) return false
-		}
-
-		return true
-	}
-
-	private fun createEdges(): List<Pair<Vec3, Vec3>> {
-		if (hullPlanes.isEmpty()) return emptyList()
-
-		val edges = mutableListOf<Pair<Vec3, Vec3>>()
-
-		for (firstIndex in points.indices) {
-			val start = points[firstIndex]
-
-			for (secondIndex in firstIndex + 1 until points.size) {
-				val end = points[secondIndex]
-
-				if (isHullEdge(start, end)) {
-					edges += Pair(start, end)
-				}
-			}
-		}
-
-		return edges
-	}
-
-	private fun isHullEdge(start: Vec3, end: Vec3): Boolean {
-		val edge = start.vectorTo(end)
-		val direction = edge.normalize()
-		if (direction == Vec3.ZERO) return false
-
-		if (hullPlanes.size > 1 && !sharesTwoHullFaces(start, end)) return false
-		if (hasPointBetweenEndpoints(start, direction, edge.length())) return false
-
-		return hullPlanes.size > 1 || isFlatHullPerimeterEdge(start, direction)
-	}
-
-	private fun sharesTwoHullFaces(start: Vec3, end: Vec3): Boolean {
-		var sharedFaces = 0
-
-		for (plane in hullPlanes) {
-			if (abs(plane.distance(start)) > Mth.EPSILON) continue
-			if (abs(plane.distance(end)) > Mth.EPSILON) continue
-
-			sharedFaces++
-			if (sharedFaces == 2) return true
-		}
-
-		return false
-	}
-
-	private fun hasPointBetweenEndpoints(
-		start: Vec3,
-		direction: Vec3,
-		length: Double
-	): Boolean {
-		for (point in points) {
-			val offset = start.vectorTo(point)
-			val projection = offset.dot(direction)
-			if (projection <= Mth.EPSILON || projection >= length - Mth.EPSILON) continue
-
-			val perpendicular = offset.cross(direction)
-			if (perpendicular.lengthSqr() <= Mth.EPSILON * Mth.EPSILON) return true
-		}
-
-		return false
-	}
-
-	private fun isFlatHullPerimeterEdge(start: Vec3, direction: Vec3): Boolean {
-		val sideNormal = hullPlanes.first()
-			.normal
-			.cross(direction)
-
-		return !isInteriorPlane(HullPlane(start, sideNormal))
 	}
 
 	companion object {

@@ -1,0 +1,212 @@
+package dev.aaronhowser.mods.critterworks.handler.grappling_octopus
+
+import net.minecraft.util.Mth
+import net.minecraft.world.phys.Vec3
+import kotlin.math.abs
+
+class TetherHull(
+	private val points: List<Vec3>
+) {
+
+	val planes: List<HullPlane> = createPlanes()
+	val edges: List<Pair<Vec3, Vec3>> by lazy(::createEdges)
+
+	fun contains(point: Vec3): Boolean {
+		if (planes.size < 4) return false
+
+		for (plane in planes) {
+			if (plane.distance(point) > Mth.EPSILON) return false
+		}
+
+		return true
+	}
+
+	fun closestPoint(point: Vec3): Vec3? {
+		if (planes.size < 4) return null
+
+		var inside = true
+		for (plane in planes) {
+			val distance = plane.distance(point)
+			if (distance <= Mth.EPSILON) continue
+
+			inside = false
+			val projection = point.subtract(plane.normal.scale(distance))
+			if (contains(projection)) return projection
+		}
+
+		if (inside) return point
+
+		var closest: Vec3? = null
+		for ((start, end) in edges) {
+			val edge = start.vectorTo(end)
+			val offset = start.vectorTo(point)
+			val progress = (offset.dot(edge) / edge.lengthSqr()).coerceIn(0.0, 1.0)
+			val candidate = start.add(edge.scale(progress))
+			if (closest == null || candidate.distanceToSqr(point) < closest.distanceToSqr(point)) {
+				closest = candidate
+			}
+		}
+
+		return closest
+	}
+
+	private fun createPlanes(): List<HullPlane> {
+		val planes = mutableListOf<HullPlane>()
+
+		for (firstIndex in 0 until points.size - 2) {
+			val origin = points[firstIndex]
+
+			for (secondIndex in firstIndex + 1 until points.size - 1) {
+				val firstEdge = origin.vectorTo(points[secondIndex])
+
+				for (thirdIndex in secondIndex + 1 until points.size) {
+					val secondEdge = origin.vectorTo(points[thirdIndex])
+					val normal = firstEdge.cross(secondEdge)
+					val length = normal.length()
+					if (length <= Mth.EPSILON) continue
+
+					addHullPlane(
+						HullPlane(
+							origin,
+							normal = normal.scale(1.0 / length)
+						),
+						planes
+					)
+				}
+			}
+		}
+
+		return planes
+	}
+
+	private fun addHullPlane(
+		plane: HullPlane,
+		planes: MutableList<HullPlane>
+	) {
+		if (isInteriorPlane(plane)) return
+
+		val outwardPlane = if (isFacingOutside(plane)) {
+			plane
+		} else {
+			val outwardNormal = plane.normal.scale(-1.0)
+			plane.copy(normal = outwardNormal)
+		}
+
+		for (existingPlane in planes) {
+			if (planesMatch(existingPlane, outwardPlane)) return
+		}
+
+		planes += outwardPlane
+	}
+
+	private fun isInteriorPlane(plane: HullPlane): Boolean {
+		var hasPointsAbove = false
+		var hasPointsBelow = false
+
+		for (point in points) {
+			val distance = plane.distance(point)
+			if (distance > Mth.EPSILON) hasPointsAbove = true
+			if (distance < -Mth.EPSILON) hasPointsBelow = true
+			if (hasPointsAbove && hasPointsBelow) return true
+		}
+
+		return false
+	}
+
+	private fun isFacingOutside(plane: HullPlane): Boolean {
+		for (point in points) {
+			val distance = plane.distance(point)
+			if (abs(distance) > Mth.EPSILON) return distance < 0
+		}
+
+		return true
+	}
+
+	private fun planesMatch(
+		thisPlane: HullPlane,
+		thatPlane: HullPlane
+	): Boolean {
+		val alignment = thisPlane.normal.dot(thatPlane.normal)
+
+		if (abs(alignment) <= 1.0 - Mth.EPSILON) return false
+		if (abs(thisPlane.distance(thatPlane.origin)) >= Mth.EPSILON) return false
+		if (alignment > 0) return true
+
+		for (point in points) {
+			if (abs(thatPlane.distance(point)) > Mth.EPSILON) return false
+		}
+
+		return true
+	}
+
+	private fun createEdges(): List<Pair<Vec3, Vec3>> {
+		if (planes.isEmpty()) return emptyList()
+
+		val edges = mutableListOf<Pair<Vec3, Vec3>>()
+
+		for (firstIndex in points.indices) {
+			val start = points[firstIndex]
+
+			for (secondIndex in firstIndex + 1 until points.size) {
+				val end = points[secondIndex]
+
+				if (isHullEdge(start, end)) {
+					edges += Pair(start, end)
+				}
+			}
+		}
+
+		return edges
+	}
+
+	private fun isHullEdge(start: Vec3, end: Vec3): Boolean {
+		val edge = start.vectorTo(end)
+		val direction = edge.normalize()
+		if (direction == Vec3.ZERO) return false
+
+		if (planes.size > 1 && !sharesTwoHullFaces(start, end)) return false
+		if (hasPointBetweenEndpoints(start, direction, edge.length())) return false
+
+		return planes.size > 1 || isFlatHullPerimeterEdge(start, direction)
+	}
+
+	private fun sharesTwoHullFaces(start: Vec3, end: Vec3): Boolean {
+		var sharedFaces = 0
+
+		for (plane in planes) {
+			if (abs(plane.distance(start)) > Mth.EPSILON) continue
+			if (abs(plane.distance(end)) > Mth.EPSILON) continue
+
+			sharedFaces++
+			if (sharedFaces == 2) return true
+		}
+
+		return false
+	}
+
+	private fun hasPointBetweenEndpoints(
+		start: Vec3,
+		direction: Vec3,
+		length: Double
+	): Boolean {
+		for (point in points) {
+			val offset = start.vectorTo(point)
+			val projection = offset.dot(direction)
+			if (projection <= Mth.EPSILON || projection >= length - Mth.EPSILON) continue
+
+			val perpendicular = offset.cross(direction)
+			if (perpendicular.lengthSqr() <= Mth.EPSILON * Mth.EPSILON) return true
+		}
+
+		return false
+	}
+
+	private fun isFlatHullPerimeterEdge(start: Vec3, direction: Vec3): Boolean {
+		val sideNormal = planes.first()
+			.normal
+			.cross(direction)
+
+		return !isInteriorPlane(HullPlane(start, sideNormal))
+	}
+
+}
