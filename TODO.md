@@ -112,13 +112,23 @@
 	- Trades Critterworks stuff
 	- Imagine they look like a Hollow Knight guy lmao
 
+# Item Magnet Magpie
+
+- Shoulder curio
+- Can hold an item filter (renders on foot)
+- Spawns entity that flies around and collects nearby drops that pass the filter
+- Stats
+	- Carry capacity (in slots)
+	- Flight speed
+	- Radius
+	- Ability to pass through blocks
+
 # "Pet" critters
 
 - Mobs that follow you around specifically
 - Pack Rat that can store items, like the Luggage
 	- Or a Hamster storing items in its cheeks, which bulge out the more items are held
 	- Backpack Packrat
-- Magpie item magnet
 - Homing Pigeon that you can use to send items back to your base, or request from storage?
 - Bloodhound that you give blocks and it points you towards more of it
 	- BLOCKHOUND
@@ -155,10 +165,10 @@
 - Monkey Wrench???
 	- Debug Stickbug lmao
 - Dart Frog
-  - Shoots out tongue, pulls you to where it hits
-  - Straight line
-  - If you have min hunger you can eat it slightly and get nausea, like licking an actual dart frog
-  - Poison entities it touches if they aren't tamed?
+	- Shoots out tongue, pulls you to where it hits
+	- Straight line
+	- If you have min hunger you can eat it slightly and get nausea, like licking an actual dart frog
+	- Poison entities it touches if they aren't tamed?
 
 # Guidebook
 
