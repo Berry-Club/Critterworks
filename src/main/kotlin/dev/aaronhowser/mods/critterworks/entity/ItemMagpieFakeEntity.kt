@@ -78,16 +78,23 @@ class ItemMagpieFakeEntity(
 
 		val target = currentTarget
 		if (target == null) {
-			if (!flyTowards(player.position())) return
+			returnItems(player)
+		} else {
+			collectItems(player, target)
+		}
+	}
 
-			for (stack in inventory.items) {
-				if (!stack.isEmpty) player.inventory.add(stack)
-			}
+	private fun returnItems(player: ServerPlayer) {
+		if (!flyTowards(player.position())) return
 
-			discard()
-			return
+		for (stack in inventory.items) {
+			if (!stack.isEmpty) player.inventory.add(stack)
 		}
 
+		discard()
+	}
+
+	private fun collectItems(player: ServerPlayer, target: ItemEntity) {
 		if (canCollect(player, target, filter, inventory)) {
 			if (!flyTowards(target.position())) return
 
