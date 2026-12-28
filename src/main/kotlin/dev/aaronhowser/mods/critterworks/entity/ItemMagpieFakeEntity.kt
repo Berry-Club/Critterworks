@@ -2,6 +2,8 @@ package dev.aaronhowser.mods.critterworks.entity
 
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isClientSide
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isDamageSource
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isFull
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isTrue
 import dev.aaronhowser.mods.critterworks.item.component.ItemFilterComponent
 import dev.aaronhowser.mods.critterworks.registry.ModEntityTypes
 import net.minecraft.nbt.CompoundTag
@@ -101,7 +103,7 @@ class ItemMagpieFakeEntity(
 			if (!flyTowards(target.position())) return
 
 			collect(target)
-			if (isFull(inventory)) {
+			if (inventory.isFull()) {
 				currentTarget = null
 				return
 			}
@@ -110,7 +112,7 @@ class ItemMagpieFakeEntity(
 			for (item in nearbyItems) {
 				if (item === target || !canCollect(player, item, filter, inventory)) continue
 				collect(item)
-				if (isFull(inventory)) break
+				if (inventory.isFull()) break
 			}
 		}
 
@@ -159,7 +161,7 @@ class ItemMagpieFakeEntity(
 		filter = ItemFilterComponent.CODEC
 			.parse(registryOps, filterTag)
 			.result()
-			.orElse(ItemFilterComponent.ALWAYS_PASS)
+			.orElse(ItemFilterComponent.ALWAYS_PASS)!!
 	}
 
 	override fun addAdditionalSaveData(compound: CompoundTag) {
@@ -213,17 +215,13 @@ class ItemMagpieFakeEntity(
 			return entity
 		}
 
-		private fun isFull(inventory: SimpleContainer): Boolean {
-			return inventory.items.none { it.isEmpty || it.count < inventory.getMaxStackSize(it) }
-		}
-
 		private fun findTarget(
 			player: ServerPlayer,
 			filter: ItemFilterComponent,
 			magpieInventory: SimpleContainer?,
 			origin: Vec3
 		): ItemEntity? {
-			if (magpieInventory != null && isFull(magpieInventory)) return null
+			if (magpieInventory?.isFull().isTrue()) return null
 
 			val aabb = AABB.ofSize(
 				player.position(),
