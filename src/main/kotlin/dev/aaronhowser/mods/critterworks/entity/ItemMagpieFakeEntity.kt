@@ -5,6 +5,7 @@ import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isDamageSource
 import dev.aaronhowser.mods.critterworks.item.component.ItemFilterComponent
 import dev.aaronhowser.mods.critterworks.registry.ModEntityTypes
 import net.minecraft.nbt.CompoundTag
+import net.minecraft.nbt.NbtOps
 import net.minecraft.network.syncher.SynchedEntityData
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.tags.DamageTypeTags
@@ -76,10 +77,11 @@ class ItemMagpieFakeEntity(
 			return
 		}
 
-		val target = currentTarget
+		val target = currentTarget ?: findTarget(player, filter, inventory, position())
 		if (target == null) {
 			returnItems(player)
 		} else {
+			currentTarget = target
 			collectItems(player, target)
 		}
 	}
@@ -99,11 +101,16 @@ class ItemMagpieFakeEntity(
 			if (!flyTowards(target.position())) return
 
 			collect(target)
+			if (isFull(inventory)) {
+				currentTarget = null
+				return
+			}
 
 			val nearbyItems = level().getEntitiesOfClass(ItemEntity::class.java, boundingBox.inflate(1.0))
 			for (item in nearbyItems) {
 				if (item === target || !canCollect(player, item, filter, inventory)) continue
 				collect(item)
+				if (isFull(inventory)) break
 			}
 		}
 
@@ -146,12 +153,25 @@ class ItemMagpieFakeEntity(
 	override fun readAdditionalSaveData(compound: CompoundTag) {
 		if (compound.hasUUID("Owner")) ownerUuid = compound.getUUID("Owner")
 		ContainerHelper.loadAllItems(compound, inventory.items, registryAccess())
+
+		val filterTag = compound.get("Filter") ?: return
+		val registryOps = registryAccess().createSerializationContext(NbtOps.INSTANCE)
+		filter = ItemFilterComponent.CODEC
+			.parse(registryOps, filterTag)
+			.result()
+			.orElse(ItemFilterComponent.ALWAYS_PASS)
 	}
 
 	override fun addAdditionalSaveData(compound: CompoundTag) {
 		val ownerId = ownerUuid
 		if (ownerId != null) compound.putUUID("Owner", ownerId)
 		ContainerHelper.saveAllItems(compound, inventory.items, registryAccess())
+
+		val registryOps = registryAccess().createSerializationContext(NbtOps.INSTANCE)
+		val filterTag = ItemFilterComponent.CODEC
+			.encodeStart(registryOps, filter)
+			.getOrThrow()
+		compound.put("Filter", filterTag)
 	}
 
 	override fun remove(reason: RemovalReason) {
@@ -193,12 +213,18 @@ class ItemMagpieFakeEntity(
 			return entity
 		}
 
+		private fun isFull(inventory: SimpleContainer): Boolean {
+			return inventory.items.none { it.isEmpty || it.count < inventory.getMaxStackSize(it) }
+		}
+
 		private fun findTarget(
 			player: ServerPlayer,
 			filter: ItemFilterComponent,
 			magpieInventory: SimpleContainer?,
 			origin: Vec3
 		): ItemEntity? {
+			if (magpieInventory != null && isFull(magpieInventory)) return null
+
 			val aabb = AABB.ofSize(
 				player.position(),
 				SEARCH_DIAMETER, SEARCH_DIAMETER, SEARCH_DIAMETER
