@@ -27,7 +27,7 @@ data class MagpieStatsComponent(
 			RecordCodecBuilder.create { instance ->
 				instance.group(
 					Codec.INT
-						.fieldOf("slots")
+						.optionalFieldOf("slots", 0)
 						.forGetter(MagpieStatsComponent::slots),
 					Codec.DOUBLE
 						.fieldOf("flight_speed")
@@ -36,10 +36,10 @@ data class MagpieStatsComponent(
 						.fieldOf("radius")
 						.forGetter(MagpieStatsComponent::searchRadius),
 					Codec.BOOL
-						.fieldOf("noclip")
+						.optionalFieldOf("noclip", false)
 						.forGetter(MagpieStatsComponent::ghostsThroughBlocks),
 					Codec.BOOL
-						.fieldOf("teleports")
+						.optionalFieldOf("teleports", false)
 						.forGetter(MagpieStatsComponent::teleportsItems),
 				).apply(instance, ::MagpieStatsComponent)
 			}
