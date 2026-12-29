@@ -4,12 +4,14 @@ import dev.aaronhowser.mods.aaron.misc.AaronExtensions.getUuidOrNull
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isClientSide
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isDamageSource
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isFull
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isSameItemSameComponents
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isServerSide
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isTrue
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.putUuidIfNotNull
 import dev.aaronhowser.mods.critterworks.item.component.ItemFilterComponent
 import dev.aaronhowser.mods.critterworks.item.component.MagpieStatsComponent
 import dev.aaronhowser.mods.critterworks.registry.ModEntityTypes
+import it.unimi.dsi.fastutil.objects.Object2IntOpenCustomHashMap
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.NbtOps
 import net.minecraft.network.syncher.SynchedEntityData
@@ -25,6 +27,7 @@ import net.minecraft.world.entity.OwnableEntity
 import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.entity.projectile.ItemSupplier
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.ItemStackLinkedSet
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.Level
 import net.minecraft.world.phys.AABB
@@ -131,9 +134,10 @@ class ItemMagpieFakeEntity(
 
 			val nearbyItems = level()
 				.getEntitiesOfClass(ItemEntity::class.java, boundingBox.inflate(1.0))
-				{ it !== target && canCollect(player, it, filter, inventory) }
 
 			for (item in nearbyItems) {
+				if (item === target || !canCollect(player, item, filter, inventory)) continue
+
 				collect(item)
 				if (inventory.isFull()) break
 			}
@@ -305,9 +309,80 @@ class ItemMagpieFakeEntity(
 				.intersects(itemEntity.boundingBox)
 			if (isTouchingAlready) return false
 
-			if (magpieInventory != null && !magpieInventory.canAddItem(itemEntity.item)) return false
+			if (!filter.test(itemEntity.item)) return false
 
-			return filter.test(itemEntity.item)
+			return canDeliver(player, itemEntity.item, magpieInventory)
+		}
+
+		private fun canDeliver(
+			player: ServerPlayer,
+			stack: ItemStack,
+			magpieInventory: SimpleContainer?
+		): Boolean {
+			if (magpieInventory == null || magpieInventory.isEmpty) {
+				var remaining = stack.count - availableSpace(player.offhandItem, stack)
+				for (stored in player.inventory.items) {
+					if (stored.isEmpty) return true
+
+					remaining -= availableSpace(stored, stack)
+					if (remaining <= 0) return true
+				}
+
+				return false
+			}
+
+			var pickupCount = 0
+			for (carried in magpieInventory.items) {
+				if (carried.isEmpty) {
+					pickupCount = stack.count
+					break
+				}
+
+				pickupCount += availableSpace(carried, stack)
+			}
+
+			if (pickupCount == 0) return false
+
+			var freeSlots = 0
+			for (stored in player.inventory.items) {
+				if (!stored.isEmpty) continue
+
+				freeSlots++
+				if (freeSlots >= magpieInventory.containerSize) return true
+			}
+
+			val deliveryCounts = Object2IntOpenCustomHashMap(
+				magpieInventory.containerSize,
+				ItemStackLinkedSet.TYPE_AND_TAG
+			)
+
+			deliveryCounts.addTo(stack, minOf(pickupCount, stack.count))
+
+			for (carried in magpieInventory.items) {
+				if (carried.isEmpty) continue
+				deliveryCounts.addTo(carried, carried.count)
+			}
+
+			for (entry in deliveryCounts.object2IntEntrySet()) {
+				var remaining = entry.intValue - availableSpace(player.offhandItem, entry.key)
+				for (stored in player.inventory.items) {
+					remaining -= availableSpace(stored, entry.key)
+					if (remaining <= 0) break
+				}
+
+				if (remaining <= 0) continue
+
+				freeSlots -= Math.ceilDiv(remaining, entry.key.maxStackSize)
+				if (freeSlots < 0) return false
+			}
+
+			return true
+		}
+
+		private fun availableSpace(stored: ItemStack, stack: ItemStack): Int {
+			if (!stored.isStackable || !stored.isSameItemSameComponents(stack)) return 0
+
+			return stored.maxStackSize - stored.count
 		}
 	}
 
