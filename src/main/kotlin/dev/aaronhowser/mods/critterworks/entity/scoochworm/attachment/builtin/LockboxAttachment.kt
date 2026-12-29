@@ -109,9 +109,9 @@ class LockboxAttachment(
 		val registryOps = registries.createSerializationContext(NbtOps.INSTANCE)
 
 		itemStack = ItemStack.OPTIONAL_CODEC
-			.parse(registryOps, tag.getCompound("AttachmentItem"))
+			.parse(registryOps, tag.getCompound(ATTACHMENT_ITEM_TAG))
 			.result()
-			.orElse(ItemStack.EMPTY)
+			.orElse(ItemStack.EMPTY)!!
 
 		val contents = itemStack.getOrDefault(
 			DataComponents.CONTAINER,

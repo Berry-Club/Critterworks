@@ -38,6 +38,6 @@ abstract class ItemStackScoochwormAttachment(
 	}
 
 	companion object {
-		private const val ATTACHMENT_ITEM_TAG = "AttachmentItem"
+		const val ATTACHMENT_ITEM_TAG = "AttachmentItem"
 	}
 }
