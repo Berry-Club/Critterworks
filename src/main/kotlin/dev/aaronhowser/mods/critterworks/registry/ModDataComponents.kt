@@ -56,5 +56,7 @@ object ModDataComponents : AaronDataComponentRegistry() {
 		double("squid_stamina")
 	val MOB_UUID: DeferredHolder<DataComponentType<*>, DataComponentType<UUID>> =
 		uuid("mob_uuid")
+	val MAGPIE_STATS: DeferredHolder<DataComponentType<*>, DataComponentType<MagpieStatsComponent>> =
+		register("magpie_stats", MagpieStatsComponent.CODEC, MagpieStatsComponent.STREAM_CODEC)
 
 }
