@@ -18,6 +18,26 @@ import top.theillusivec4.curios.api.type.capability.ICurioItem
 
 class ItemMagpieItem(properties: Properties) : Item(properties), ICurioItem {
 
+	override fun curioTick(slotContext: SlotContext, stack: ItemStack) {
+		val player = slotContext.entity as? ServerPlayer ?: return
+		val level = player.serverLevel()
+
+		val existingEntityUuid = stack.get(ModDataComponents.MOB_UUID)
+		if (existingEntityUuid != null) {
+			val entity = level.getEntity(existingEntityUuid)
+			if (entity is ItemMagpieFakeEntity) {
+				return
+			}
+
+			stack.remove(ModDataComponents.MOB_UUID)
+		}
+
+		val filter = stack.getOrDefault(ModDataComponents.ITEM_FILTER, ItemFilterComponent.ALWAYS_PASS)
+		val stats = stack.getOrDefault(ModDataComponents.MAGPIE_STATS, MagpieStatsComponent.DEFAULT)
+		val entity = ItemMagpieFakeEntity.spawn(player, filter, stats) ?: return
+		stack.set(ModDataComponents.MOB_UUID, entity.uuid)
+	}
+
 	override fun appendHoverText(
 		stack: ItemStack,
 		context: TooltipContext,
@@ -47,26 +67,6 @@ class ItemMagpieItem(properties: Properties) : Item(properties), ICurioItem {
 		if (stats.ghostsThroughBlocks) {
 			tooltipComponents += ModMenuLang.MAGPIE_GHOSTS_THROUGH_BLOCKS.toGrayComponent()
 		}
-	}
-
-	override fun curioTick(slotContext: SlotContext, stack: ItemStack) {
-		val player = slotContext.entity as? ServerPlayer ?: return
-		val level = player.serverLevel()
-
-		val existingEntityUuid = stack.get(ModDataComponents.MOB_UUID)
-		if (existingEntityUuid != null) {
-			val entity = level.getEntity(existingEntityUuid)
-			if (entity is ItemMagpieFakeEntity) {
-				return
-			} else {
-				stack.remove(ModDataComponents.MOB_UUID)
-			}
-		}
-
-		val filter = stack.getOrDefault(ModDataComponents.ITEM_FILTER, ItemFilterComponent.ALWAYS_PASS)
-		val stats = stack.getOrDefault(ModDataComponents.MAGPIE_STATS, MagpieStatsComponent.DEFAULT)
-		val entity = ItemMagpieFakeEntity.spawn(player, filter, stats) ?: return
-		stack.set(ModDataComponents.MOB_UUID, entity.uuid)
 	}
 
 	override fun canEquipFromUse(slotContext: SlotContext, stack: ItemStack): Boolean = true
