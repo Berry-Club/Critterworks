@@ -6,7 +6,6 @@ import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isDamageSource
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isFull
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isSameItemSameComponents
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isServerSide
-import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isTrue
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.putUuidIfNotNull
 import dev.aaronhowser.mods.critterworks.item.component.ItemFilterComponent
 import dev.aaronhowser.mods.critterworks.item.component.MagpieStatsComponent
@@ -95,14 +94,7 @@ class ItemMagpieFakeEntity(
 			return
 		}
 
-		val target = currentTarget
-			?: findTarget(
-				player,
-				filter,
-				inventory,
-				position(),
-				stats.searchRadius
-			)
+		val target = currentTarget ?: findTarget(player)
 
 		if (target == null) {
 			returnItems(player)
@@ -110,6 +102,22 @@ class ItemMagpieFakeEntity(
 			currentTarget = target
 			collectItems(player, target)
 		}
+	}
+
+	private fun needsToReturn(): Boolean {
+		return !stats.teleportsItems && inventory.isFull()
+	}
+
+	private fun findTarget(owner: ServerPlayer): ItemEntity? {
+		if (needsToReturn()) return null
+
+		return findTarget(
+			owner,
+			filter,
+			inventory,
+			position(),
+			stats.searchRadius
+		)
 	}
 
 	private fun returnItems(player: ServerPlayer) {
@@ -127,7 +135,7 @@ class ItemMagpieFakeEntity(
 			if (!flyTowards(target.position())) return
 
 			collect(player, target)
-			if (inventory.isFull()) {
+			if (needsToReturn()) {
 				currentTarget = null
 				return
 			}
@@ -139,17 +147,11 @@ class ItemMagpieFakeEntity(
 				if (item === target || !canCollect(player, item, filter, inventory)) continue
 
 				collect(player, item)
-				if (inventory.isFull()) break
+				if (needsToReturn()) break
 			}
 		}
 
-		currentTarget = findTarget(
-			player,
-			filter,
-			inventory,
-			position(),
-			stats.searchRadius
-		)
+		currentTarget = findTarget(player)
 
 		if (currentTarget == null && inventory.isEmpty) discard()
 	}
@@ -285,8 +287,6 @@ class ItemMagpieFakeEntity(
 			origin: Vec3,
 			searchRadius: Double
 		): ItemEntity? {
-			if (magpieInventory?.isFull().isTrue()) return null
-
 			val diameter = searchRadius * 2
 			val aabb = AABB.ofSize(
 				player.position(),
