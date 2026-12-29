@@ -131,9 +131,9 @@ class ItemMagpieFakeEntity(
 
 			val nearbyItems = level()
 				.getEntitiesOfClass(ItemEntity::class.java, boundingBox.inflate(1.0))
+				{ it !== target && canCollect(player, it, filter, inventory) }
 
 			for (item in nearbyItems) {
-				if (item === target || !canCollect(player, item, filter, inventory)) continue
 				collect(item)
 				if (inventory.isFull()) break
 			}
