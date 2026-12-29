@@ -61,6 +61,11 @@ object ModMenuLang {
 	const val LOCKBOX_INSTRUCTIONS = "tooltip.critterworks.lockbox.instructions"
 	const val GPS_TOOLTIP = "tooltip.critterworks.gps.tooltip"
 	const val GPS_INSTALLED_TOOLTIP = "tooltip.critterworks.gps.installed"
+	const val MAGPIE_FLIGHT_SPEED = "tooltip.critterworks.magpie_stats.flight_speed"
+	const val MAGPIE_SEARCH_RADIUS = "tooltip.critterworks.magpie_stats.search_radius"
+	const val MAGPIE_SLOTS = "tooltip.critterworks.magpie_stats.slots"
+	const val MAGPIE_TELEPORTS_ITEMS = "tooltip.critterworks.magpie_stats.teleports_items"
+	const val MAGPIE_GHOSTS_THROUGH_BLOCKS = "tooltip.critterworks.magpie_stats.ghosts_through_blocks"
 	const val SQUID_ARMS = "tooltip.critterworks.squid_stats.arms"
 	const val SQUID_ARM_LENGTH = "tooltip.critterworks.squid_stats.length"
 	const val SQUID_SPEED = "tooltip.critterworks.squid_stats.speed"
@@ -141,6 +146,11 @@ object ModMenuLang {
 		add(GPS_INSTALLED_TOOLTIP, "%s/%s installed")
 		addCurioSlot(ModCurioProvider.BACK_CRITTER, "Back Critter", "When carried on back:")
 		addCurioSlot(ModCurioProvider.SHOULDER_CRITTER, "Shoulder Critter", "When carried on shoulder:")
+		add(MAGPIE_FLIGHT_SPEED, "Flight Speed: %s")
+		add(MAGPIE_SEARCH_RADIUS, "Search Radius: %s")
+		add(MAGPIE_SLOTS, "Slots: %d")
+		add(MAGPIE_TELEPORTS_ITEMS, "Teleports Items to You")
+		add(MAGPIE_GHOSTS_THROUGH_BLOCKS, "Flies Through Blocks")
 		add(SQUID_ARMS, "Arms: %d")
 		add(SQUID_ARM_LENGTH, "Length: %s")
 		add(SQUID_SPEED, "Speed: %s")
