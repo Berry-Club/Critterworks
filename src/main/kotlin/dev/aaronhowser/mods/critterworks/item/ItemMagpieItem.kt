@@ -69,6 +69,9 @@ class ItemMagpieItem(properties: Properties) : Item(properties), ICurioItem {
 		stack.set(ModDataComponents.MOB_UUID, entity.uuid)
 	}
 
+	override fun canEquipFromUse(slotContext: SlotContext, stack: ItemStack): Boolean = true
+	override fun canSync(slotContext: SlotContext, stack: ItemStack): Boolean = true
+
 	companion object {
 		val DEFAULT_PROPERTIES: () -> Properties = {
 			Properties()

@@ -119,6 +119,9 @@ class SuspendingSquidItem(properties: Properties) : Item(properties), ICurioItem
 		}
 	}
 
+	override fun canEquipFromUse(slotContext: SlotContext, stack: ItemStack): Boolean = true
+	override fun canSync(slotContext: SlotContext, stack: ItemStack): Boolean = true
+
 	companion object {
 		val DEFAULT_PROPERTIES: () -> Properties = {
 			Properties()
