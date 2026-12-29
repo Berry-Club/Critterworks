@@ -126,7 +126,7 @@ class ItemMagpieFakeEntity(
 		if (canCollect(player, target, filter, inventory)) {
 			if (!flyTowards(target.position())) return
 
-			collect(target)
+			collect(player, target)
 			if (inventory.isFull()) {
 				currentTarget = null
 				return
@@ -138,7 +138,7 @@ class ItemMagpieFakeEntity(
 			for (item in nearbyItems) {
 				if (item === target || !canCollect(player, item, filter, inventory)) continue
 
-				collect(item)
+				collect(player, item)
 				if (inventory.isFull()) break
 			}
 		}
@@ -154,8 +154,15 @@ class ItemMagpieFakeEntity(
 		if (currentTarget == null && inventory.isEmpty) discard()
 	}
 
-	private fun collect(item: ItemEntity) {
-		val remainder = inventory.addItem(item.item)
+	private fun collect(player: ServerPlayer, item: ItemEntity) {
+		val remainder = if (stats.teleportsItems) {
+			val stack = item.item.copy()
+			player.inventory.add(stack)
+			stack
+		} else {
+			inventory.addItem(item.item)
+		}
+
 		if (remainder.isEmpty) {
 			item.discard()
 		} else {
