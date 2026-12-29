@@ -1,10 +1,14 @@
 package dev.aaronhowser.mods.critterworks.entity
 
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.getUuidOrNull
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isClientSide
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isDamageSource
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isFull
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isServerSide
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isTrue
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.putUuidIfNotNull
 import dev.aaronhowser.mods.critterworks.item.component.ItemFilterComponent
+import dev.aaronhowser.mods.critterworks.item.component.MagpieStatsComponent
 import dev.aaronhowser.mods.critterworks.registry.ModEntityTypes
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.NbtOps
@@ -32,7 +36,16 @@ class ItemMagpieFakeEntity(
 	level: Level
 ) : Entity(entityType, level), OwnableEntity, ItemSupplier {
 
-	val inventory = SimpleContainer(2)
+	var stats: MagpieStatsComponent = MagpieStatsComponent.DEFAULT
+		private set(value) {
+			field = value
+			if (inventory.containerSize != value.slots) {
+				inventory = SimpleContainer(value.slots)
+			}
+		}
+
+	var inventory = SimpleContainer(stats.slots)
+		private set
 
 	private var ownerUuid: UUID? = null
 	private var filter: ItemFilterComponent = ItemFilterComponent.ALWAYS_PASS
@@ -79,7 +92,15 @@ class ItemMagpieFakeEntity(
 			return
 		}
 
-		val target = currentTarget ?: findTarget(player, filter, inventory, position())
+		val target = currentTarget
+			?: findTarget(
+				player,
+				filter,
+				inventory,
+				position(),
+				stats.searchRadius
+			)
+
 		if (target == null) {
 			returnItems(player)
 		} else {
@@ -108,7 +129,9 @@ class ItemMagpieFakeEntity(
 				return
 			}
 
-			val nearbyItems = level().getEntitiesOfClass(ItemEntity::class.java, boundingBox.inflate(1.0))
+			val nearbyItems = level()
+				.getEntitiesOfClass(ItemEntity::class.java, boundingBox.inflate(1.0))
+
 			for (item in nearbyItems) {
 				if (item === target || !canCollect(player, item, filter, inventory)) continue
 				collect(item)
@@ -116,7 +139,14 @@ class ItemMagpieFakeEntity(
 			}
 		}
 
-		currentTarget = findTarget(player, filter, inventory, position())
+		currentTarget = findTarget(
+			player,
+			filter,
+			inventory,
+			position(),
+			stats.searchRadius
+		)
+
 		if (currentTarget == null && inventory.isEmpty) discard()
 	}
 
@@ -130,14 +160,13 @@ class ItemMagpieFakeEntity(
 	}
 
 	private fun flyTowards(destination: Vec3): Boolean {
-		val offset = destination.subtract(position())
-		if (offset.lengthSqr() <= FLIGHT_SPEED * FLIGHT_SPEED) {
+		val offset = position().vectorTo(destination)
+		if (offset.lengthSqr() <= stats.flightSpeed * stats.flightSpeed) {
 			setPos(destination)
 			return true
 		}
 
-		val movement = offset.normalize()
-			.scale(FLIGHT_SPEED)
+		val movement = offset.normalize().scale(stats.flightSpeed)
 		setPos(position().add(movement))
 		return false
 	}
@@ -150,13 +179,30 @@ class ItemMagpieFakeEntity(
 		return source.isDamageSource(DamageTypeTags.BYPASSES_INVULNERABILITY)
 	}
 
+	override fun remove(reason: RemovalReason) {
+		if (isServerSide && reason.shouldDestroy()) {
+			Containers.dropContents(level(), this, inventory)
+		}
+
+		super.remove(reason)
+	}
+
 	override fun defineSynchedData(builder: SynchedEntityData.Builder) {}
 
 	override fun readAdditionalSaveData(compound: CompoundTag) {
-		if (compound.hasUUID("Owner")) ownerUuid = compound.getUUID("Owner")
+		ownerUuid = compound.getUuidOrNull(OWNER_TAG)
+
+		val statsTag = compound.get(STATS_TAG)
+		if (statsTag != null) {
+			stats = MagpieStatsComponent.CODEC
+				.parse(NbtOps.INSTANCE, statsTag)
+				.result()
+				.orElse(MagpieStatsComponent.DEFAULT)!!
+		}
+
 		ContainerHelper.loadAllItems(compound, inventory.items, registryAccess())
 
-		val filterTag = compound.get("Filter") ?: return
+		val filterTag = compound.get(FILTER_TAG) ?: return
 		val registryOps = registryAccess().createSerializationContext(NbtOps.INSTANCE)
 		filter = ItemFilterComponent.CODEC
 			.parse(registryOps, filterTag)
@@ -165,39 +211,44 @@ class ItemMagpieFakeEntity(
 	}
 
 	override fun addAdditionalSaveData(compound: CompoundTag) {
-		val ownerId = ownerUuid
-		if (ownerId != null) compound.putUUID("Owner", ownerId)
+		compound.putUuidIfNotNull(OWNER_TAG, ownerUuid)
+
+		compound.put(
+			STATS_TAG,
+			MagpieStatsComponent.CODEC
+				.encodeStart(NbtOps.INSTANCE, stats)
+				.getOrThrow()
+		)
+
 		ContainerHelper.saveAllItems(compound, inventory.items, registryAccess())
 
-		val registryOps = registryAccess().createSerializationContext(NbtOps.INSTANCE)
-		val filterTag = ItemFilterComponent.CODEC
-			.encodeStart(registryOps, filter)
-			.getOrThrow()
-		compound.put("Filter", filterTag)
-	}
-
-	override fun remove(reason: RemovalReason) {
-		val level = level()
-		if (!level.isClientSide && reason.shouldDestroy()) {
-			Containers.dropContents(level, this, inventory)
-		}
-
-		super.remove(reason)
+		compound.put(
+			FILTER_TAG,
+			ItemFilterComponent.CODEC
+				.encodeStart(
+					registryAccess().createSerializationContext(NbtOps.INSTANCE),
+					filter
+				)
+				.getOrThrow()
+		)
 	}
 
 	companion object {
-		private const val FLIGHT_SPEED = 0.6
-		private const val SEARCH_DIAMETER = 20.0
+		private const val OWNER_TAG = "Owner"
+		private const val STATS_TAG = "Stats"
+		private const val FILTER_TAG = "Filter"
 
 		fun spawn(
 			owner: ServerPlayer,
 			filter: ItemFilterComponent,
+			stats: MagpieStatsComponent
 		): ItemMagpieFakeEntity? {
 			val firstTarget = findTarget(
 				owner,
 				filter,
 				null,
-				owner.position()
+				owner.position(),
+				stats.searchRadius
 			) ?: return null
 
 			val level = owner.serverLevel()
@@ -205,6 +256,7 @@ class ItemMagpieFakeEntity(
 				.create(level)
 				?: return null
 
+			entity.stats = stats
 			entity.filter = filter
 			entity.ownerUuid = owner.uuid
 			entity.currentTarget = firstTarget
@@ -219,13 +271,15 @@ class ItemMagpieFakeEntity(
 			player: ServerPlayer,
 			filter: ItemFilterComponent,
 			magpieInventory: SimpleContainer?,
-			origin: Vec3
+			origin: Vec3,
+			searchRadius: Double
 		): ItemEntity? {
 			if (magpieInventory?.isFull().isTrue()) return null
 
+			val diameter = searchRadius * 2
 			val aabb = AABB.ofSize(
 				player.position(),
-				SEARCH_DIAMETER, SEARCH_DIAMETER, SEARCH_DIAMETER
+				diameter, diameter, diameter
 			)
 
 			return player.serverLevel()

@@ -15,6 +15,14 @@ data class MagpieStatsComponent(
 ) {
 
 	companion object {
+		val DEFAULT = MagpieStatsComponent(
+			slots = 2,
+			flightSpeed = 0.6,
+			searchRadius = 10.0,
+			ghostsThroughBlocks = false,
+			teleportsItems = false
+		)
+
 		val CODEC: Codec<MagpieStatsComponent> =
 			RecordCodecBuilder.create { instance ->
 				instance.group(

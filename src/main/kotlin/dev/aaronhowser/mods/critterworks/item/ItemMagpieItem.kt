@@ -2,6 +2,7 @@ package dev.aaronhowser.mods.critterworks.item
 
 import dev.aaronhowser.mods.critterworks.entity.ItemMagpieFakeEntity
 import dev.aaronhowser.mods.critterworks.item.component.ItemFilterComponent
+import dev.aaronhowser.mods.critterworks.item.component.MagpieStatsComponent
 import dev.aaronhowser.mods.critterworks.registry.ModDataComponents
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.item.Item
@@ -26,8 +27,17 @@ class ItemMagpieItem(properties: Properties) : Item(properties), ICurioItem {
 		}
 
 		val filter = stack.getOrDefault(ModDataComponents.ITEM_FILTER, ItemFilterComponent.ALWAYS_PASS)
-		val entity = ItemMagpieFakeEntity.spawn(player, filter) ?: return
+		val stats = stack.getOrDefault(ModDataComponents.MAGPIE_STATS, MagpieStatsComponent.DEFAULT)
+		val entity = ItemMagpieFakeEntity.spawn(player, filter, stats) ?: return
 		stack.set(ModDataComponents.MOB_UUID, entity.uuid)
+	}
+
+	companion object {
+		val DEFAULT_PROPERTIES: () -> Properties = {
+			Properties()
+				.stacksTo(1)
+				.component(ModDataComponents.MAGPIE_STATS.get(), MagpieStatsComponent.DEFAULT)
+		}
 	}
 
 }
