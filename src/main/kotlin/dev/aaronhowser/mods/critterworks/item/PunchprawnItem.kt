@@ -10,13 +10,10 @@ import dev.aaronhowser.mods.critterworks.registry.ModItems
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.server.level.ServerPlayer
-import net.minecraft.sounds.SoundEvents
-import net.minecraft.world.InteractionResult
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
-import net.minecraft.world.item.context.UseOnContext
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent
 import software.bernie.geckolib.animatable.GeoItem
 import software.bernie.geckolib.animatable.client.GeoRenderProvider
@@ -54,31 +51,6 @@ class PunchprawnItem(properties: Properties) : Item(properties), ICurioItem, Geo
 	override fun onEntityItemUpdate(stack: ItemStack, entity: ItemEntity): Boolean {
 		if (!stack.has(ModDataComponents.ENTITY_DATA)) return false
 		return releaseDroppedMob(stack, entity)
-	}
-
-	override fun useOn(context: UseOnContext): InteractionResult {
-		val stack = context.itemInHand
-		if (!context.isSecondaryUseActive || !stack.has(ModDataComponents.ENTITY_DATA)) return InteractionResult.PASS
-
-		val level = context.level
-		if (level.isClientSide) return InteractionResult.SUCCESS
-
-		val punchprawn = createMob(level, stack) ?: return InteractionResult.FAIL
-
-		val position = context.clickedPos
-		val state = level.getBlockState(position)
-		val spawnPosition = if (state.getCollisionShape(level, position).isEmpty) {
-			position
-		} else {
-			position.relative(context.clickedFace)
-		}
-
-		punchprawn.setPos(spawnPosition.bottomCenter)
-		if (!level.noCollision(punchprawn) || !level.addFreshEntity(punchprawn)) return InteractionResult.FAIL
-
-		stack.shrink(1)
-		punchprawn.playSound(SoundEvents.ITEM_FRAME_REMOVE_ITEM)
-		return InteractionResult.CONSUME
 	}
 
 	override fun createGeoRenderer(consumer: Consumer<GeoRenderProvider>) {
