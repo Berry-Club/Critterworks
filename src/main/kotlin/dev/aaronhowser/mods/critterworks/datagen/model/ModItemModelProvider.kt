@@ -25,6 +25,7 @@ class ModItemModelProvider(
 		lockbox()
 		snailShield()
 		parryPlatypus()
+		punchprawn()
 		webstoneWeaver()
 		directionalArachnode()
 		invertingArachnode()
@@ -183,6 +184,23 @@ class ModItemModelProvider(
 
 		for (i in items) {
 			basicItem(i)
+		}
+	}
+
+	private fun punchprawn() {
+		val model = getBuilder("punchprawn")
+			.parent(ModelFile.UncheckedModelFile(mcLoc("builtin/entity")))
+			.texture("particle", modLoc("item/punchprawn"))
+
+		model.transforms {
+			transform(ItemDisplayContext.GUI) {
+				rotation(25f, 135f, 0f)
+					.translation(0f, -3f, 0f)
+					.scale(0.75f)
+			}
+			transform(ItemDisplayContext.GROUND) {
+				scale(0.5f)
+			}
 		}
 	}
 

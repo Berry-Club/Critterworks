@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:builtin/entity",
+  "display": {
+    "ground": {
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "gui": {
+      "rotation": [
+        25,
+        135,
+        0
+      ],
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "translation": [
+        0,
+        -3,
+        0
+      ]
+    }
+  },
+  "textures": {
+    "particle": "critterworks:item/punchprawn"
+  }
+}

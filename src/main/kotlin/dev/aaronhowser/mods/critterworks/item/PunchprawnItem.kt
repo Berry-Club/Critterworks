@@ -1,11 +1,13 @@
 package dev.aaronhowser.mods.critterworks.item
 
+import dev.aaronhowser.mods.critterworks.client.item.punchprawn.PunchprawnItemRenderer
 import dev.aaronhowser.mods.critterworks.config.ServerConfig
 import dev.aaronhowser.mods.critterworks.entity.CatchableMob
 import dev.aaronhowser.mods.critterworks.entity.PunchprawnEntity
 import dev.aaronhowser.mods.critterworks.registry.ModDataComponents
 import dev.aaronhowser.mods.critterworks.registry.ModEntityTypes
 import dev.aaronhowser.mods.critterworks.registry.ModItems
+import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.sounds.SoundEvents
@@ -16,15 +18,23 @@ import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.context.UseOnContext
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent
+import software.bernie.geckolib.animatable.GeoItem
+import software.bernie.geckolib.animatable.client.GeoRenderProvider
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache
+import software.bernie.geckolib.animation.AnimatableManager
+import software.bernie.geckolib.util.GeckoLibUtil
 import top.theillusivec4.curios.api.CuriosApi
 import top.theillusivec4.curios.api.SlotContext
 import top.theillusivec4.curios.api.type.capability.ICurioItem
+import java.util.function.Consumer
 import kotlin.jvm.optionals.getOrNull
 
-class PunchprawnItem(properties: Properties) : Item(properties), ICurioItem, MobItem<PunchprawnEntity> {
+class PunchprawnItem(properties: Properties) : Item(properties), ICurioItem, GeoItem, MobItem<PunchprawnEntity> {
 
 	override val mobType: EntityType<PunchprawnEntity>
 		get() = ModEntityTypes.PUNCHPRAWN.get()
+
+	private val animatableInstanceCache = GeckoLibUtil.createInstanceCache(this)
 
 	override fun canEquipFromUse(slotContext: SlotContext, stack: ItemStack): Boolean = true
 	override fun canSync(slotContext: SlotContext, stack: ItemStack): Boolean = true
@@ -70,6 +80,17 @@ class PunchprawnItem(properties: Properties) : Item(properties), ICurioItem, Mob
 		punchprawn.playSound(SoundEvents.ITEM_FRAME_REMOVE_ITEM)
 		return InteractionResult.CONSUME
 	}
+
+	override fun createGeoRenderer(consumer: Consumer<GeoRenderProvider>) {
+		consumer.accept(object : GeoRenderProvider {
+			private val renderer by lazy { PunchprawnItemRenderer() }
+
+			override fun getGeoItemRenderer(): BlockEntityWithoutLevelRenderer = renderer
+		})
+	}
+
+	override fun registerControllers(controllers: AnimatableManager.ControllerRegistrar) {}
+	override fun getAnimatableInstanceCache(): AnimatableInstanceCache = animatableInstanceCache
 
 	companion object {
 		private fun isWornBy(player: ServerPlayer): Boolean {
