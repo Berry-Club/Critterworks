@@ -12,6 +12,7 @@ import dev.aaronhowser.mods.critterworks.handler.snail.EvilSnailHandler
 import dev.aaronhowser.mods.critterworks.handler.web.item.ItemWebHandler
 import dev.aaronhowser.mods.critterworks.handler.web.redstone.RedstoneWebHandler
 import dev.aaronhowser.mods.critterworks.item.ParryPlatypusItem
+import dev.aaronhowser.mods.critterworks.item.PunchprawnItem
 import dev.aaronhowser.mods.critterworks.item.SnailShieldItem
 import dev.aaronhowser.mods.critterworks.packet.ModPacketHandler
 import dev.aaronhowser.mods.critterworks.registry.ModDataComponents
@@ -22,7 +23,6 @@ import net.minecraft.world.entity.SpawnPlacementTypes
 import net.minecraft.world.entity.animal.Animal
 import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.level.levelgen.Heightmap
-import net.neoforged.bus.api.EventPriority
 import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.fml.common.EventBusSubscriber
 import net.neoforged.neoforge.capabilities.Capabilities
@@ -39,7 +39,6 @@ import net.neoforged.neoforge.event.entity.living.LivingDeathEvent
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent
 import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent
 import net.neoforged.neoforge.event.entity.player.PlayerEvent
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent
 import net.neoforged.neoforge.event.level.BlockEvent
 import net.neoforged.neoforge.event.level.ChunkWatchEvent
 import net.neoforged.neoforge.event.tick.PlayerTickEvent
@@ -198,13 +197,12 @@ object CommonEvents {
 	fun afterPlayerTick(event: PlayerTickEvent.Post) {
 		TentacleTethers.handlePlayerTick(event)
 		SnailShieldItem.handlePlayerTick(event)
-		PunchprawnEntity.handlePlayerTick(event)
 	}
 
 	@SubscribeEvent
 	fun onIncomingDamage(event: LivingIncomingDamageEvent) {
 		SnailShieldItem.handleIncomingDamage(event)
-		PunchprawnEntity.handleIncomingDamage(event)
+		PunchprawnItem.handleIncomingDamage(event)
 	}
 
 	@SubscribeEvent
@@ -215,11 +213,6 @@ object CommonEvents {
 	@SubscribeEvent
 	fun onLivingChangeTarget(event: LivingChangeTargetEvent) {
 		SnailShieldItem.handleTargetChange(event)
-	}
-
-	@SubscribeEvent(priority = EventPriority.LOW)
-	fun onRightClickBlockLate(event: PlayerInteractEvent.RightClickBlock) {
-		PunchprawnEntity.tryPlacePunchprawn(event)
 	}
 
 	@SubscribeEvent

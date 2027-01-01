@@ -30,7 +30,7 @@ class CritterCatcherItem(properties: Properties) : Item(properties) {
 	): InteractionResult {
 		if (interactionTarget !is CatchableMob || player.isClientSide) return InteractionResult.PASS
 
-		if (interactionTarget is TamableAnimal && !interactionTarget.isOwnedBy(player)) {
+		if (interactionTarget is TamableAnimal && (!interactionTarget.isTame || !interactionTarget.isOwnedBy(player))) {
 			player.tell(ModMessageLang.NO_PET_THEFT.toComponent())
 			return InteractionResult.FAIL
 		}

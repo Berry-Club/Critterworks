@@ -11,7 +11,6 @@ import dev.aaronhowser.mods.critterworks.client.entity.filterfeeder.Filterfeeder
 import dev.aaronhowser.mods.critterworks.client.entity.hopping_spider.HoppingSpiderRenderer
 import dev.aaronhowser.mods.critterworks.client.entity.parry_platypus.ParryPlatypusRenderer
 import dev.aaronhowser.mods.critterworks.client.entity.punchprawn.PunchprawnRenderer
-import dev.aaronhowser.mods.critterworks.client.entity.punchprawn.hat.PunchprawnHatLayer
 import dev.aaronhowser.mods.critterworks.client.entity.scoochworm.ScoochwormPartRenderer
 import dev.aaronhowser.mods.critterworks.client.entity.scoochworm.ScoochwormRenderer
 import dev.aaronhowser.mods.critterworks.client.entity.snail_shield.SnailShieldRenderer
@@ -35,7 +34,6 @@ import dev.aaronhowser.mods.critterworks.registry.ModItems
 import dev.aaronhowser.mods.critterworks.registry.ModParticleTypes
 import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.entity.ThrownItemRenderer
-import net.minecraft.client.renderer.entity.player.PlayerRenderer
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.util.Mth
 import net.minecraft.world.entity.ai.attributes.Attributes
@@ -151,11 +149,6 @@ object ClientEvents {
 	@SubscribeEvent
 	fun addEntityRenderLayers(event: EntityRenderersEvent.AddLayers) {
 		SnailShieldRenderer.initialize(event.context)
-
-		for (skin in event.skins) {
-			val playerRenderer = event.getSkin<PlayerRenderer>(skin) ?: continue
-			playerRenderer.addLayer(PunchprawnHatLayer(playerRenderer))
-		}
 	}
 
 	@SubscribeEvent

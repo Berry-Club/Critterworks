@@ -28,6 +28,7 @@ object ModItemLang {
 			addItem(ModItems.CYAN_DYEBERRY, "Cyan Dyeberry")
 			addItem(ModItems.AARONBERRY, "Aaronberry")
 			addItem(ModItems.SPARKPOLLEN_POUCH, "Sparkpollen Pouch")
+			addItem(ModItems.PUNCHPRAWN, "Punchprawn")
 			addItem(ModItems.SUSPENDING_SQUID, "Suspending Squid")
 			addItem(ModItems.TARDIGRADE, "Tardigrade")
 			addItem(ModItems.SNAIL_SHIELD, "Snail Shield")

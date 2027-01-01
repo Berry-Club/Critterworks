@@ -216,6 +216,9 @@ class ModItemTagsProvider(
 
 		copy(ModBlockTagsProvider.SCOOCHSTEM_LOGS, SCOOCHSTEM_LOGS)
 
+		curioSlotTag(ModCurioProvider.HEAD_CRITTER)
+			.add(ModItems.PUNCHPRAWN)
+
 		curioSlotTag(ModCurioProvider.BACK_CRITTER)
 			.add(ModItems.SUSPENDING_SQUID)
 

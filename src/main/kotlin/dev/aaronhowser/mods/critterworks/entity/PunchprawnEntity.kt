@@ -1,5 +1,6 @@
 package dev.aaronhowser.mods.critterworks.entity
 
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.getDefaultInstance
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.getMinimalTag
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isClientSide
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isFluid
@@ -7,20 +8,16 @@ import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isItem
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isServerSide
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.nextRange
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.oneIn
-import dev.aaronhowser.mods.critterworks.config.ServerConfig
 import dev.aaronhowser.mods.critterworks.datagen.tag.ModItemTagsProvider
 import dev.aaronhowser.mods.critterworks.entity.control.PunchprawnMoveControl
 import dev.aaronhowser.mods.critterworks.entity.goal.LowAmphibiousWanderGoal
 import dev.aaronhowser.mods.critterworks.entity.goal.PunchprawnFollowOwnerGoal
 import dev.aaronhowser.mods.critterworks.entity.goal.PunchprawnSitGoal
-import dev.aaronhowser.mods.critterworks.registry.ModAttachmentTypes
+import dev.aaronhowser.mods.critterworks.registry.ModDataComponents
 import dev.aaronhowser.mods.critterworks.registry.ModEntityTypes
+import dev.aaronhowser.mods.critterworks.registry.ModItems
 import net.minecraft.core.BlockPos
-import net.minecraft.core.particles.ParticleTypes
-import net.minecraft.nbt.CompoundTag
 import net.minecraft.server.level.ServerLevel
-import net.minecraft.server.level.ServerPlayer
-import net.minecraft.sounds.SoundEvents
 import net.minecraft.tags.FluidTags
 import net.minecraft.util.RandomSource
 import net.minecraft.world.InteractionHand
@@ -38,6 +35,7 @@ import net.minecraft.world.entity.ai.navigation.AmphibiousPathNavigation
 import net.minecraft.world.entity.ai.navigation.PathNavigation
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.component.CustomData
 import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.LevelReader
@@ -47,21 +45,16 @@ import net.minecraft.world.level.pathfinder.PathType
 import net.minecraft.world.level.pathfinder.WalkNodeEvaluator
 import net.neoforged.neoforge.common.NeoForgeMod
 import net.neoforged.neoforge.event.EventHooks
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent
-import net.neoforged.neoforge.event.tick.PlayerTickEvent
 import software.bernie.geckolib.animatable.GeoEntity
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache
 import software.bernie.geckolib.animation.AnimatableManager
 import software.bernie.geckolib.util.GeckoLibUtil
-import java.util.*
-import kotlin.jvm.optionals.getOrNull
 import kotlin.math.abs
 
 class PunchprawnEntity(
 	entityType: EntityType<out PunchprawnEntity>,
 	level: Level
-) : TamableAnimal(entityType, level), GeoEntity {
+) : TamableAnimal(entityType, level), GeoEntity, CatchableMob {
 
 	private val animatableInstanceCache = GeckoLibUtil.createInstanceCache(this)
 
@@ -187,20 +180,32 @@ class PunchprawnEntity(
 			return superResult
 		}
 
-		if (isServerSide && player == owner) {
-			if (!isBaby && player.isShiftKeyDown && player.wornPunchprawn.isEmpty) {
-				val tag = getMinimalTag(stripUniqueness = false)
-				player.wornPunchprawn = Optional.of(tag)
-				playSound(SoundEvents.ITEM_FRAME_ADD_ITEM)
-				discard()
-			} else {
-				isOrderedToSit = !isOrderedToSit
-				target = null
-				navigation.stop()
-			}
+		if (isServerSide) {
+			isOrderedToSit = !isOrderedToSit
+			target = null
+			navigation.stop()
 		}
 
 		return InteractionResult.sidedSuccess(isClientSide)
+	}
+
+	override fun getCaughtItemStack(): ItemStack {
+		val stack = ModItems.PUNCHPRAWN.getDefaultInstance()
+		val tag = getMinimalTag(stripUniqueness = false)
+		stack.set(ModDataComponents.ENTITY_DATA, CustomData.of(tag))
+		saveItemData(stack)
+		return stack
+	}
+
+	override fun setCaughtItemStack(stack: ItemStack) {
+		val data = stack.get(ModDataComponents.ENTITY_DATA)
+		if (data != null) {
+			val spawnPosition = position()
+			load(data.copyTag())
+			setPos(spawnPosition)
+		}
+
+		loadItemData(stack)
 	}
 
 	private fun tryToTame(player: Player) {
@@ -236,21 +241,11 @@ class PunchprawnEntity(
 	companion object {
 		const val WIDTH = 1f
 		const val HEIGHT = 1f
-
-		var LivingEntity.wornPunchprawn: Optional<CompoundTag>
-			get() = getExistingDataOrNull(ModAttachmentTypes.WORN_PUNCHPRAWN) ?: Optional.empty()
-			set(value) {
-				setData(ModAttachmentTypes.WORN_PUNCHPRAWN, value)
-			}
-
-		private var LivingEntity.punchPrawnCooldown: Int
-			get() = getExistingDataOrNull(ModAttachmentTypes.PUNCHPRAWN_COOLDOWN) ?: 0
-			set(value) {
-				setData(ModAttachmentTypes.PUNCHPRAWN_COOLDOWN, value)
-			}
+		const val MAX_HEALTH = 20f
 
 		fun createAttributes(): AttributeSupplier {
 			return createMobAttributes()
+				.add(Attributes.MAX_HEALTH, MAX_HEALTH.toDouble())
 				.add(Attributes.MOVEMENT_SPEED, 0.27)
 				.add(NeoForgeMod.SWIM_SPEED, 1.5)
 				.add(Attributes.ATTACK_DAMAGE, 5.0)
@@ -266,81 +261,6 @@ class PunchprawnEntity(
 			random: RandomSource
 		): Boolean {
 			return level.getFluidState(position).isFluid(FluidTags.WATER)
-		}
-
-		fun tryPlacePunchprawn(event: PlayerInteractEvent.RightClickBlock) {
-			if (event.isCanceled) return
-
-			val player = event.entity
-			val level = event.level
-			val tag = player.wornPunchprawn.getOrNull() ?: return
-			val clickedPos = event.pos
-			val clickedFace = event.face ?: return
-			val clickedState = level.getBlockState(clickedPos)
-
-			val spawnPosition = if (clickedState.getCollisionShape(level, clickedPos).isEmpty) {
-				clickedPos
-			} else {
-				clickedPos.relative(clickedFace)
-			}
-
-			val entity = PunchprawnEntity(ModEntityTypes.PUNCHPRAWN.get(), level)
-			entity.load(tag)
-			entity.setPos(spawnPosition.bottomCenter)
-			if (!level.noCollision(entity, entity.boundingBox)) return
-
-			if (player.isServerSide) {
-				if (!level.addFreshEntity(entity)) return
-
-				player.wornPunchprawn = Optional.empty()
-				entity.playSound(SoundEvents.ITEM_FRAME_REMOVE_ITEM)
-			}
-
-			event.cancellationResult = InteractionResult.sidedSuccess(player.isClientSide)
-			event.isCanceled = true
-		}
-
-		fun handleIncomingDamage(event: LivingIncomingDamageEvent) {
-			if (event.isCanceled) return
-
-			val attacker = event.source.entity as? ServerPlayer ?: return
-
-			if (
-				!event.source.isDirect
-				|| !attacker.mainHandItem.isEmpty
-				|| attacker.punchPrawnCooldown > 0
-				|| attacker.wornPunchprawn.isEmpty
-			) return
-
-			event.amount += ServerConfig.CONFIG.wornPunchprawnDamageBoost.get().toFloat()
-			attacker.punchPrawnCooldown = ServerConfig.CONFIG.wornPunchprawnCooldown.get()
-
-			val knockback = ServerConfig.CONFIG.wornPunchprawnKnockback.get() * 0.5
-			val lookAngle = attacker.lookAngle
-			event.entity.knockback(knockback, -lookAngle.x, -lookAngle.z)
-
-			val level = attacker.serverLevel()
-			level.sendParticles(
-				ParticleTypes.EXPLOSION,
-				event.entity.x,
-				event.entity.y + event.entity.bbHeight / 2.0,
-				event.entity.z,
-				3,
-				0.15,
-				0.15,
-				0.15,
-				0.0
-			)
-		}
-
-		fun handlePlayerTick(event: PlayerTickEvent.Post) {
-			val player = event.entity
-			if (player.isClientSide) return
-
-			val currentCooldown = player.punchPrawnCooldown
-			if (currentCooldown > 0) {
-				player.punchPrawnCooldown = currentCooldown - 1
-			}
 		}
 	}
 

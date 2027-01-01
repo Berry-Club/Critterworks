@@ -3,6 +3,7 @@
     "minecraft:player"
   ],
   "slots": [
+    "head_critter",
     "back_critter",
     "shooter_critter"
   ]

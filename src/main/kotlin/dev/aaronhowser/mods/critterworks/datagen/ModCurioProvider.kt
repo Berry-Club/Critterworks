@@ -15,6 +15,10 @@ class ModCurioProvider(
 ) : CuriosDataProvider(Critterworks.MOD_ID, output, fileHelper, registries) {
 
 	override fun generate(registries: HolderLookup.Provider, fileHelper: ExistingFileHelper) {
+		createSlot(HEAD_CRITTER)
+			.size(1)
+			.icon(curioRl("slot/empty_head_slot"))
+
 		createSlot(BACK_CRITTER)
 			.size(1)
 			.icon(curioRl("slot/empty_back_slot"))
@@ -25,10 +29,11 @@ class ModCurioProvider(
 
 		createEntities("player")
 			.addPlayer()
-			.addSlots(BACK_CRITTER, SHOULDER_CRITTER)
+			.addSlots(HEAD_CRITTER, BACK_CRITTER, SHOULDER_CRITTER)
 	}
 
 	companion object {
+		const val HEAD_CRITTER = "head_critter"
 		const val BACK_CRITTER = "back_critter"
 		const val SHOULDER_CRITTER = "shooter_critter"
 
