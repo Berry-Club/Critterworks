@@ -1,7 +1,6 @@
 package dev.aaronhowser.mods.critterworks.item
 
 import dev.aaronhowser.mods.critterworks.client.item.filterfeeder.FilterfeederItemRenderer
-import dev.aaronhowser.mods.critterworks.entity.CatchableMob
 import dev.aaronhowser.mods.critterworks.entity.FilterfeederEntity
 import dev.aaronhowser.mods.critterworks.registry.ModEntityTypes
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer
@@ -24,18 +23,20 @@ abstract class FilterfeederItem(
 	override val mobType: EntityType<FilterfeederEntity>
 		get() = ModEntityTypes.FILTERFEEDER.get()
 
+	override val maximumHealth: Float = FilterfeederEntity.MAX_HEALTH
+
 	private val animatableInstanceCache = GeckoLibUtil.createInstanceCache(this)
 
 	override fun isBarVisible(stack: ItemStack): Boolean {
-		return CatchableMob.isHealthBarVisible(stack, FilterfeederEntity.MAX_HEALTH)
+		return isHealthBarVisible(stack)
 	}
 
 	override fun getBarWidth(stack: ItemStack): Int {
-		return CatchableMob.getHealthBarWidth(stack, FilterfeederEntity.MAX_HEALTH)
+		return getHealthBarWidth(stack)
 	}
 
 	override fun getBarColor(stack: ItemStack): Int {
-		return CatchableMob.getHealthBarColor(stack, FilterfeederEntity.MAX_HEALTH)
+		return getHealthBarColor(stack)
 	}
 
 	override fun canReleaseDroppedMob(entity: ItemEntity): Boolean {

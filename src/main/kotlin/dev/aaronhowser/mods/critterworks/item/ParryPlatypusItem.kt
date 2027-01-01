@@ -5,7 +5,6 @@ import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isItem
 import dev.aaronhowser.mods.critterworks.client.item.parry_platypus.ParryPlatypusItemRenderer
 import dev.aaronhowser.mods.critterworks.config.ServerConfig
 import dev.aaronhowser.mods.critterworks.datagen.ModDamageTypes
-import dev.aaronhowser.mods.critterworks.entity.CatchableMob
 import dev.aaronhowser.mods.critterworks.entity.ParryPlatypusEntity
 import dev.aaronhowser.mods.critterworks.registry.ModDataComponents
 import dev.aaronhowser.mods.critterworks.registry.ModEntityTypes
@@ -38,6 +37,8 @@ class ParryPlatypusItem(properties: Properties) : ShieldItem(properties), GeoIte
 	override val mobType: EntityType<ParryPlatypusEntity>
 		get() = ModEntityTypes.PARRY_PLATYPUS.get()
 
+	override val maximumHealth: Float = ParryPlatypusEntity.MAX_HEALTH
+
 	private val animatableInstanceCache = GeckoLibUtil.createInstanceCache(this)
 
 	init {
@@ -45,15 +46,15 @@ class ParryPlatypusItem(properties: Properties) : ShieldItem(properties), GeoIte
 	}
 
 	override fun isBarVisible(stack: ItemStack): Boolean {
-		return CatchableMob.isHealthBarVisible(stack, ParryPlatypusEntity.MAX_HEALTH)
+		return isHealthBarVisible(stack)
 	}
 
 	override fun getBarWidth(stack: ItemStack): Int {
-		return CatchableMob.getHealthBarWidth(stack, ParryPlatypusEntity.MAX_HEALTH)
+		return getHealthBarWidth(stack)
 	}
 
 	override fun getBarColor(stack: ItemStack): Int {
-		return CatchableMob.getHealthBarColor(stack, ParryPlatypusEntity.MAX_HEALTH)
+		return getHealthBarColor(stack)
 	}
 
 	override fun isPerspectiveAware(): Boolean = true

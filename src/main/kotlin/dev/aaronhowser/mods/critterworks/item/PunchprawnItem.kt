@@ -2,7 +2,6 @@ package dev.aaronhowser.mods.critterworks.item
 
 import dev.aaronhowser.mods.critterworks.client.item.punchprawn.PunchprawnItemRenderer
 import dev.aaronhowser.mods.critterworks.config.ServerConfig
-import dev.aaronhowser.mods.critterworks.entity.CatchableMob
 import dev.aaronhowser.mods.critterworks.entity.PunchprawnEntity
 import dev.aaronhowser.mods.critterworks.registry.ModDataComponents
 import dev.aaronhowser.mods.critterworks.registry.ModEntityTypes
@@ -33,21 +32,23 @@ class PunchprawnItem(
 	override val mobType: EntityType<PunchprawnEntity>
 		get() = ModEntityTypes.PUNCHPRAWN.get()
 
+	override val maximumHealth: Float = PunchprawnEntity.MAX_HEALTH
+
 	private val animatableInstanceCache = GeckoLibUtil.createInstanceCache(this)
 
 	override fun canEquipFromUse(slotContext: SlotContext, stack: ItemStack): Boolean = true
 	override fun canSync(slotContext: SlotContext, stack: ItemStack): Boolean = true
 
 	override fun isBarVisible(stack: ItemStack): Boolean {
-		return CatchableMob.isHealthBarVisible(stack, PunchprawnEntity.MAX_HEALTH)
+		return isHealthBarVisible(stack)
 	}
 
 	override fun getBarWidth(stack: ItemStack): Int {
-		return CatchableMob.getHealthBarWidth(stack, PunchprawnEntity.MAX_HEALTH)
+		return getHealthBarWidth(stack)
 	}
 
 	override fun getBarColor(stack: ItemStack): Int {
-		return CatchableMob.getHealthBarColor(stack, PunchprawnEntity.MAX_HEALTH)
+		return getHealthBarColor(stack)
 	}
 
 	override fun onEntityItemUpdate(stack: ItemStack, entity: ItemEntity): Boolean {

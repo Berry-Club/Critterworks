@@ -2,7 +2,6 @@ package dev.aaronhowser.mods.critterworks.item
 
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.toComponent
 import dev.aaronhowser.mods.critterworks.client.item.hopping_spider.HoppingSpiderItemRenderer
-import dev.aaronhowser.mods.critterworks.entity.CatchableMob
 import dev.aaronhowser.mods.critterworks.entity.HoppingSpiderEntity
 import dev.aaronhowser.mods.critterworks.handler.spider.HoppingSpider
 import dev.aaronhowser.mods.critterworks.item.component.HoppingSpiderAnimation
@@ -31,6 +30,8 @@ class HoppingSpiderItem(properties: Properties) : Item(properties), GeoItem, Equ
 	override val mobType: EntityType<HoppingSpiderEntity>
 		get() = ModEntityTypes.HOPPING_SPIDER.get()
 
+	override val maximumHealth: Float = HoppingSpiderEntity.MAX_HEALTH
+
 	private val animatableInstanceCache = GeckoLibUtil.createInstanceCache(this)
 
 	init {
@@ -38,15 +39,15 @@ class HoppingSpiderItem(properties: Properties) : Item(properties), GeoItem, Equ
 	}
 
 	override fun isBarVisible(stack: ItemStack): Boolean {
-		return CatchableMob.isHealthBarVisible(stack, HoppingSpiderEntity.MAX_HEALTH)
+		return isHealthBarVisible(stack)
 	}
 
 	override fun getBarWidth(stack: ItemStack): Int {
-		return CatchableMob.getHealthBarWidth(stack, HoppingSpiderEntity.MAX_HEALTH)
+		return getHealthBarWidth(stack)
 	}
 
 	override fun getBarColor(stack: ItemStack): Int {
-		return CatchableMob.getHealthBarColor(stack, HoppingSpiderEntity.MAX_HEALTH)
+		return getHealthBarColor(stack)
 	}
 
 	override fun onEntityItemUpdate(stack: ItemStack, entity: ItemEntity): Boolean {
