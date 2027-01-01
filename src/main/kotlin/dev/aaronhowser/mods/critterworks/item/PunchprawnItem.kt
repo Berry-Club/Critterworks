@@ -26,7 +26,9 @@ import top.theillusivec4.curios.api.type.capability.ICurioItem
 import java.util.function.Consumer
 import kotlin.jvm.optionals.getOrNull
 
-class PunchprawnItem(properties: Properties) : Item(properties), ICurioItem, GeoItem, MobItem<PunchprawnEntity> {
+class PunchprawnItem(
+	properties: Properties
+) : Item(properties), ICurioItem, GeoItem, MobItem<PunchprawnEntity> {
 
 	override val mobType: EntityType<PunchprawnEntity>
 		get() = ModEntityTypes.PUNCHPRAWN.get()
@@ -65,12 +67,6 @@ class PunchprawnItem(properties: Properties) : Item(properties), ICurioItem, Geo
 	override fun getAnimatableInstanceCache(): AnimatableInstanceCache = animatableInstanceCache
 
 	companion object {
-		private fun isWornBy(player: ServerPlayer): Boolean {
-			val inventory = CuriosApi.getCuriosInventory(player)
-				.getOrNull() ?: return false
-
-			return inventory.findFirstCurio(ModItems.PUNCHPRAWN.get()).isPresent
-		}
 
 		fun handleIncomingDamage(event: LivingIncomingDamageEvent) {
 			if (event.isCanceled) return
@@ -81,7 +77,7 @@ class PunchprawnItem(properties: Properties) : Item(properties), ICurioItem, Geo
 				!event.source.isDirect
 				|| !attacker.mainHandItem.isEmpty
 				|| attacker.cooldowns.isOnCooldown(ModItems.PUNCHPRAWN.get())
-				|| !isWornBy(attacker)
+				|| !isWearingPunchprawn(attacker)
 			) return
 
 			event.amount += ServerConfig.CONFIG.wornPunchprawnDamageBoost.get().toFloat()
@@ -104,6 +100,14 @@ class PunchprawnItem(properties: Properties) : Item(properties), ICurioItem, Geo
 				0.0
 			)
 		}
+
+		private fun isWearingPunchprawn(player: ServerPlayer): Boolean {
+			val inventory = CuriosApi.getCuriosInventory(player)
+				.getOrNull() ?: return false
+
+			return inventory.findFirstCurio(ModItems.PUNCHPRAWN.get()).isPresent
+		}
+
 	}
 
 }
