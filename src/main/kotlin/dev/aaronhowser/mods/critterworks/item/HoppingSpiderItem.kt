@@ -11,6 +11,7 @@ import dev.aaronhowser.mods.critterworks.registry.ModEntityTypes
 import dev.aaronhowser.mods.critterworks.registry.ModItems
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer
 import net.minecraft.core.component.DataComponents
+import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.item.Equipable
@@ -25,7 +26,10 @@ import software.bernie.geckolib.constant.DataTickets
 import software.bernie.geckolib.util.GeckoLibUtil
 import java.util.function.Consumer
 
-class HoppingSpiderItem(properties: Properties) : Item(properties), GeoItem, Equipable {
+class HoppingSpiderItem(properties: Properties) : Item(properties), GeoItem, Equipable, MobItem<HoppingSpiderEntity> {
+
+	override val mobType: EntityType<HoppingSpiderEntity>
+		get() = ModEntityTypes.HOPPING_SPIDER.get()
 
 	private val animatableInstanceCache = GeckoLibUtil.createInstanceCache(this)
 
@@ -46,14 +50,7 @@ class HoppingSpiderItem(properties: Properties) : Item(properties), GeoItem, Equ
 	}
 
 	override fun onEntityItemUpdate(stack: ItemStack, entity: ItemEntity): Boolean {
-		val level = entity.level()
-		if (level.isClientSide || entity.tickCount < SPAWN_DELAY_TICKS) return false
-
-		return CatchableMob.spawnFromItemStack(
-			stack,
-			entity,
-			ModEntityTypes.HOPPING_SPIDER.get()
-		)
+		return releaseDroppedMob(stack, entity)
 	}
 
 	override fun getEquipmentSlot(): EquipmentSlot {
@@ -93,8 +90,6 @@ class HoppingSpiderItem(properties: Properties) : Item(properties), GeoItem, Equ
 	override fun getAnimatableInstanceCache(): AnimatableInstanceCache = animatableInstanceCache
 
 	companion object {
-		private const val SPAWN_DELAY_TICKS = 5 * 20
-
 		val DEFAULT_PROPERTIES = {
 			Properties()
 				.component(ModDataComponents.ENTITY_HEALTH, HoppingSpiderEntity.MAX_HEALTH)

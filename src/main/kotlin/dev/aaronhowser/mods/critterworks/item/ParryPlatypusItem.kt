@@ -15,6 +15,7 @@ import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResultHolder
 import net.minecraft.world.entity.Entity
+import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.entity.player.Player
@@ -32,7 +33,10 @@ import software.bernie.geckolib.constant.DataTickets
 import software.bernie.geckolib.util.GeckoLibUtil
 import java.util.function.Consumer
 
-class ParryPlatypusItem(properties: Properties) : ShieldItem(properties), GeoItem {
+class ParryPlatypusItem(properties: Properties) : ShieldItem(properties), GeoItem, MobItem<ParryPlatypusEntity> {
+
+	override val mobType: EntityType<ParryPlatypusEntity>
+		get() = ModEntityTypes.PARRY_PLATYPUS.get()
 
 	private val animatableInstanceCache = GeckoLibUtil.createInstanceCache(this)
 
@@ -114,14 +118,7 @@ class ParryPlatypusItem(properties: Properties) : ShieldItem(properties), GeoIte
 	}
 
 	override fun onEntityItemUpdate(stack: ItemStack, entity: ItemEntity): Boolean {
-		val level = entity.level()
-		if (level.isClientSide || entity.tickCount < SPAWN_DELAY_TICKS) return false
-
-		return CatchableMob.spawnFromItemStack(
-			stack,
-			entity,
-			ModEntityTypes.PARRY_PLATYPUS.get()
-		)
+		return releaseDroppedMob(stack, entity)
 	}
 
 	override fun releaseUsing(
@@ -141,7 +138,6 @@ class ParryPlatypusItem(properties: Properties) : ShieldItem(properties), GeoIte
 	override fun getAnimatableInstanceCache(): AnimatableInstanceCache = animatableInstanceCache
 
 	companion object {
-		private const val SPAWN_DELAY_TICKS = 5 * 20
 		private const val BLOCK_TRANSITION_TICKS = 3
 		private const val BLOCK_CONTROLLER = "blocking"
 		private const val PARRY_CONTROLLER = "parry"
