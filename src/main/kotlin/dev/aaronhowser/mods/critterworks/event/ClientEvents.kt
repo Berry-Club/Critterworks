@@ -11,6 +11,7 @@ import dev.aaronhowser.mods.critterworks.client.entity.filterfeeder.Filterfeeder
 import dev.aaronhowser.mods.critterworks.client.entity.hopping_spider.HoppingSpiderRenderer
 import dev.aaronhowser.mods.critterworks.client.entity.parry_platypus.ParryPlatypusRenderer
 import dev.aaronhowser.mods.critterworks.client.entity.punchprawn.PunchprawnRenderer
+import dev.aaronhowser.mods.critterworks.client.item.punchprawn.PunchprawnCurioRenderer
 import dev.aaronhowser.mods.critterworks.client.entity.scoochworm.ScoochwormPartRenderer
 import dev.aaronhowser.mods.critterworks.client.entity.scoochworm.ScoochwormRenderer
 import dev.aaronhowser.mods.critterworks.client.entity.snail_shield.SnailShieldRenderer
@@ -40,9 +41,11 @@ import net.minecraft.world.entity.ai.attributes.Attributes
 import net.neoforged.api.distmarker.Dist
 import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.fml.common.EventBusSubscriber
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent
 import net.neoforged.neoforge.client.event.*
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers
+import top.theillusivec4.curios.api.client.CuriosRendererRegistry
 
 @EventBusSubscriber(
 	modid = Critterworks.MOD_ID,
@@ -149,6 +152,11 @@ object ClientEvents {
 	@SubscribeEvent
 	fun addEntityRenderLayers(event: EntityRenderersEvent.AddLayers) {
 		SnailShieldRenderer.initialize(event.context)
+	}
+
+	@SubscribeEvent
+	fun registerCurioRenderers(event: FMLClientSetupEvent) {
+		CuriosRendererRegistry.register(ModItems.PUNCHPRAWN.get(), ::PunchprawnCurioRenderer)
 	}
 
 	@SubscribeEvent
