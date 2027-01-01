@@ -68,7 +68,7 @@ Very rarely, killing a Sproutsnail summons **The Snail That Kills You**. It will
 
 **Punchprawns** spawn around Ocean Monuments and are hostile unless you're holding a Pearl. Pearls can also be used to tame them.
 
-Tamed Punchprawns follow you on land and through water, and can be worn on your head. While wearing one, fully charged bare-handed attacks deal a large amount of extra damage and knockback.
+Tamed Punchprawns follow you on land and through water. Use a **Critter Catcher** on your own adult Punchprawn, then equip it in the **Head Critter** slot. To release it, sneak-right-click a block with the item or leave it on the ground for five seconds. While wearing one, fully charged bare-handed attacks deal a large amount of extra damage and knockback.
 
 # Parry Platypus
 
@@ -95,6 +95,6 @@ Arachnodes can currently be found in dungeon and Stronghold chests. Like Hopping
 
 # Critter Catching
 
-The **Critter Catcher** is used to pick up critters that also have an item form, including Hopping Spiders, Filterfeeders, Parry Platypeople, and Arachnodes.
+The **Critter Catcher** is used to pick up critters that also have an item form, including Hopping Spiders, Filterfeeders, tamed adult Punchprawns, Parry Platypeople, and Arachnodes.
 
 For most other creatures, the **Critter Cage** can capture nearly any living entity and preserve all of its data. Filled cages can be placed as blocks, and a redstone signal can release whatever is inside. Scoochworms can even enter an open Cage automatically when it's placed at the end of their route.
